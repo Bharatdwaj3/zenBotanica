@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: promtail
+spec:
+  template:
+    spec:
+      containers:
+        - name: bonsai-promtail
+          env:
+            - name: LOKI_USER
+              valueFrom:
+                secretKeyRef:
+                  name: loki-push-creds
+                  key: LOKI_USER
+            - name: LOKI_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: loki-push-creds
+                  key: LOKI_PASSWORD

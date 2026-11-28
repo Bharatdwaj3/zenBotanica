@@ -9,6 +9,8 @@ resources:
   - ingress.yaml
 
 patches:
+  - path: env-patch-grafana.yaml
+  - path: env-patch-promtail.yaml
   # The upstream SealedSecrets cannot decrypt here. Plain SOPS secrets with the same
   # names live in ./secrets and are loaded by the Tiltfile once this folder is hooked in.
   - target:
@@ -121,3 +123,9 @@ patches:
                     memory: 64Mi
                   limits:
                     memory: 256Mi
+
+configMapGenerator:
+  - name: promtail-config
+    behavior: replace
+    files:
+      - promtail-config.yml
