@@ -11,6 +11,7 @@ resources:
 patches:
   - path: env-patch-grafana.yaml
   - path: env-patch-promtail.yaml
+  - path: dashboards-patch-grafana.yaml
   # The upstream SealedSecrets cannot decrypt here. Plain SOPS secrets with the same
   # names live in ./secrets and are loaded by the Tiltfile once this folder is hooked in.
   - target:
@@ -129,3 +130,7 @@ configMapGenerator:
     behavior: replace
     files:
       - promtail-config.yml
+  - name: grafana-dashboards
+    files:
+      - dashboards/provider.yml
+      - dashboards/kam-bomsai-overview.json
