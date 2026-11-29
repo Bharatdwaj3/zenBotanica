@@ -25,4 +25,4 @@ scrape_configs:
       - source_labels: [__meta_kubernetes_pod_uid]
         target_label: __path__
         regex: (.*)
-        replacement: /var/log/pods/*$1/*/*.log
+        replacement: /var/log/pods/*$$1/*/*.log
