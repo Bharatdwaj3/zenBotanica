@@ -10,6 +10,7 @@ resources:
   - ingress-frontend-alias.yaml
   - ingress-tools.yaml
   - observability
+  - gateway
 
 patches:
   - target:

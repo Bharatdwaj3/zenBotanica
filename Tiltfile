@@ -82,3 +82,4 @@ k8s_resource('grafana', auto_init=False, labels=['observability'])
 k8s_resource('loki', auto_init=False, labels=['observability'])
 k8s_resource('promtail', auto_init=False, labels=['observability'])
 k8s_resource('cadvisor', auto_init=False, labels=['observability'])
+k8s_resource('caddy', port_forwards='8443:443', auto_init=False)  # gateway: start with: tilt trigger caddy
