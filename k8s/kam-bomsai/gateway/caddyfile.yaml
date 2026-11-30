@@ -7,5 +7,48 @@ data:
   Caddyfile: |
     rudrashayan.duckdns.org {
         tls /etc/caddy/certs/tls.crt /etc/caddy/certs/tls.key
-        reverse_proxy frontend:5114
+    
+        # aliases with rewrites (same as the ingress rewrite-target rules); profile must come before masters
+        @masters_profile path /api/v1/masters/profile/*
+        handle @masters_profile {
+            uri path_regexp ^/api/v1/masters/profile/(.*)$ /api/v1/botanist/$1
+            reverse_proxy gardeners:4003
+        }
+        @masters path /api/v1/masters /api/v1/masters/*
+        handle @masters {
+            uri path_regexp ^/api/v1/masters/?(.*)$ /api/v1/botanist/$1
+            reverse_proxy gardeners:4003
+        }
+        @tending path /api/v1/tending /api/v1/tending/*
+        handle @tending {
+            uri path_regexp ^/api/v1/tending/?(.*)$ /api/v1/session/$1
+            reverse_proxy tending:4002
+        }
+    
+        # prefix routes, no rewrite
+        @gardeners path_regexp ^/api/v1/(auth|botanist|apprentice|caretaker)(/.*)?$
+        handle @gardeners {
+            reverse_proxy gardeners:4003
+        }
+        @grove path_regexp ^/api/v1/(specimen|storage|cart|wishlist)(/.*)?$
+        handle @grove {
+            reverse_proxy grove:4001
+        }
+        @tending_api path_regexp ^/api/v1/(session|penalty|care)(/.*)?$
+        handle @tending_api {
+            reverse_proxy tending:4002
+        }
+        @marketplace path_regexp ^/api/v1/(product|listing)(/.*)?$
+        handle @marketplace {
+            reverse_proxy marketplace:4005
+        }
+        @visitor path_regexp ^/api/v1/(ticket|violation|help-request)(/.*)?$
+        handle @visitor {
+            reverse_proxy visitor-services:4004
+        }
+    
+        # everything else is the frontend
+        handle {
+            reverse_proxy frontend:5114
+        }
     }
