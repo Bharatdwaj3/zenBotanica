@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: grove-db
+  namespace: kam-bomsai
+  labels:
+    app: grove-db
+  {{- include "kam-bomsai.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.groveDb.type }}
+  selector:
+    app: grove-db
+  ports:
+  {{- .Values.groveDb.ports | toYaml | nindent 2 }}

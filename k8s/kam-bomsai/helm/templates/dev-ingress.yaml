@@ -1,0 +1,83 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kam-bomsai-dev-ingress
+  namespace: kam-bomsai
+  labels:
+  {{- include "kam-bomsai.labels" . | nindent 4 }}
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: gardeners.127.0.0.1.sslip.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: gardeners
+            port:
+              number: 4003
+        path: /
+        pathType: Prefix
+  - host: grove.127.0.0.1.sslip.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: grove
+            port:
+              number: 4001
+        path: /
+        pathType: Prefix
+  - host: marketplace.127.0.0.1.sslip.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: marketplace
+            port:
+              number: 4005
+        path: /
+        pathType: Prefix
+  - host: tending.127.0.0.1.sslip.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: tending
+            port:
+              number: 4002
+        path: /
+        pathType: Prefix
+  - host: visitor-services.127.0.0.1.sslip.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: visitor-services
+            port:
+              number: 4004
+        path: /
+        pathType: Prefix
+  - host: frontend.127.0.0.1.sslip.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: frontend
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  tls:
+  - hosts:
+    - gardeners.127.0.0.1.sslip.io
+    - grove.127.0.0.1.sslip.io
+    - marketplace.127.0.0.1.sslip.io
+    - tending.127.0.0.1.sslip.io
+    - visitor-services.127.0.0.1.sslip.io
+    - frontend.127.0.0.1.sslip.io
+    - mailhog.127.0.0.1.sslip.io
+    secretName: kam-tls

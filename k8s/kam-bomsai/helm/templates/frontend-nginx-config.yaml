@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-nginx-config
+  namespace: kam-bomsai
+  labels:
+  {{- include "kam-bomsai.labels" . | nindent 4 }}
+data:
+  default.conf: {{ .Values.frontendNginxConfig.defaultConf | toYaml | indent 1 }}

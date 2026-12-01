@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kam-bomsai-dev-tools
+  namespace: kam-bomsai
+  labels:
+  {{- include "kam-bomsai.labels" . | nindent 4 }}
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: mailhog.127.0.0.1.sslip.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: mailhog
+            port:
+              number: 8025
+        path: /
+        pathType: Prefix
+  tls:
+  - hosts:
+    - gardeners.127.0.0.1.sslip.io
+    - grove.127.0.0.1.sslip.io
+    - marketplace.127.0.0.1.sslip.io
+    - tending.127.0.0.1.sslip.io
+    - visitor-services.127.0.0.1.sslip.io
+    - frontend.127.0.0.1.sslip.io
+    - mailhog.127.0.0.1.sslip.io
+    secretName: kam-tls

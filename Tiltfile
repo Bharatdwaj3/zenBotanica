@@ -1,7 +1,10 @@
 update_settings(max_parallel_updates=1)
 k8s_kind('Rollout', image_json_path='{.spec.template.spec.containers[*].image}')
 
-k8s_yaml(local('kubectl kustomize k8s/kam-bomsai', quiet=True))
+# lane apps, gateway and ingresses: Helm chart in k8s/kam-bomsai (generated with helmify)
+k8s_yaml(helm('k8s/kam-bomsai/helm', name='kam-bomsai', namespace='kam-bomsai'))
+# observability stays on Kustomize
+k8s_yaml(local('kubectl kustomize k8s/kam-bomsai/observability', quiet=True))
 
 docker_build(
     'ghcr.io/bharatdwaj3/botany-grove', 'grove',
