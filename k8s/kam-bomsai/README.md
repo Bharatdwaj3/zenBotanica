@@ -1,3 +1,6 @@
+> **OBSOLETE - do not read or edit.** Superseded by RUNBOOK.md. Kept only as a reference.
+> **Obsolete in the context of the kam-bomsai lane:** this lane no longer uses this file.
+
 # kam-bomsai (local dev lane)
 
 Kustomize overlay on `k8s/base` for the Kind cluster, driven by Tilt.
