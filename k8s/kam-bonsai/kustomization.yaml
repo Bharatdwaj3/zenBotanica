@@ -1,0 +1,72 @@
+# OBSOLETE - DO NOT READ OR EDIT. Not live: superseded by k8s/kam-bonsai/helm/. Kept only as a reference.
+# OBSOLETE in the context of the kam-bonsai lane: this lane no longer uses this file.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: kam-bonsai
+
+resources:
+  - ../base
+  - ingress.yaml
+  - ingress-frontend-api.yaml
+  - ingress-frontend-alias.yaml
+  - ingress-tools.yaml
+  - observability
+  - gateway
+
+patches:
+  - target:
+      kind: CronJob
+      name: tending-care-reminder
+    patch: |-
+      - op: replace
+        path: /spec/suspend
+        value: true
+  - target:
+      kind: Rollout
+    path: scale-rollouts.yaml
+  - target:
+      kind: StatefulSet
+    path: scale-statefulsets.yaml
+  - target:
+      kind: Rollout
+      name: firebase
+    path: firebase-cache.yaml
+  - target:
+      kind: Rollout
+      name: visitor-services
+    path: visitor-db-host.yaml
+  - target:
+      kind: Rollout
+      name: ^(grove|gardeners|marketplace|tending|visitor-services)$
+    path: dev-command.yaml
+  - target:
+      kind: Ingress
+    patch: |-
+      - op: add
+        path: /spec/tls
+        value:
+          - secretName: kam-tls
+            hosts:
+              - gardeners.127.0.0.1.sslip.io
+              - grove.127.0.0.1.sslip.io
+              - marketplace.127.0.0.1.sslip.io
+              - tending.127.0.0.1.sslip.io
+              - visitor-services.127.0.0.1.sslip.io
+              - frontend.127.0.0.1.sslip.io
+              - mailhog.127.0.0.1.sslip.io
+  - target:
+      kind: Ingress
+      name: ^kam-bonsai-dev-tools$
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          nginx.ingress.kubernetes.io/ssl-redirect: "false"
+  - target:
+      kind: Ingress
+      name: ^(kam-bonsai-alias-masters|kam-bonsai-alias-masters-profile|kam-bonsai-alias-tending|kam-bonsai-dev-frontend-api|kam-bonsai-dev-ingress)$
+    patch: |-
+      - op: add
+        path: /metadata/annotations/nginx.ingress.kubernetes.io~1ssl-redirect
+        value: "false"

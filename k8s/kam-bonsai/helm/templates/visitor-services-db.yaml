@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: visitor-services-db
+  namespace: kam-bonsai
+  labels:
+    app-name: visitor-services-db
+  {{- include "kam-bonsai.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.visitorServicesDb.type }}
+  selector:
+    app-name: visitor-services-db
+  ports:
+  {{- .Values.visitorServicesDb.ports | toYaml | nindent 2 }}

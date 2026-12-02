@@ -1,0 +1,19 @@
+# OBSOLETE - DO NOT READ OR EDIT. Not live: superseded by k8s/kam-bonsai/helm/. Kept only as a reference.
+# OBSOLETE in the context of the kam-bonsai lane: this lane no longer uses this file.
+resources:
+  - caddy-deployment.yaml
+  - caddyfile.yaml
+
+patches:
+  - target:
+      kind: Deployment
+      name: caddy
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests:
+            memory: 32Mi
+            cpu: 10m
+          limits:
+            memory: 64Mi

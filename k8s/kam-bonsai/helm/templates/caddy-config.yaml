@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: caddy-config
+  namespace: kam-bonsai
+  labels:
+  {{- include "kam-bonsai.labels" . | nindent 4 }}
+data:
+  Caddyfile: {{ .Values.caddyConfig.caddyfile | toYaml | indent 1 }}

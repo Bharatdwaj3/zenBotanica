@@ -1,10 +1,10 @@
 update_settings(max_parallel_updates=1)
 k8s_kind('Rollout', image_json_path='{.spec.template.spec.containers[*].image}')
 
-# lane apps, gateway and ingresses: Helm chart in k8s/kam-bomsai (generated with helmify)
-k8s_yaml(helm('k8s/kam-bomsai/helm', name='kam-bomsai', namespace='kam-bomsai'))
+# lane apps, gateway and ingresses: Helm chart in k8s/kam-bonsai (generated with helmify)
+k8s_yaml(helm('k8s/kam-bonsai/helm', name='kam-bonsai', namespace='kam-bonsai'))
 # observability stays on Kustomize
-k8s_yaml(local('kubectl kustomize k8s/kam-bomsai/observability', quiet=True))
+k8s_yaml(local('kubectl kustomize k8s/kam-bonsai/observability', quiet=True))
 
 docker_build(
     'ghcr.io/bharatdwaj3/botany-grove', 'grove',
@@ -73,11 +73,11 @@ k8s_yaml(local('/usr/local/bin/sops -d infra/dev/secrets/marketplace-secrets.sop
 k8s_yaml(local('/usr/local/bin/sops -d infra/dev/secrets/tending-secrets.sops.yaml', quiet=True))
 k8s_yaml(local('/usr/local/bin/sops -d infra/dev/secrets/visitor-services-secrets.sops.yaml', quiet=True))
 k8s_yaml(local('/usr/local/bin/sops -d infra/dev/secrets/kam-tls-secret.sops.yaml', quiet=True))
-k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bomsai/observability/secrets/grafana-secrets.sops.yaml', quiet=True))
-k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bomsai/observability/secrets/loki-htpasswd.sops.yaml', quiet=True))
-k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bomsai/observability/secrets/loki-push-creds.sops.yaml', quiet=True))
-k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bomsai/observability/secrets/prometheus-web-config.sops.yaml', quiet=True))
-k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bomsai/observability/secrets/prometheus-web-creds.sops.yaml', quiet=True))
+k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bonsai/observability/secrets/grafana-secrets.sops.yaml', quiet=True))
+k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bonsai/observability/secrets/loki-htpasswd.sops.yaml', quiet=True))
+k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bonsai/observability/secrets/loki-push-creds.sops.yaml', quiet=True))
+k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bonsai/observability/secrets/prometheus-web-config.sops.yaml', quiet=True))
+k8s_yaml(local('/usr/local/bin/sops -d k8s/kam-bonsai/observability/secrets/prometheus-web-creds.sops.yaml', quiet=True))
 
 # observability: defined, started on demand with: tilt trigger <name>
 k8s_resource('prometheus', auto_init=False, labels=['observability'])

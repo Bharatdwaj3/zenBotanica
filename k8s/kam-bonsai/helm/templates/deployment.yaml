@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: caddy
+  namespace: kam-bonsai
+  labels:
+  {{- include "kam-bonsai.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.caddy.replicas }}
+  selector:
+    matchLabels:
+      app: caddy
+  template:
+    metadata:
+      labels:
+        app: caddy
+    spec:
+      containers:
+      - env:
+        image: {{ .Values.caddy.caddy.image.repository }}:{{ .Values.caddy.caddy.image.tag
+          | default .Chart.AppVersion }}
+        name: caddy
+        ports:
+        - containerPort: 443
+        resources: {{- toYaml .Values.caddy.caddy.resources | nindent 10 }}
+        volumeMounts:
+        - mountPath: /etc/caddy/Caddyfile
+          name: caddy-config
+          subPath: Caddyfile
+        - mountPath: /etc/caddy/certs
+          name: tls-certs
+          readOnly: true
+      nodeSelector: {{- toYaml .Values.caddy.nodeSelector | nindent 8 }}
+      tolerations: {{- toYaml .Values.caddy.tolerations | nindent 8 }}
+      topologySpreadConstraints: {{- toYaml .Values.caddy.topologySpreadConstraints | nindent
+        8 }}
+      volumes:
+      - configMap:
+          name: caddy-config
+        name: caddy-config
+      - name: tls-certs
+        secret:
+          secretName: dev-tls-secret

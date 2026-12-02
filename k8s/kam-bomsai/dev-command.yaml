@@ -1,5 +1,0 @@
-# OBSOLETE - DO NOT READ OR EDIT. Not live: superseded by k8s/kam-bomsai/helm/. Kept only as a reference.
-# OBSOLETE in the context of the kam-bomsai lane: this lane no longer uses this file.
-- op: replace
-  path: /spec/template/spec/containers/0/args/2
-  value: "n=0; until npx prisma generate && npx prisma migrate deploy; do n=$((n+1)); [ $n -ge 40 ] && exit 1; echo prisma-retry-$n; sleep 3; done; npm run dev"
