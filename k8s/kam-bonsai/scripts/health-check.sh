@@ -12,12 +12,12 @@ TP=$(pgrep -f '^tilt up' | head -1)
 [ -n "$TP" ] && { [ "$(readlink /proc/$TP/cwd)" = "$W" ] && ok "tilt runs from the Windows folder" || bad "tilt cwd is $(readlink /proc/$TP/cwd)"; }
 [ "$(pgrep -fc 'kubectl port-forward.*18080')" -ge 1 ] && ok "18080 ingress forward up" || bad "18080 forward missing (run: bash ~/zb-up.sh)"
 echo "== tilt resources"
-tilt get uiresource -o json 2>/dev/null | python3 -c '
+tilt get uiresource -o json 2>/dev/null | SUSP="$(kubectl get cronjob -n $NS -o jsonpath='{range .items[?(@.spec.suspend==true)]}{.metadata.name} {end}' 2>/dev/null)" python3 -c '
 import sys,json
 bad=[]
 for i in json.load(sys.stdin)["items"]:
     s=i.get("status",{}); r=s.get("runtimeStatus"); u=s.get("updateStatus"); n=i["metadata"]["name"]
-    if n=="caddy" or n.startswith(("cadvisor","grafana","loki","prometheus","promtail")): continue
+    if n=="caddy" or n in __import__("os").environ.get("SUSP","").split() or n.startswith(("cadvisor","grafana","loki","prometheus","promtail")): continue
     if r not in ("ok","not_applicable","none") or u not in ("ok","none","not_applicable"): bad.append(n+" runtime="+str(r)+" update="+str(u))
 print("tilt resources not ok:", bad if bad else "none"); sys.exit(1 if bad else 0)' && ok "tilt resources ok" || bad "tilt resource problem (above)"
 echo "== workloads"
