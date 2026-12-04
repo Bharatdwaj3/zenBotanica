@@ -1,19 +1,37 @@
-namespace: kam-bomsai
-
 resources:
-  - ../../
-
-# Set all replicas to 1 for dev
-patches:
-  - target:
-      kind: Rollout
-    patch: |-
-      - op: replace
-        path: /spec/replicas
-        value: 1
-  - target:
-      kind: StatefulSet
-    patch: |-
-      - op: replace
-        path: /spec/replicas
-        value: 1
+  - caddy-deployment.yaml
+  - caddyfile.yaml
+  - firebase-data-persistentvolumeclaim.yaml
+  - firebase-rollout.yaml
+  - firebase-service.yaml
+  - frontend-nginx-config.yaml
+  - frontend-rollout.yaml
+  - frontend-service.yaml
+  - gardeners-db-headless-service.yaml
+  - gardeners-db-service.yaml
+  - gardeners-db-statefulset.yaml
+  - gardeners-rollout.yaml
+  - gardeners-service.yaml
+  - grove-db-headless-service.yaml
+  - grove-db-service.yaml
+  - grove-db-statefulset.yaml
+  - grove-rollout.yaml
+  - grove-service.yaml
+  - mailhog-rollout.yaml
+  - mailhog-service.yaml
+  - marketplace-db-headless-service.yaml
+  - marketplace-db-service.yaml
+  - marketplace-db-statefulset.yaml
+  - marketplace-rollout.yaml
+  - marketplace-service.yaml
+  - tending-care-reminder-cronjob.yaml
+  - tending-db-headless-service.yaml
+  - tending-db-service.yaml
+  - tending-db-statefulset.yaml
+  - tending-rollout.yaml
+  - tending-service.yaml
+  - visitor-services-db-headless-service.yaml
+  - visitor-services-db-service.yaml
+  - visitor-services-db-statefulset.yaml
+  - visitor-services-rollout.yaml
+  - visitor-services-service.yaml

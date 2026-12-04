@@ -2,11 +2,6 @@ namespace: nam-bonsai
 resources:
   - namespace.yaml
   - workloads
-  - databases
-  - services
-  - gateway
-  - secrets
-  - argo
 patches:
   - target:
       kind: Rollout
