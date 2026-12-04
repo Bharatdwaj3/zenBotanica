@@ -1,3 +1,4 @@
+# OBSOLETE - superseded by k8s/nam-bonsai/ingress and the nam-bonsai Application. Kept only as a reference.
 apiVersion: cert-manager.io/v1
 kind: Issuer
 metadata:

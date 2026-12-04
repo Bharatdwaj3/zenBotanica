@@ -1,3 +1,4 @@
+# OBSOLETE - superseded by k8s/nam-bonsai/argo/application.yaml (one Application for the lane). Kept only as a reference.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

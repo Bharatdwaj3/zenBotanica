@@ -2,6 +2,7 @@ namespace: nam-bonsai
 resources:
   - namespace.yaml
   - workloads
+  - ingress
 patches:
   - target:
       kind: Rollout

@@ -1,0 +1,22 @@
+# nam-bonsai lane: the one Argo CD Application for this lane.
+# Applied into the argocd namespace by the lane bring-up hook. It is kept out of the
+# kustomization on purpose (the kustomization forces namespace nam-bonsai).
+# prune is off and there is no cascade finalizer, so deleting this Application never deletes PVCs or data.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nam-bonsai
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Bharatdwaj3/zenBotanica.git
+    targetRevision: main
+    path: k8s/nam-bonsai
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nam-bonsai
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

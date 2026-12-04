@@ -1,3 +1,4 @@
+# OBSOLETE - superseded by k8s/nam-bonsai/ingress and the nam-bonsai Application. Kept only as a reference.
 apiVersion: v1
 kind: Namespace
 metadata:

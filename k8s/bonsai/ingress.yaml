@@ -1,3 +1,4 @@
+# OBSOLETE - superseded by k8s/nam-bonsai/ingress and the nam-bonsai Application. Kept only as a reference.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
