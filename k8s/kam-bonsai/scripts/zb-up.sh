@@ -2,8 +2,8 @@
 D="$HOME/.cache/botany-tilt"; N="${REDASH_DIR:-/mnt/c/Users/Jay/redash}"; mkdir -p "$D"
 log(){ echo "$(date +%T) $*"; }
 exec 9>"$D/zb-up.lock"; flock -n 9 || { log "zb-up already running, nothing to do"; exit 0; }
-for i in $(seq 1 60); do kubectl get nodes --request-timeout=5s >/dev/null 2>&1 && break; sleep 5; done
-kubectl get nodes --request-timeout=5s >/dev/null 2>&1 || { log "cluster unreachable after 5 min (Docker Desktop up?)"; exit 1; }
+for i in $(seq 1 180); do kubectl get nodes --request-timeout=5s >/dev/null 2>&1 && break; sleep 5; done
+kubectl get nodes --request-timeout=5s >/dev/null 2>&1 || { log "cluster unreachable after 15 min (Docker Desktop up?)"; exit 1; }
 if [ "$(pgrep -fc '^tilt up')" -eq 0 ]; then
   printf '{"auths":{}}\n' > "$D/config.json"; [ -f "$D/tilt.log" ] && cp "$D/tilt.log" "$D/tilt.$(date +%m%d-%H%M).log"
   cd "$N" && setsid -f env DOCKER_CONFIG="$D" tilt up --stream=true > "$D/tilt.log" 2>&1 < /dev/null 9>&-; log "tilt started"

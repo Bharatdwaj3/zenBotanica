@@ -62,6 +62,9 @@ lane_off() {
     pgrep -f '^tilt up' >/dev/null && { echo "STOP: tilt still running"; exit 1; }
   fi
   bash "$LANE_SH" "$l" off
+  echo "waiting for pods to drain..."
+  for i in $(seq 1 40); do [ "$(running_pods "$l")" -eq 0 ] && break; sleep 3; done
+  echo "running pods left in $l: $(running_pods "$l")"
 }
 
 lane_on() {
