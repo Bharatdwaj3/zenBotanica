@@ -1,3 +1,4 @@
 resources:
   - ingress.yaml
   - issuer.yaml
+  - api.yaml
