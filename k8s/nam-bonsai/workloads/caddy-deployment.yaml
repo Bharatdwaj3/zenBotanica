@@ -39,11 +39,10 @@ metadata:
   name: caddy
   namespace: nam-bonsai
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: caddy
   ports:
     - protocol: TCP
       port: 443
       targetPort: 443
-      nodePort: 30443
