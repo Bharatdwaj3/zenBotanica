@@ -3,6 +3,7 @@ resources:
   - namespace.yaml
   - workloads
   - ingress
+  - secrets
 patches:
   - target:
       kind: Rollout
