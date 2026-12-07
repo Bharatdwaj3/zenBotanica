@@ -44,7 +44,6 @@ BADP=$(kubectl get pods -n "$NS" --no-headers 2>/dev/null | awk '$3!="Running" &
 [ -z "$BADP" ] && ok "all pods Running or Completed" || fail "pods not running: $BADP"
 RST=$(kubectl get pods -n "$NS" --no-headers 2>/dev/null | awk '$4>5{printf "%s(%s) ",$1,$4}')
 [ -z "$RST" ] && info "no pod with more than 5 restarts" || info "restarts > 5: $RST"
-kubectl get deploy caddy -n "$NS" -o jsonpath='{.status.readyReplicas}' 2>/dev/null | grep -q 1 && ok "caddy gateway ready" || fail "caddy gateway not ready"
 SUSP=$(kubectl get cronjob -n "$NS" -o jsonpath='{range .items[*]}{.metadata.name}={.spec.suspend} {end}' 2>/dev/null)
 [ -n "$SUSP" ] && info "cronjobs (suspend): $SUSP"
 

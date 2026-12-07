@@ -67,7 +67,7 @@ for i in by("Ingress"):
             b=p["backend"]["service"]; n=b["name"]; pn=b["port"].get("number")
             ok=n in sv and any(x["port"]==pn for x in sv[n].get("ports",[]))
             print("  %s%s -> %s:%s %s"%(r.get("host",""),p["path"],n,pn,"ok" if ok else "PROBLEM: service or port missing")); bad+=(not ok)
-print("== 5. configmap upstreams (nginx / caddy)")
+print("== 5. configmap upstreams (nginx)")
 for n,d in cm.items():
     for k,v in (d.get("data") or {}).items():
         for l in str(v).splitlines():
