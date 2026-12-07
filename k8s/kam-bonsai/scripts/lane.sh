@@ -9,9 +9,10 @@ PAUSE=20
 mkdir -p "$STATE_DIR"
 
 # tool namespaces owned by each lane (edit here to add more)
+# external-secrets and nam-secrets (ESO + OpenBao) are shared infrastructure for nam-bonsai: no lane scales them
 tools_of() {
   case "$1" in
-    jam-bonsai) echo "traefik external-secrets" ;;
+    jam-bonsai) echo "traefik" ;;
     *)          echo "" ;;
   esac
 }
