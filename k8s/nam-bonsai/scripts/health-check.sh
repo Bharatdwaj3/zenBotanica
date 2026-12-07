@@ -48,9 +48,17 @@ kubectl get deploy caddy -n "$NS" -o jsonpath='{.status.readyReplicas}' 2>/dev/n
 SUSP=$(kubectl get cronjob -n "$NS" -o jsonpath='{range .items[*]}{.metadata.name}={.spec.suspend} {end}' 2>/dev/null)
 [ -n "$SUSP" ] && info "cronjobs (suspend): $SUSP"
 
+echo "-- eso"
+kubectl get deploy external-secrets -n external-secrets -o jsonpath='{.status.readyReplicas}' 2>/dev/null | grep -q '^1$' && ok "external-secrets operator running" || fail "external-secrets operator not running (run eso-up.sh)"
+kubectl get pod openbao-0 -n nam-secrets -o jsonpath='{.status.phase}' 2>/dev/null | grep -q Running && ok "openbao running" || fail "openbao not running (run eso-up.sh)"
+kubectl get secretstore nam-openbao -n "$NS" -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null | grep -q True && ok "secretstore nam-openbao ready" || fail "secretstore nam-openbao not ready (run eso-seed.sh)"
+NES=$(kubectl get externalsecret -n "$NS" -o jsonpath='{range .items[*]}{.status.conditions[?(@.type=="Ready")].status}{"\n"}{end}' 2>/dev/null | grep -c True)
+[ "$NES" = 7 ] && ok "externalsecrets synced: 7/7" || fail "externalsecrets synced: $NES/7 (run eso-seed.sh)"
+BT=$(kubectl get secret openbao-root-token -n nam-secrets -o jsonpath='{.data.token}' 2>/dev/null | base64 -d); NB=$(printf '%s\n' "$BT" | kubectl exec -i -n nam-secrets openbao-0 -- sh -c 'IFS= read -r BAO_TOKEN; export BAO_TOKEN BAO_ADDR=http://127.0.0.1:8200; bao kv list -format=json -mount=secret nam' 2>/dev/null | python3 -c 'import sys,json;print(len(json.load(sys.stdin)))' 2>/dev/null || echo 0); unset BT
+[ "$NB" -ge 7 ] 2>/dev/null && ok "openbao holds $NB nam secrets" || fail "openbao holds ${NB:-0}/7 nam secrets (restarted empty? run eso-seed.sh)"
 echo "-- secrets"
 for s in dev-tls-secret ghcr-secret gardeners-secrets grove-secrets marketplace-secrets tending-secrets visitor-services-secrets; do
-  kubectl get secret "$s" -n "$NS" >/dev/null 2>&1 && ok "secret $s" || fail "secret $s missing (run nam-secrets.sh)"
+  kubectl get secret "$s" -n "$NS" >/dev/null 2>&1 && ok "secret $s" || fail "secret $s missing (run up.sh)"
 done
 
 echo "-- edge"

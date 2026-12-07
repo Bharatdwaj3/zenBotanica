@@ -26,6 +26,7 @@ if [ "${1:-}" = "--check" ]; then
     case "$C" in 200|206) say "reachable $C ${u##*/}";; *) say "UNREACHABLE $C $u"; RC=1;; esac
   done
   bash $HERE/nam-secrets.sh --check >/dev/null 2>&1 && say "secrets: 7 decrypt ok" || { say "secrets: check FAILED"; RC=1; }
+  bash $HERE/eso-up.sh --check >/dev/null 2>&1 && say "eso+openbao: chart values ok" || { say "eso+openbao: check FAILED"; RC=1; }
   [ -f k8s/nam-bonsai/argo/application.yaml ] && say "application manifest present" || { say "application manifest MISSING"; RC=1; }
   exit $RC
 fi
@@ -54,8 +55,12 @@ for d in cert-manager cert-manager-webhook cert-manager-cainjector; do
   kubectl rollout status deploy/$d -n cert-manager --timeout=300s >/dev/null 2>&1 || say "WARN: $d not ready (soft step; ingress-nginx will serve its default certificate)"
 done
 
-say "applying secrets into nam-bonsai"
-bash $HERE/nam-secrets.sh || die "secrets step failed"
+say "creating namespace nam-bonsai"
+kubectl apply -f "$HERE/../namespace.yaml" >/dev/null || die "namespace step failed"
+say "installing external-secrets + nam-only openbao"
+bash $HERE/eso-up.sh || die "eso-up failed"
+say "seeding openbao from the SOPS files (values not printed)"
+bash $HERE/eso-seed.sh || die "eso-seed failed"
 say "applying the nam-bonsai Application"
 kubectl apply -f k8s/nam-bonsai/argo/application.yaml >/dev/null || die "cannot apply the Application"
 
