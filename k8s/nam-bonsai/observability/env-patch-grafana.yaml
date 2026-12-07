@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+spec:
+  template:
+    spec:
+      containers:
+        - name: bonsai-grafana
+          env:
+            - name: LOKI_USER
+              valueFrom:
+                secretKeyRef:
+                  name: loki-push-creds
+                  key: LOKI_USER
+            - name: LOKI_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: loki-push-creds
+                  key: LOKI_PASSWORD
+            - name: PROM_USER
+              valueFrom:
+                secretKeyRef:
+                  name: prometheus-web-creds
+                  key: PROM_USER
+            - name: PROM_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: prometheus-web-creds
+                  key: PROM_PASSWORD

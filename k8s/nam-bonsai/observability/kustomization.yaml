@@ -1,0 +1,176 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Connects the shared k8s/observability stack to nam-bonsai only. That folder is not edited.
+namespace: nam-observability
+
+resources:
+  - ../../observability
+  - namespace.yaml
+  - ingress.yaml
+  - secrets
+
+# pinned by digest: the images cached on the kind node when this lane was set up (they were :latest)
+images:
+  - name: grafana/grafana
+    digest: sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+  - name: grafana/loki
+    digest: sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e
+  - name: grafana/promtail
+    digest: sha256:6cfa64ec432b24a912d640e2edb940eeae2666f61861a66c121d763dd7241381
+  - name: nginx
+    digest: sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
+  - name: prom/prometheus
+    digest: sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+  - name: gcr.io/cadvisor/cadvisor
+    digest: sha256:3de2bd5203120b866d74a9b283b2ffb8ec382fbf9dc321814700c6ea6f44ec57
+
+patches:
+  - path: env-patch-grafana.yaml
+  - path: env-patch-promtail.yaml
+  - path: dashboards-patch-grafana.yaml
+  # The upstream SealedSecrets are replaced by the ExternalSecrets in ./secrets (nam-only OpenBao).
+  - target:
+      kind: SealedSecret
+    patch: |-
+      $patch: delete
+      apiVersion: bitnami.com/v1alpha1
+      kind: SealedSecret
+      metadata:
+        name: placeholder
+  # cluster-scoped names carry a nam- prefix so they cannot collide with kam's copies
+  - target:
+      kind: ClusterRole
+      name: promtail-pod-reader
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: nam-promtail-pod-reader
+  - target:
+      kind: ClusterRoleBinding
+      name: promtail-pod-reader-binding
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: nam-promtail-pod-reader-binding
+      - op: replace
+        path: /roleRef/name
+        value: nam-promtail-pod-reader
+  # on demand: everything starts at 0 replicas (obs.sh up); limits sized for the 6 GB WSL cap (about 1 GiB in total)
+  - target:
+      kind: Deployment
+      name: grafana
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: grafana
+      spec:
+        replicas: 0
+        template:
+          spec:
+            containers:
+              - name: bonsai-grafana
+                resources:
+                  requests:
+                    cpu: 20m
+                    memory: 64Mi
+                  limits:
+                    memory: 256Mi
+  - target:
+      kind: Deployment
+      name: prometheus
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: prometheus
+      spec:
+        replicas: 0
+        template:
+          spec:
+            containers:
+              - name: bonsai-prometheus
+                resources:
+                  requests:
+                    cpu: 20m
+                    memory: 96Mi
+                  limits:
+                    memory: 256Mi
+  - target:
+      kind: Deployment
+      name: loki
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: loki
+      spec:
+        replicas: 0
+        template:
+          spec:
+            containers:
+              - name: loki-nginx
+                resources:
+                  requests:
+                    cpu: 5m
+                    memory: 16Mi
+                  limits:
+                    memory: 32Mi
+              - name: bonsai-loki
+                resources:
+                  requests:
+                    cpu: 20m
+                    memory: 96Mi
+                  limits:
+                    memory: 256Mi
+  - target:
+      kind: Deployment
+      name: promtail
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: promtail
+      spec:
+        replicas: 0
+        template:
+          spec:
+            containers:
+              - name: bonsai-promtail
+                resources:
+                  requests:
+                    cpu: 10m
+                    memory: 48Mi
+                  limits:
+                    memory: 96Mi
+  - target:
+      kind: Deployment
+      name: cadvisor
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: cadvisor
+      spec:
+        replicas: 0
+        template:
+          spec:
+            containers:
+              - name: bonsai-cadvisor
+                resources:
+                  requests:
+                    cpu: 10m
+                    memory: 48Mi
+                  limits:
+                    memory: 128Mi
+
+configMapGenerator:
+  - name: promtail-config
+    behavior: replace
+    files:
+      - promtail-config.yml
+  - name: grafana-dashboards
+    files:
+      - dashboards/provider.yml
+      - dashboards/nam-bonsai-overview.json

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nam-observability
+  labels:
+    zenbotanica.io/lane: nam-bonsai
+    # cAdvisor and Promtail mount host paths, which the baseline profile forbids
+    pod-security.kubernetes.io/enforce: privileged

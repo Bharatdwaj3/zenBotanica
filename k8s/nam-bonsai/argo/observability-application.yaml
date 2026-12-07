@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nam-observability
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Bharatdwaj3/zenBotanica.git
+    targetRevision: main
+    path: k8s/nam-bonsai/observability
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nam-observability
+  # on demand: obs.sh up/down scale the Deployments, so Argo CD must not reset replicas or self-heal
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: false
+    syncOptions:
+      - RespectIgnoreDifferences=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m
