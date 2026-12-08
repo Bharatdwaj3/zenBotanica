@@ -73,7 +73,7 @@ for i in $(seq 1 90); do
   sleep 10
 done
 bash $HERE/health-check.sh; HC=$?
-say "reach it:  kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8443:443   then   https://bonsai.127.0.0.1.nip.io:8443"
+say "reach it:  kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 28443:443   then   https://bonsai.127.0.0.1.nip.io:28443"
 say "argo cd ui: kubectl port-forward -n argocd svc/argocd-server 8080:443  (initial admin password is in secret argocd-initial-admin-secret; not printed)"
 [ "$S" = "Synced/Healthy" ] || say "WARN: Application is ${S:-unknown} after 15 min"
 exit $HC

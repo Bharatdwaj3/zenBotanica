@@ -7,11 +7,13 @@ so deleting the Application never deletes PVCs or data.
 
 ## Layout
 
-- `kustomization.yaml` sets the namespace, patches replicas to 1, and includes `namespace.yaml`, `workloads/` and `ingress/`
+- `kustomization.yaml` sets the namespace, patches replicas to 1, and includes `namespace.yaml`, `workloads/`, `ingress/` and `secrets/`
 - `workloads/` holds the 36 manifests; its kustomization carries the `images:` mapping to `ghcr.io/bharatdwaj3/botany-*:7416c9e`
 - `ingress/` holds `ingress.yaml` (the `/` route and TLS), `issuer.yaml` (cert-manager self-signed) and `api.yaml` (the `/api/v1` routes)
+- `secrets/` holds the SecretStore `nam-openbao` and 7 ExternalSecrets (External Secrets Operator reading OpenBao `secret/nam/*`)
+- `observability/` is its own Argo CD Application in namespace `nam-observability`, replicas 0 until started with `observability/obs.sh up` (see its README)
 - `argo/application.yaml` is applied by `scripts/up.sh` and is deliberately not part of the kustomization
-- `scripts/` holds `up.sh`, `nam-secrets.sh`, `health-check.sh`, `wiring-check.sh`
+- `scripts/` holds `up.sh`, `eso-up.sh`, `eso-seed.sh`, `health-check.sh`, `wiring-check.sh` (`nam-secrets.sh` is the older direct-apply path, being retired)
 
 ## Switching lanes
 
@@ -27,10 +29,10 @@ Only one lane should be on at a time: with kam on, about 3 GB of the 6 GB WSL li
 
 ## Reaching it
 
-    kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8443:443
+    kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 28443:443
 
-then `https://bonsai.127.0.0.1.nip.io:8443`. The certificate is self-signed (cert-manager), so the browser warns.
-Kind publishes no host ports 80/443, hence the port-forward. Port 8443 is also kam's Tilt caddy forward, so use it for one lane at a time.
+then `https://bonsai.127.0.0.1.nip.io:28443`. The certificate is self-signed (cert-manager), so the browser warns.
+Kind publishes no host ports 80/443, hence the port-forward. nam uses 28443 (HTTPS) and 28080 (HTTP), so it never collides with kam's 8443, 18080 and 9001-9010.
 Argo CD UI: `kubectl port-forward -n argocd svc/argocd-server 8080:443`; the initial admin password is in the secret `argocd-initial-admin-secret`.
 
 ## Routing
@@ -50,7 +52,7 @@ The repo's `frontend/nginx.conf` has them but is shadowed by that ConfigMap, so 
 
     bash k8s/nam-bonsai/scripts/health-check.sh      # Application, Rollouts, StatefulSets, PVCs, pods, secrets, ingress, endpoints
     bash k8s/nam-bonsai/scripts/wiring-check.sh      # services to workloads to ports, probes, ingress backends, secret hosts; no values printed
-    bash k8s/nam-bonsai/scripts/nam-secrets.sh --check   # decrypts the 7 SOPS files, no cluster writes
+    bash k8s/nam-bonsai/scripts/eso-seed.sh --check      # decrypts the 7 SOPS files, writes nothing
 
 ## Changing things
 
@@ -59,17 +61,18 @@ It polls about every 3 minutes; to force it:
 
     kubectl annotate application nam-bonsai -n argocd argocd.argoproj.io/refresh=hard --overwrite
 
-Secrets are not synced by Argo CD (they are SOPS); after changing one, run `scripts/nam-secrets.sh`.
+Secrets come from OpenBao through External Secrets (ExternalSecrets are in Git, values are not). The source stays the SOPS files in `infra/dev/secrets`; after changing one, run `scripts/eso-seed.sh`, which reloads OpenBao, and ESO updates the Secrets within the hour (or force a sync by annotating the ExternalSecret).
 Image tags: bump the `images:` block in `workloads/kustomization.yaml`. The care-reminder CronJob pins `botany-tending:d32fb84` separately.
 
 ## Known gotchas
 
-- NodePorts are cluster-wide. The nam caddy Service is ClusterIP so it does not hold 30443, which the kam chart pins.
-- Observability is not deployed in nam: `infra/helm/bonsai-observability` uses SealedSecrets and the cluster has no sealed-secrets controller.
+- Caddy was removed from nam; the edge is ingress-nginx alone.
+- Observability is off by default: `bash k8s/nam-bonsai/observability/obs.sh up` starts it. Grafana: `kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 28080:80`, then http://grafana.127.0.0.1.nip.io:28080.
 - `FRONTEND_ORIGIN=http://localhost:5173` in the secrets is the backends' CORS origin; it is not used with same-origin `/api` routing.
 - The `tending-care-reminder` CronJob runs every 5 minutes (not suspended in nam). PodSecurity `restricted` warns about its template; enforcement is `baseline`.
 - Obsolete, kept for reference: `k8s/bonsai/*`, `bonsai-app.yaml`, `botany-services-app.yaml`.
-- The nam databases are separate from kam's and started empty; nothing is shared between lanes.
+- The nam databases are separate from kam's and started empty.
+- OpenBao runs in dev mode (in memory). After a WSL or Kind restart it is empty and `health-check.sh` shows externalsecrets 0/7 and openbao 0/7. Fix: `bash k8s/nam-bonsai/scripts/eso-seed.sh`. Existing Secrets keep working meanwhile.
 
 ## Recovery
 

@@ -93,7 +93,7 @@ cmd_up() {
       exit 1
     fi
   done
-  echo "Grafana: kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 18081:80  then  http://grafana.127.0.0.1.nip.io:18081  (dashboard: nam-bonsai overview)"
+  echo "Grafana: kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 28080:80  then  http://grafana.127.0.0.1.nip.io:28080  (dashboard: nam-bonsai overview)"
 }
 
 cmd_down() {

@@ -12,7 +12,7 @@ It runs in its own namespace, `nam-observability`, delivered by the Argo CD Appl
     bash k8s/nam-bonsai/observability/obs.sh seed     # only (re)create the secrets in OpenBao; never rotates existing ones
 
 `up` needs the folder pushed to GitHub `main` (Argo CD reads it from there) and nam's OpenBao running (`scripts/eso-up.sh`).
-Grafana: `kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 18081:80`, then http://grafana.127.0.0.1.nip.io:18081
+Grafana: `kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 28080:80`, then http://grafana.127.0.0.1.nip.io:28080
 (user admin; the password is in the grafana-secrets secret in nam-observability).
 Dashboard: "nam-bonsai overview" in the nam-bonsai folder.
 
