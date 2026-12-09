@@ -30,3 +30,18 @@ Dashboard: "nam-bonsai overview" in the nam-bonsai folder.
 - Loki keeps logs in /tmp, so logs are lost when the Loki pod restarts. Prometheus and Grafana keep data on 500Mi volumes.
 - All five at their limits need about 1 GiB; the WSL cap is 6 GB.
 - `lane-switch` does not stop this stack yet: run `obs.sh down` before switching lanes.
+
+## Credentials
+
+The five observability secrets come from the repo-root `.env` (git-ignored): `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD`, `LOKI_USER`, `LOKI_PASSWORD`, `PROM_USER`, `PROM_PASSWORD`.
+`obs.sh seed` writes them to OpenBao `secret/nam/obs/*` every time, so a WSL restart (which empties dev-mode OpenBao) gives back the same passwords. After a restart run `eso-seed.sh`, then `obs.sh seed`.
+
+To change one: edit `.env`, run `obs.sh seed`, force the ExternalSecrets (`kubectl annotate externalsecret --all -n nam-observability force-sync=$(date +%s) --overwrite`), and restart the affected Deployment.
+For the Grafana password only, also reset the stored value once, because Grafana reads `GF_SECURITY_ADMIN_PASSWORD` only when it first creates the admin user:
+`kubectl exec deploy/grafana -n nam-observability -- sh -c 'grafana cli --homepath /usr/share/grafana admin reset-admin-password "$GF_SECURITY_ADMIN_PASSWORD"'`
+
+## Memory limits
+
+A container's memory limit counts file cache as well as process memory. With the first limits (grafana 256Mi, promtail 96Mi, cadvisor 128Mi, prometheus 256Mi) each component hit its cgroup limit thousands of times, which showed up as host memory and I/O pressure and, for prometheus and cadvisor, as OOM kills.
+Current limits: grafana 512Mi, promtail 256Mi, loki 256Mi, prometheus 512Mi, cadvisor 512Mi.
+To check one: read `memory.current`, `memory.max` and the `max` line of `memory.events` in the container's cgroup inside the Kind node. A rising `max` count means the limit is too low.
