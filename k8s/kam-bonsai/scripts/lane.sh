@@ -13,6 +13,7 @@ mkdir -p "$STATE_DIR"
 tools_of() {
   case "$1" in
     jam-bonsai) echo "traefik" ;;
+    nam-bonsai) echo "nam-observability" ;;
     *)          echo "" ;;
   esac
 }
