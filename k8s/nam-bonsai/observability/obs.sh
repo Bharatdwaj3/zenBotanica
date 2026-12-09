@@ -33,12 +33,37 @@ bao_put() {
   { printf '%s\n' "$(token)"; cat; } | kubectl exec -i -n "$BAO_NS" openbao-0 -- sh -c "$PUT" sh "$1" >/dev/null
 }
 
+ENVF="${OBS_ENV_FILE:-$HERE/../../../.env}"
+
 gen() {
-  python3 - <<'PY'
-import json,secrets,subprocess,bcrypt
+  python3 - "$ENVF" <<'PY'
+import json,subprocess,sys,bcrypt
 def apr1(p):
     return subprocess.run(["openssl","passwd","-apr1","-stdin"],input=p.encode(),capture_output=True,check=True).stdout.decode().strip()
-gp=secrets.token_hex(12); lu="loki"; lp=secrets.token_hex(12); pu="admin"; pp=secrets.token_hex(12)
+env={}
+try:
+    lines=open(sys.argv[1],encoding="utf-8").read().splitlines()
+except OSError as e:
+    sys.exit("cannot read "+sys.argv[1]+": "+str(e))
+for line in lines:
+    line=line.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        continue
+    if line.startswith("export "):
+        line=line[7:]
+    k,v=line.split("=",1)
+    v=v.strip()
+    if len(v)>=2 and v[0]==v[-1] and v[0] in ('"',"'"):
+        v=v[1:-1]
+    env[k.strip()]=v
+need=["GRAFANA_ADMIN_PASSWORD","LOKI_USER","LOKI_PASSWORD","PROM_USER","PROM_PASSWORD"]
+bad=[k for k in need if not env.get(k)]
+if bad:
+    sys.exit("missing or empty in "+sys.argv[1]+": "+", ".join(bad))
+for k in ("LOKI_USER","PROM_USER"):
+    if ":" in env[k]:
+        sys.exit(k+" must not contain a colon")
+gp=env["GRAFANA_ADMIN_PASSWORD"]; lu=env["LOKI_USER"]; lp=env["LOKI_PASSWORD"]; pu=env["PROM_USER"]; pp=env["PROM_PASSWORD"]
 bc=bcrypt.hashpw(pp.encode(),bcrypt.gensalt(10)).decode()
 out={"grafana-secrets":{"GF_SECURITY_ADMIN_PASSWORD":gp},
      "loki-htpasswd":{"loki-htpasswd":"%s:%s\n"%(lu,apr1(lp))},
@@ -55,18 +80,12 @@ cmd_seed() {
   kubectl apply -f "$HERE/namespace.yaml" >/dev/null || die "cannot create namespace $NS"
   kubectl create secret generic openbao-token -n "$NS" --from-file=token=<(token) --dry-run=client -o yaml | kubectl apply -f - >/dev/null || die "cannot copy the OpenBao token into $NS"
   echo "ok  openbao-token present in $NS"
-  missing=0
-  for n in $NAMES; do
-    bao_has "$n" || missing=1
-  done
-  if [ "$missing" = 0 ]; then
-    echo "ok  OpenBao already holds the 5 observability secrets (not rotated)"
-    return 0
-  fi
-  gen | while IFS=$'\t' read -r name json; do
+  OUT=$(gen) || die "cannot read the credentials from $ENVF (see the message above)"
+  printf '%s\n' "$OUT" | while IFS=$'\t' read -r name json; do
     printf '%s' "$json" | bao_put "$name" || exit 1
-    echo "ok  $name"
+    echo "ok  $name (from .env)"
   done || die "writing to OpenBao failed"
+  OUT=""
 }
 
 cmd_up() {
