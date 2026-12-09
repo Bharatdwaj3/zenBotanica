@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # k8s/nam-bonsai/scripts/eso-up.sh
-# Installs External Secrets Operator and a nam-only OpenBao (dev mode) for the nam-bonsai lane.
+# Installs External Secrets Operator and a nam-only OpenBao (persistent, file storage on a volume) for the nam-bonsai lane.
 # Usage: eso-up.sh [--check]   (--check validates tools, memory and chart values; changes nothing)
 set -euo pipefail
 ESO_VERSION="${ESO_VERSION:-2.15.0}"
@@ -23,10 +23,11 @@ if [ "$MODE" = "--check" ]; then echo "check only: nothing changed"; exit 0; fi
 kubectl cluster-info >/dev/null 2>&1 || die "cluster not reachable"
 helm upgrade --install external-secrets external-secrets/external-secrets --version "$ESO_VERSION" -n "$ESO_NS" --create-namespace --set installCRDs=true --set resources.requests.memory=32Mi --set resources.limits.memory=128Mi --set webhook.resources.requests.memory=32Mi --set webhook.resources.limits.memory=64Mi --set certController.resources.requests.memory=32Mi --set certController.resources.limits.memory=96Mi --wait --timeout 4m
 kubectl create namespace "$BAO_NS" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
-if ! kubectl get secret openbao-root-token -n "$BAO_NS" >/dev/null 2>&1; then kubectl create secret generic openbao-root-token -n "$BAO_NS" --from-literal=token="$(openssl rand -hex 16)" >/dev/null; fi
-TOKEN=$(kubectl get secret openbao-root-token -n "$BAO_NS" -o jsonpath='{.data.token}' | base64 -d)
-helm upgrade --install openbao openbao/openbao --version "$BAO_VERSION" -n "$BAO_NS" --set server.dev.enabled=true --set "server.dev.devRootToken=$TOKEN" --set injector.enabled=false --set server.authDelegator.enabled=false --set server.resources.requests.memory=64Mi --set server.resources.limits.memory=256Mi --wait --timeout 4m
-unset TOKEN
+# persistent OpenBao: file storage on a 1Gi volume. It starts sealed: openbao-init.sh opens it once, the unsealer after every restart.
+if kubectl get sts openbao -n "$BAO_NS" >/dev/null 2>&1 && [ -z "$(kubectl get sts openbao -n "$BAO_NS" -o jsonpath='{.spec.volumeClaimTemplates}')" ]; then die "dev-mode OpenBao found in $BAO_NS: delete its StatefulSet once (kubectl delete sts openbao -n $BAO_NS), then run this again"; fi
+helm upgrade --install openbao openbao/openbao --version "$BAO_VERSION" -n "$BAO_NS" --set server.dev.enabled=false --set server.dataStorage.size=1Gi --set injector.enabled=false --set server.authDelegator.enabled=false --set server.resources.requests.memory=64Mi --set server.resources.limits.memory=256Mi
+bash "$(dirname "$0")/openbao-init.sh"
+kubectl apply -f "$(dirname "$0")/../../nam-secrets/unsealer.yaml" >/dev/null
 kubectl get crd externalsecrets.external-secrets.io secretstores.external-secrets.io clustersecretstores.external-secrets.io >/dev/null || die "ESO CRDs missing after install"
 echo "ESO pods:"; kubectl get pods -n "$ESO_NS" --no-headers
 echo "OpenBao pods:"; kubectl get pods -n "$BAO_NS" --no-headers

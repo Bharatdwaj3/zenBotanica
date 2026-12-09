@@ -1,0 +1,38 @@
+# k8s/nam-secrets/unsealer.yaml
+# Unseals the persistent nam OpenBao after any restart (it always starts sealed).
+# Applied by eso-up.sh after openbao-init.sh created the openbao-unseal-key secret. Not part of any Argo CD Application.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openbao-unsealer
+  namespace: nam-secrets
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: openbao-unsealer}
+  template:
+    metadata:
+      labels: {app: openbao-unsealer}
+    spec:
+      containers:
+        - name: unsealer
+          image: quay.io/openbao/openbao:2.7.3
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              while true; do
+                S=`bao status -format=json 2>/dev/null`
+                if echo "$S" | grep -Eq '"initialized": *true' && echo "$S" | grep -Eq '"sealed": *true'; then
+                  printf '%s' "$UNSEAL_KEY" | bao operator unseal - >/dev/null 2>&1 && echo "unsealed"
+                fi
+                sleep 15
+              done
+          env:
+            - name: BAO_ADDR
+              value: http://openbao-0.openbao-internal.nam-secrets.svc:8200
+            - name: UNSEAL_KEY
+              valueFrom:
+                secretKeyRef: {name: openbao-unseal-key, key: key}
+          resources:
+            requests: {memory: 8Mi}
+            limits: {memory: 32Mi}
