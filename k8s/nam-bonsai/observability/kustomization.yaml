@@ -163,7 +163,7 @@ patches:
                     cpu: 10m
                     memory: 48Mi
                   limits:
-                    memory: 256Mi
+                    memory: 512Mi
 
 configMapGenerator:
   - name: promtail-config
