@@ -43,7 +43,7 @@ images:
     newTag: "7416c9e"
   - name: gardeners
     newName: ghcr.io/bharatdwaj3/botany-gardeners
-    newTag: "7416c9e"
+    newTag: "345980a"
   - name: firebase
     newName: ghcr.io/bharatdwaj3/firebase
     newTag: v3
