@@ -23,7 +23,7 @@ fi
 S=$(bx status -format=json 2>/dev/null || true)
 if echo "$S" | grep -Eq '"sealed": *true'; then
   KEY=$(kubectl get secret openbao-unseal-key -n "$NS" -o jsonpath='{.data.key}' | base64 -d) || die "no openbao-unseal-key secret"
-  printf '%s' "$KEY" | kubectl exec -i -n "$NS" "$POD" -- env BAO_ADDR=http://127.0.0.1:8200 bao operator unseal - >/dev/null || die "unseal failed"
+  printf '%s\n' "$KEY" | kubectl exec -i -n "$NS" "$POD" -- sh -c 'IFS= read -r K; BAO_ADDR=http://127.0.0.1:8200 exec bao operator unseal "$K"' >/dev/null || die "unseal failed"
   KEY=""; echo "ok  unsealed"
 fi
 TOK=$(kubectl get secret openbao-root-token -n "$NS" -o jsonpath='{.data.token}' | base64 -d)

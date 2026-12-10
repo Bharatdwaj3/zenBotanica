@@ -23,7 +23,7 @@ spec:
               while true; do
                 S=`bao status -format=json 2>/dev/null`
                 if echo "$S" | grep -Eq '"initialized": *true' && echo "$S" | grep -Eq '"sealed": *true'; then
-                  printf '%s' "$UNSEAL_KEY" | bao operator unseal - >/dev/null 2>&1 && echo "unsealed"
+                  bao operator unseal "$UNSEAL_KEY" >/dev/null 2>&1 && echo "unsealed"
                 fi
                 sleep 15
               done
