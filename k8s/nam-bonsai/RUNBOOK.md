@@ -13,7 +13,7 @@ so deleting the Application never deletes PVCs or data.
 - `secrets/` holds the SecretStore `nam-openbao` and 7 ExternalSecrets (External Secrets Operator reading OpenBao `secret/nam/*`)
 - `observability/` is its own Argo CD Application in namespace `nam-observability`, replicas 0 until started with `observability/obs.sh up` (see its README)
 - `argo/application.yaml` is applied by `scripts/up.sh` and is deliberately not part of the kustomization
-- `scripts/` holds `up.sh`, `eso-up.sh`, `eso-seed.sh`, `health-check.sh`, `wiring-check.sh` (`nam-secrets.sh` is the older direct-apply path, being retired)
+- `scripts/` holds `up.sh`, `eso-up.sh`, `eso-seed.sh`, `openbao-init.sh`, `health-check.sh`, `wiring-check.sh` (`nam-secrets.sh` is the older direct-apply path, being retired)
 
 ## Switching lanes
 
@@ -72,7 +72,7 @@ Image tags: bump the `images:` block in `workloads/kustomization.yaml`. The care
 - The `tending-care-reminder` CronJob runs every 5 minutes (not suspended in nam). PodSecurity `restricted` warns about its template; enforcement is `baseline`.
 - Obsolete, kept for reference: `k8s/bonsai/*`, `bonsai-app.yaml`, `botany-services-app.yaml`.
 - The nam databases are separate from kam's and started empty.
-- OpenBao runs in dev mode (in memory). After a WSL or Kind restart it is empty and `health-check.sh` shows externalsecrets 0/7 and openbao 0/7. Fix: `bash k8s/nam-bonsai/scripts/eso-seed.sh`. Existing Secrets keep working meanwhile.
+- OpenBao is persistent: file storage on a 1Gi volume in `nam-secrets`, installed by `eso-up.sh`. It always starts sealed after a restart; the `openbao-unsealer` Deployment (`k8s/nam-secrets/unsealer.yaml`, applied by `eso-up.sh`, not by Argo CD) opens it within about 15 seconds, so after a WSL restart just wait a minute. The unseal key and root token live in the secrets `openbao-unseal-key` and `openbao-root-token` in `nam-secrets`. If the Kind cluster itself is rebuilt the volume is gone: run `eso-up.sh` (it runs `openbao-init.sh`), then `eso-seed.sh` and `obs.sh seed`, then annotate the SecretStores in `nam-bonsai` and `nam-observability` with `force-sync=$(date +%s)` so ESO re-checks them.
 
 ## Recovery
 
