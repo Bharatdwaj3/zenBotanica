@@ -37,7 +37,7 @@ resources:
 images:
   - name: grove
     newName: ghcr.io/bharatdwaj3/botany-grove
-    newTag: "345980a"
+    newTag: "fd993a0"
   - name: tending
     newName: ghcr.io/bharatdwaj3/botany-tending
     newTag: "345980a"
