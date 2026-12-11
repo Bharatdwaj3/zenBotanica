@@ -146,16 +146,16 @@ const getTrending = async (req: Request, res: Response): Promise<void> => {
   try {
     const limit = Number(req.query.limit) || 10;
     const days = Number(req.query.days) || 7;
-    const loanCountsRes = await fetch(`${TENDING_SERVICE_URL}/api/v1/internal/loan-counts?days=${days}`, {
+    const loanCountsRes = await fetch(`${TENDING_SERVICE_URL}/api/v1/internal/session-counts?days=${days}`, {
       headers: { "x-internal-secret": INTERNAL_SERVICE_SECRET },
     });
     if (!loanCountsRes.ok) {
       res.status(502).json({ message: "Failed to reach tending service" });
       return;
     }
-    const loanCounts: { bookId: number; count: number }[] = await loanCountsRes.json();
+    const loanCounts: { specimenId: number; count: number }[] = await loanCountsRes.json();
 
-    const topIds = loanCounts.slice(0, limit).map((lc) => lc.bookId);
+    const topIds = loanCounts.slice(0, limit).map((lc) => lc.specimenId);
     if (topIds.length === 0) {
       res.status(200).json([]);
       return;
@@ -165,7 +165,7 @@ const getTrending = async (req: Request, res: Response): Promise<void> => {
       where: { id: { in: topIds }, deletedAt: null },
     });
 
-    const countBySpecimenId = new Map(loanCounts.map((lc) => [lc.bookId, lc.count]));
+    const countBySpecimenId = new Map(loanCounts.map((lc) => [lc.specimenId, lc.count]));
     const sortedSpecimens = specimens
       .map((specimen) => ({ ...specimen, borrowCount: countBySpecimenId.get(specimen.id) || 0 }))
       .sort((a, b) => b.borrowCount - a.borrowCount);
