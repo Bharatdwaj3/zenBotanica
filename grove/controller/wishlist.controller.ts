@@ -13,7 +13,7 @@ const addToWishlist = async (req: AuthRequest, res: Response): Promise<void> => 
     }
 
     const wishlistItem = await prisma.wishlist_item.create({
-      data: { userId: userId!, bookId: Number(specimenId) },
+      data: { userId: userId!, specimenId: Number(specimenId) },
     });
     res.status(201).json(wishlistItem);
   } catch (error: any) {
@@ -28,11 +28,11 @@ const addToWishlist = async (req: AuthRequest, res: Response): Promise<void> => 
 
 const removeFromWishlist = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const specimenId = Number(req.params.bookId);
+    const specimenId = Number(req.params.specimenId);
     const userId = req.user?.id;
 
     await prisma.wishlist_item.delete({
-      where: { userId_bookId: { userId: userId!, bookId: specimenId } },
+      where: { userId_specimenId: { userId: userId!, specimenId } },
     });
     res.status(200).json({ message: "Removed from wishlist" });
   } catch (error: any) {
