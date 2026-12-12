@@ -20,7 +20,7 @@ const TendingListItem = ({ tending, overdue, returning, onReturn, payingPenalty,
       </div>
 
       <div className="flex-1 min-w-0">
-        <p className="font-bold truncate">{tending.specimen?.title ?? 'Unknown specimen'}</p>
+        <p className="font-bold truncate">{tending.specimen?.title ?? 'Unknown plant'}</p>
         <div className="flex items-center gap-1.5 text-sm text-foreground/60 mt-1">
           <Clock size={14} />
           <span>Due {new Date(tending.dueAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>

@@ -47,7 +47,7 @@ const TendingsSection = ({
   const { specimenList: issueSpecimenOptions } = useSpecimens({ enabled: showIssueModal });
   const specimenResults = specimenQuery.trim()
     ? issueSpecimenOptions
-        .filter((b) => `${b.title} ${b.author}`.toLowerCase().includes(specimenQuery.trim().toLowerCase()))
+        .filter((b) => `${b.title} ${b.cultivator}`.toLowerCase().includes(specimenQuery.trim().toLowerCase()))
         .slice(0, 8)
     : [];
 
@@ -193,7 +193,7 @@ const TendingsSection = ({
                 <label className="block text-sm font-medium mb-1.5">Specimen</label>
                 {issueSpecimen ? (
                   <div className="flex items-center justify-between px-3 py-2 rounded-xl border border-border bg-background text-sm">
-                    <span className="truncate">{issueSpecimen.title} — {issueSpecimen.author}</span>
+                    <span className="truncate">{issueSpecimen.title} — {issueSpecimen.cultivator}</span>
                     <button type="button" onClick={() => setIssueSpecimen(null)} className="text-xs text-foreground/50 hover:text-foreground ml-2">Change</button>
                   </div>
                 ) : (
@@ -214,7 +214,7 @@ const TendingsSection = ({
                             onClick={() => { setIssueSpecimen(b); setSpecimenQuery(''); }}
                             className="w-full text-left px-3 py-2 text-sm hover:bg-foreground/5"
                           >
-                            {b.title} — {b.author}
+                            {b.title} — {b.cultivator}
                           </button>
                         ))}
                       </div>

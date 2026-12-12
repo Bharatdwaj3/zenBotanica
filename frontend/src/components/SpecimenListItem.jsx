@@ -61,7 +61,7 @@ const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onTo
       </div>
 
       <p className="font-bold leading-snug mb-0.5 line-clamp-2">{specimen.title}</p>
-      <p className="text-sm text-foreground/70 truncate mb-2">{specimen.author}</p>
+      <p className="text-sm text-foreground/70 truncate mb-2">{specimen.cultivator}</p>
 
       {specimen.genre?.length > 0 && (
         <div className="flex flex-wrap gap-1 mb-3">

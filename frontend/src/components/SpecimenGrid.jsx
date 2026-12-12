@@ -15,7 +15,7 @@ const SpecimenGrid = ({ specimens, loading, showAdminActions = false, onSpecimen
     return (
       <div className="bg-[#12201b] border border-[#1a2e28] rounded-2xl p-12 text-center text-[#e7e3d8]/60">
         <Leaf size={32} className="mx-auto mb-3 text-[#4f8a6f]/40" />
-        <p className="text-sm font-medium tracking-wide">No specimens found in the grove.</p>
+        <p className="text-sm font-medium tracking-wide">No plants found in the grove.</p>
       </div>
     );
   }

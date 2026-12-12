@@ -41,7 +41,7 @@ const SpecimensSection = () => {
   const visibleSpecimens = specimenList.filter((specimen) => {
     const matchesSearch =
       specimen.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      specimen.author.toLowerCase().includes(searchQuery.toLowerCase());
+      specimen.cultivator?.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesStatus =
       statusFilter === 'All' ||
       (statusFilter === 'Featured' && specimen.featured) ||

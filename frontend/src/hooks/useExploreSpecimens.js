@@ -29,7 +29,7 @@ export function useExploreSpecimens() {
   const filteredSpecimens = specimens.filter((specimen) => {
     const matchesGenre = selectedGenre === 'all' || specimen.genre?.includes(selectedGenre);
     const q = searchQuery.toLowerCase();
-    const matchesSearch = !q || specimen.title?.toLowerCase().includes(q) || specimen.author?.toLowerCase().includes(q);
+    const matchesSearch = !q || specimen.title?.toLowerCase().includes(q) || specimen.cultivator?.toLowerCase().includes(q);
     return matchesGenre && matchesSearch;
   });
 

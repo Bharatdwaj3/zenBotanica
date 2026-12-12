@@ -37,7 +37,7 @@ const ContentDetails = () => {
           setSimilarByGenre([]);
         });
       } catch {
-        setError('Failed to load specimen details');
+        setError('Failed to load plant details');
       } finally {
         setLoading(false);
       }
@@ -50,11 +50,11 @@ const ContentDetails = () => {
     setTendMessage('');
     try {
       await tendSpecimenRequest({ specimenId: Number(id) });
-      setTendMessage('Specimen tended successfully!');
+      setTendMessage('Plant tended successfully!');
       const { data } = await getSpecimen(id);
       setSpecimen(data);
     } catch (err) {
-      setTendMessage(err.response?.data?.message || 'Failed to tend specimen');
+      setTendMessage(err.response?.data?.message || 'Failed to tend plant');
     } finally {
       setTending(false);
     }
@@ -76,7 +76,7 @@ const ContentDetails = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground px-6">
         <div className="text-center">
-          <p className="text-red-500 mb-4">{error || 'Specimen not found'}</p>
+          <p className="text-red-500 mb-4">{error || 'Plant not found'}</p>
           <button onClick={() => navigate(-1)} className="text-primary hover:underline flex items-center gap-2">
             <ArrowLeft size={16} /> Go Back
           </button>
@@ -108,7 +108,7 @@ const ContentDetails = () => {
           <div className="md:col-span-8 flex flex-col">
             <div className="flex items-start justify-between gap-4 mb-2">
               <h1 className="text-4xl font-black tracking-tight">{specimen.title}</h1>
-              <button onClick={handleToggleBookmark} aria-label={isBookmarked ? 'Remove specimenmark' : 'Add specimenmark'} className="shrink-0 p-2 rounded-xl border border-border hover:bg-foreground/5 transition-all">
+              <button onClick={handleToggleBookmark} aria-label={isBookmarked ? 'Remove from wishlist' : 'Add to wishlist'} className="shrink-0 p-2 rounded-xl border border-border hover:bg-foreground/5 transition-all">
                 <Bookmark size={22} className={isBookmarked ? 'fill-primary text-primary' : 'text-foreground/60'} />
               </button>
             </div>
@@ -136,11 +136,11 @@ const ContentDetails = () => {
             <div className="flex flex-wrap gap-4 mt-auto pt-8 border-t border-border">
               {isAdmin ? (
                 <button onClick={() => navigate(`/staff/new?edit=${id}`)} className="btn-primary">
-                  Edit Specimen
+                  Edit Plant
                 </button>
               ) : (
                 <button onClick={handleTend} disabled={tending || specimen.availableCopies === 0} className="btn-primary disabled:opacity-50">
-                  {tending ? 'Tending...' : 'Tend Specimen'}
+                  {tending ? 'Tending...' : 'Tend Plant'}
                 </button>
               )}
 
@@ -154,7 +154,7 @@ const ContentDetails = () => {
           </div>
         </div>
         <SimilarSpecimensRow title="More from this cultivator" specimens={similarByAuthor} />
-        <SimilarSpecimensRow title="More in this genre" specimens={similarByGenre} />
+        <SimilarSpecimensRow title="More in this category" specimens={similarByGenre} />
       </div>
     </div>
   );

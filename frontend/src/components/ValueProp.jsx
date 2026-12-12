@@ -2,7 +2,7 @@ const STEPS = [
   {
     number: '01',
     title: 'Scan & Tend',
-    description: 'Pick up physical copies on campus or instantly unlock e-specimens.',
+    description: 'Pick up plants in person at the nursery or instantly unlock digital care guides.',
   },
   {
     number: '02',

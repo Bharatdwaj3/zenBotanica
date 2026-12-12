@@ -43,7 +43,7 @@ const FloatingTitleCard = ({ specimen, position, delay }) => (
     className={`hidden xl:block absolute z-40 bg-card border border-border rounded-xl shadow-xl px-4 py-2.5 max-w-[190px] ${position}`}
   >
     <p className="text-sm font-bold text-foreground truncate">{specimen.title}</p>
-    <p className="text-xs text-neutral-500 font-medium truncate">{specimen.author}</p>
+    <p className="text-xs text-neutral-500 font-medium truncate">{specimen.cultivator}</p>
   </motion.div>
 );
 

@@ -20,12 +20,12 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
 
   const handleDelete = async (e) => {
     e.stopPropagation();
-    if (window.confirm('Delete this specimen permanently?') === false) return;
+    if (window.confirm('Delete this plant permanently?') === false) return;
     try {
       await deleteSpecimen(specimen.id);
       onDeleted?.(specimen.id);
     } catch (err) {
-      alert('Failed to delete specimen');
+      alert('Failed to delete plant');
     }
   };
 
@@ -111,10 +111,10 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
         <h3 className="text-lg font-bold leading-snug text-foreground mb-1.5 line-clamp-2 group-hover:text-primary transition-colors">
           {specimen.title}
         </h3>
-        <p className="text-sm text-foreground/60 mb-4">{specimen.author}</p>
+        <p className="text-sm text-foreground/60 mb-4">{specimen.cultivator}</p>
 
         <div className="mt-auto pt-3 border-t border-border flex items-center justify-between text-xs text-foreground/50">
-          <span>{specimen.publisher}</span>
+          <span>{specimen.nursery}</span>
           <span className={specimen.availableCopies > 0 ? 'text-secondary font-semibold' : 'text-primary font-semibold'}>
             {specimen.availableCopies > 0 ? `${specimen.availableCopies} available` : 'Unavailable'}
           </span>

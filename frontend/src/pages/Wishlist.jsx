@@ -54,8 +54,8 @@ const Wishlist = () => {
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold truncate">{item.specimen?.title ?? 'Unknown specimen'}</p>
-                  <p className="text-sm text-foreground/60">{item.specimen?.author}</p>
+                  <p className="font-bold truncate">{item.specimen?.title ?? 'Unknown plant'}</p>
+                  <p className="text-sm text-foreground/60">{item.specimen?.cultivator}</p>
                 </div>
                 <button
                   onClick={() => handleRemove(item.specimenId)}

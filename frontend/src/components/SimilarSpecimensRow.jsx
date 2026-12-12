@@ -70,7 +70,7 @@ export default function SimilarSpecimensRow({ title, specimens, emptyMessage }) 
               <h3 className="text-sm font-bold leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors">
                 {specimen.title}
               </h3>
-              <p className="text-xs text-foreground/60 mt-1">{specimen.author}</p>
+              <p className="text-xs text-foreground/60 mt-1">{specimen.cultivator}</p>
             </div>
           </motion.article>
         ))}

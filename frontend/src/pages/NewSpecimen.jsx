@@ -172,7 +172,7 @@ export default function NewSpecimen() {
         <div className="text-center">
           <ShieldAlert size={48} className="text-foreground/20 mx-auto mb-4" />
           <h1 className="text-xl font-bold mb-2">Admins Only</h1>
-          <p className="text-foreground/50 text-sm">Only admins can add new specimens to the grove.</p>
+          <p className="text-foreground/50 text-sm">Only admins can add new plants to the grove.</p>
         </div>
       </div>
     );
@@ -193,7 +193,7 @@ export default function NewSpecimen() {
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <h1 className="font-display text-3xl tracking-wide">{isEditing ? 'Edit Specimen' : 'Add a Specimen'}</h1>
+            <h1 className="font-display text-3xl tracking-wide">{isEditing ? 'Edit Plant' : 'Add a Plant'}</h1>
           </motion.div>
 
           {error && (

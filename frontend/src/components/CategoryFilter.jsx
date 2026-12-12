@@ -1,7 +1,7 @@
 import React from 'react';
 
 const GENRES = [
-  { id: 'all', label: 'All Specimens' },
+  { id: 'all', label: 'All Plants' },
   { id: 'FLORA', label: 'Flora' },
   { id: 'FAUNA', label: 'Fauna' },
   { id: 'FUNGUS', label: 'Fungi' },
