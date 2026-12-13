@@ -31,7 +31,7 @@ const TendingListItem = ({ tending, overdue, returning, onReturn, payingPenalty,
           </span>
         ) : overdue ? (
           <span className="inline-flex items-center gap-1 text-xs text-red-500 mt-1">
-            <AlertCircle size={12} /> Overdue
+            <AlertCircle size={12} /> Wilting
           </span>
         ) : null}
         {tending.penaltyAmount > 0 && (

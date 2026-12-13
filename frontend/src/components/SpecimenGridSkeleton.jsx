@@ -12,7 +12,7 @@ export default function SpecimenGridSkeleton({ count = 6 }) {
           {/* Title Skeleton */}
           <Skeleton width="w-3/4" height="h-6" rounded="rounded-md" />
           
-          {/* Author/Cultivator Skeleton */}
+          {/* Cultivator Skeleton */}
           <Skeleton width="w-1/2" height="h-4" rounded="rounded-md" />
           
           {/* Genre/Category Skeleton */}

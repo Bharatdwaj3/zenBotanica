@@ -74,7 +74,7 @@ const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="text-sm text-foreground/50">
-            <p>Mionchoillte HQ, 42 Willow Campus Drive, Springfield</p>
+            <p>Mionchoillte HQ, 42 Willow Garden Drive, Springfield</p>
             <p className="mt-1">© {currentYear} Mionchoillte. All rights reserved.</p>
           </div>
 

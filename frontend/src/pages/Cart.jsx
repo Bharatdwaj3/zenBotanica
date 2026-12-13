@@ -35,7 +35,7 @@ const Cart = () => {
 
         {checkoutResults && (
           <div className="bg-card rounded-2xl border border-border p-5 mb-6 space-y-2">
-            <p className="font-bold mb-2">Checkout results</p>
+            <p className="font-bold mb-2">Tending results</p>
             {checkoutResults.map((r) => (
               <div key={r.specimenId} className="flex items-center gap-2 text-sm">
                 {r.success ? <CheckCircle2 size={16} className="text-green-500" /> : <AlertCircle size={16} className="text-red-500" />}
@@ -92,7 +92,7 @@ const Cart = () => {
               disabled={checkingOut}
               className="w-full btn-primary disabled:opacity-50"
             >
-              {checkingOut ? 'Checking out...' : 'Checkout — Tend All'}
+              {checkingOut ? 'Tending...' : 'Tend All'}
             </button>
           </>
         )}

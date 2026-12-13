@@ -137,7 +137,7 @@ const TendingsSection = ({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <StatCard label="Active Tendings" value={activeTendingCount} />
         <StatCard
-          label="Overdue Items"
+          label="Wilting Items"
           value={overdueCount}
           danger={overdueCount > 0}
           onClick={() => setShowOverdueOnly((prev) => !prev)}

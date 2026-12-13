@@ -2,7 +2,7 @@ import prisma from '../config/prisma-client.ts';
 import type { Request, Response } from 'express';
 
 // Internal-only: returns just enough info for another service (e.g. a seed
-// script) to resolve a real specimenId from a known ISBN.
+// script) to resolve a real specimenId from a known accession number.
 export const getSpecimenByAccessionNumber = async (req: Request<{ accessionNumber: string }>, res: Response): Promise<void> => {
   try {
     const specimen = await prisma.specimen.findUnique({

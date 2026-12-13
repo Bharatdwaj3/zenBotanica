@@ -86,7 +86,7 @@
     @apply inline-flex items-center gap-2 border border-border text-foreground/70 text-xs font-bold uppercase tracking-wide rounded-full px-6 py-3.5 transition-all hover:border-primary hover:text-primary;
   }
 
-  /* Shared table header row (FinesSection, LoansTable, MembersTable) */
+  /* Shared table header row (TendingsTable, GardenersTable) */
   .table-header-row {
     @apply border-b border-border text-left text-foreground/50 text-sm font-semibold uppercase tracking-wide;
   }

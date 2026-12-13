@@ -14,7 +14,7 @@ const GardenersTable = ({ rows, onSelect }) => (
           <th className="p-4">Gardener</th>
           <th className="p-4">Role</th>
           <th className="p-4">Active Tendings</th>
-          <th className="p-4">Overdue</th>
+          <th className="p-4">Wilting</th>
           <th className="p-4">Outstanding Penalties</th>
           <th className="p-4"></th>
         </tr>

@@ -67,7 +67,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
       >
         <div className="inline-flex items-center gap-2 w-fit mb-8 px-4 py-1.5 rounded-full border border-border bg-background/60 text-xs font-semibold text-foreground/60">
           <Leaf size={13} strokeWidth={2.5} className="text-primary" />
-          Your campus grove, online and on the shelf
+          Your garden grove, online and in bloom
         </div>
 
         <h1 className="font-display text-6xl lg:text-7xl xl:text-8xl text-foreground mb-6 leading-none tracking-wide select-none">
@@ -99,7 +99,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
 
         <div className="flex items-center gap-2.5 text-xs font-medium text-foreground/40">
           <Users size={15} strokeWidth={2} />
-          Trusted by apprentices & masters on campus
+          Trusted by apprentices & masters in the garden
         </div>
       </motion.div>
 

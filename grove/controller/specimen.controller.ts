@@ -51,7 +51,7 @@ const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> 
     res.status(201).json(specimen);
   } catch (error: any) {
     if (error.code === "P2002") {
-      res.status(409).json({ message: "A specimen with this ISBN already exists" });
+      res.status(409).json({ message: "A plant with this accession number already exists" });
       return;
     }
     const message = error instanceof Error ? error.message : "An error occurred";
