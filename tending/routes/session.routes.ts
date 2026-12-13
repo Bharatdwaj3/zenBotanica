@@ -7,7 +7,7 @@ import {
   returnBook, 
   listMyCareSessions, 
   listAllCareSessions, 
-  listOverdueCareSessions,
+  listWiltingCareSessions,
   renewBook,
   createCareSessionPenalty,
   waiveCareSessionPenalty,
@@ -23,7 +23,7 @@ router.get("/mine", authUser, checkPermission("viewSession"), listMyCareSessions
 router.put("/:id/renew", authUser, checkPermission("returnBook"), renewBook);
 router.post("/:id/create-penalty", authUser, checkPermission("payPenalty"), createCareSessionPenalty);
 router.patch("/:id/waive-penalty", authUser, checkPermission("issuePenalty"), waiveCareSessionPenalty);
-router.get("/overdue", authUser, checkPermission("listSession"), listOverdueCareSessions);
+router.get("/wilting", authUser, checkPermission("listSession"), listWiltingCareSessions);
 router.get("/", authUser, checkPermission("listSession"), listAllCareSessions);
 
 // TEMPORARY: Manual trigger for testing the care-reminder system

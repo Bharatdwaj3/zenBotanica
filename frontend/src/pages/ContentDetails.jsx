@@ -125,7 +125,7 @@ const ContentDetails = () => {
                     {specimen.genre.map(g => <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{g.replace('_', ' ')}</span>)}
                   </div>
                 </div>
-                <div className="flex items-center gap-3"><Copy size={18} /><span>{specimen.availableCopies} of {specimen.totalCopies} copies available</span></div>
+                <div className="flex items-center gap-3"><Copy size={18} /><span>{specimen.availableStock} of {specimen.totalStock} copies available</span></div>
               </div>
             </div>
 
@@ -139,7 +139,7 @@ const ContentDetails = () => {
                   Edit Plant
                 </button>
               ) : (
-                <button onClick={handleTend} disabled={tending || specimen.availableCopies === 0} className="btn-primary disabled:opacity-50">
+                <button onClick={handleTend} disabled={tending || specimen.availableStock === 0} className="btn-primary disabled:opacity-50">
                   {tending ? 'Tending...' : 'Tend Plant'}
                 </button>
               )}

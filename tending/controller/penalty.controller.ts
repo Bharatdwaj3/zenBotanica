@@ -136,7 +136,7 @@ const verifyPayment = async (req: AuthRequest, res: Response): Promise<void> => 
     });
 
     if (updatedPenalty.loanId) {
-      await prisma.loan.update({
+      await prisma.tending.update({
         where: { id: updatedPenalty.loanId },
         data: { fineAmount: 0 },
       });

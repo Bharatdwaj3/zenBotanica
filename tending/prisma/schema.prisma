@@ -12,7 +12,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model loan {
+model tending {
   id         Int       @id @default(autoincrement())
   specimenId Int
   userId     Int
@@ -21,6 +21,7 @@ model loan {
   returnedAt DateTime?
   fineAmount Float     @default(0) 
   renewalCount    Int       @default(0)
+  @@map("loan")
 }
 model fine {
   id         Int       @id @default(autoincrement())

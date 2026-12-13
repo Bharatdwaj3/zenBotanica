@@ -38,7 +38,7 @@ export default function Profile() {
   const profile = getProfile(user);
   const isMasters = Boolean(user.masters);
   const activeTendingCount = tendingsState.tendings.filter((tending) => !tending.returnedAt).length;
-  const overdueCount = tendingsState.tendings.filter(tendingsState.isOverdue).length;
+  const wiltingCount = tendingsState.tendings.filter(tendingsState.isWilting).length;
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-28 pb-20 px-6">
@@ -80,7 +80,7 @@ export default function Profile() {
           {!isAdmin && !tendingsState.loading && (
             <div className="grid grid-cols-2 gap-3 border-t border-border pt-4 mt-4">
               <StatCard label="Active Tendings" value={activeTendingCount} />
-              <StatCard label="Overdue" value={overdueCount} danger={overdueCount > 0} />
+              <StatCard label="Wilting" value={wiltingCount} danger={wiltingCount > 0} />
             </div>
           )}
         </div>

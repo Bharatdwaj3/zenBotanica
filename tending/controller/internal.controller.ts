@@ -12,7 +12,7 @@ export const getSessionCounts = async (req: Request, res: Response): Promise<voi
       ? { borrowedAt: { gte: new Date(Date.now() - days * 24 * 60 * 60 * 1000) } }
       : {};
 
-    const counts = await prisma.loan.groupBy({
+    const counts = await prisma.tending.groupBy({
       by: ['specimenId'],
       where,
       _count: { specimenId: true },
@@ -34,7 +34,7 @@ export const getSessionCounts = async (req: Request, res: Response): Promise<voi
 // Called by grove's cart checkout — tends one specimen on behalf of a user, using the same
 // caps (active-session limit, penalty threshold, role-based block) as the public borrowBook route.
 // userId/role are passed in the body since there's no real user session on an internal call.
-export const internalBorrow = async (req: Request, res: Response): Promise<void> => {
+export const internalTend = async (req: Request, res: Response): Promise<void> => {
   try {
     const { userId, role, specimenId } = req.body;
     if (!userId || !role || !specimenId) {

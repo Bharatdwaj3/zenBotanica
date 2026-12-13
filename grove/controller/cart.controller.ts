@@ -61,11 +61,11 @@ const listCart = async (req: AuthRequest, res: Response): Promise<void> => {
   }
 };
 
-// Borrows every specimen currently in the user's cart, one at a time, via tending's
-// internal /borrow endpoint (so the same caps apply as a normal borrow). Runs sequentially
-// (not Promise.all) since each borrow can change whether the next one is still allowed
-// (e.g. hitting the active-loan cap partway through the cart).
-// Only successfully-borrowed items are removed from the cart — failures stay so the user
+// Tends every specimen currently in the user's cart, one at a time, via tending's
+// internal /tend endpoint (so the same caps apply as a normal tending). Runs sequentially
+// (not Promise.all) since each tending can change whether the next one is still allowed
+// (e.g. hitting the active-tending cap partway through the cart).
+// Only successfully-tended items are removed from the cart — failures stay so the user
 // can see what didn't go through and try again later.
 const checkout = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
@@ -80,7 +80,7 @@ const checkout = async (req: AuthRequest, res: Response): Promise<void> => {
 
     const results = [];
     for (const item of cartItems) {
-      const borrowRes = await fetch(`${TENDING_SERVICE_URL}/api/v1/internal/borrow`, {
+      const tendRes = await fetch(`${TENDING_SERVICE_URL}/api/v1/internal/tend`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -88,10 +88,10 @@ const checkout = async (req: AuthRequest, res: Response): Promise<void> => {
         },
         body: JSON.stringify({ userId, role: userRole, specimenId: item.specimenId }),
       });
-      const body = await borrowRes.json();
-      results.push({ specimenId: item.specimenId, success: borrowRes.ok, message: borrowRes.ok ? "Borrowed" : body.message });
+      const body = await tendRes.json();
+      results.push({ specimenId: item.specimenId, success: tendRes.ok, message: tendRes.ok ? "Borrowed" : body.message });
 
-      if (borrowRes.ok) {
+      if (tendRes.ok) {
         await prisma.cart_item.delete({ where: { id: item.id } });
       }
     }

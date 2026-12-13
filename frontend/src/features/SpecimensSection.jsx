@@ -46,7 +46,7 @@ const SpecimensSection = () => {
       statusFilter === 'All' ||
       (statusFilter === 'Featured' && specimen.featured) ||
       (statusFilter === 'Weekly Reads' && specimen.weeklyRead) ||
-      (statusFilter === 'Out of Stock' && specimen.availableCopies === 0);
+      (statusFilter === 'Out of Stock' && specimen.availableStock === 0);
     const matchesGenre = !genreFilter || specimen.genre?.includes(genreFilter);
     return matchesSearch && matchesStatus && matchesGenre;
   });

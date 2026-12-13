@@ -26,8 +26,8 @@ export default function NewSpecimen() {
     nursery: '',
     accessionNumber: '',
     genre: [],
-    totalCopies: 1,
-    availableCopies: 1,
+    totalStock: 1,
+    availableStock: 1,
     description: '',
   });
   const [pdfFile, setPdfFile] = useState(null);
@@ -49,8 +49,8 @@ export default function NewSpecimen() {
           nursery: data.nursery || '',
           accessionNumber: data.accessionNumber || '',
           genre: data.genre || [],
-          totalCopies: data.totalCopies ?? 1,
-          availableCopies: data.availableCopies ?? 1,
+          totalStock: data.totalStock ?? 1,
+          availableStock: data.availableStock ?? 1,
           description: data.description || '',
         });
         setExistingCoverUrl(data.coverUrl || '');
@@ -138,8 +138,8 @@ export default function NewSpecimen() {
 
       const payload = {
         ...form,
-        totalCopies: Number(form.totalCopies),
-        availableCopies: Number(form.availableCopies),
+        totalStock: Number(form.totalStock),
+        availableStock: Number(form.availableStock),
         coverUrl,
         pdfUrl,
       };
@@ -248,9 +248,9 @@ export default function NewSpecimen() {
                 <label className="block text-sm font-medium text-foreground/70 mb-1">Total Copies</label>
                 <input
                   type="number"
-                  name="totalCopies"
+                  name="totalStock"
                   min="1"
-                  value={form.totalCopies}
+                  value={form.totalStock}
                   onChange={handleChange}
                   className="w-full px-4 py-2.5 bg-card border border-border rounded-xl focus:outline-none focus:border-primary transition-colors"
                 />
@@ -259,9 +259,9 @@ export default function NewSpecimen() {
                 <label className="block text-sm font-medium text-foreground/70 mb-1">Available</label>
                 <input
                   type="number"
-                  name="availableCopies"
+                  name="availableStock"
                   min="0"
-                  value={form.availableCopies}
+                  value={form.availableStock}
                   onChange={handleChange}
                   className="w-full px-4 py-2.5 bg-card border border-border rounded-xl focus:outline-none focus:border-primary transition-colors"
                 />

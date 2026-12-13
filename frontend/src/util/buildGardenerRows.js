@@ -1,4 +1,4 @@
-export const buildGardenerRows = (masterList, apprenticeList, tendings, isOverdue) => {
+export const buildGardenerRows = (masterList, apprenticeList, tendings, isWilting) => {
   const withRole = [
     ...masterList.map((p) => ({ ...p, role: 'botanist' })),
     ...apprenticeList.map((p) => ({ ...p, role: 'apprentice' })),
@@ -13,7 +13,7 @@ export const buildGardenerRows = (masterList, apprenticeList, tendings, isOverdu
       role: person.role,
       tendings: personTendings,
       activeTendings: personTendings.filter((tending) => !tending.returnedAt).length,
-      overdue: personTendings.filter(isOverdue).length,
+      wilting: personTendings.filter(isWilting).length,
       outstandingPenalties: personTendings.reduce((sum, tending) => sum + (tending.penaltyAmount || 0), 0),
     };
   });

@@ -23,7 +23,7 @@ const TendingsSection = ({
   renewingId,
   renewError,
   handleRenew,
-  isOverdue,
+  isWilting,
   totalPenaltiesOwed,
   handlePayPenalty,
   payingPenaltyForTendingId,
@@ -36,7 +36,7 @@ const TendingsSection = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [selectedGardener, setSelectedGardener] = useState(null);
-  const [showOverdueOnly, setShowOverdueOnly] = useState(false);
+  const [showWiltingOnly, setShowWiltingOnly] = useState(false);
   const [showIssueModal, setShowIssueModal] = useState(false);
   const [issueSpecimen, setIssueSpecimen] = useState(null);
   const [specimenQuery, setSpecimenQuery] = useState('');
@@ -63,7 +63,7 @@ const TendingsSection = ({
     <TendingListItem
       key={tending.id}
       tending={tending}
-      overdue={isOverdue(tending)}
+      wilting={isWilting(tending)}
       returning={returningId === tending.id}
       onReturn={handleReturn}
       payingPenalty={payingPenaltyForTendingId === tending.id}
@@ -81,7 +81,7 @@ const TendingsSection = ({
         {payPenaltyError && <p className="text-sm text-red-500 mb-6">{payPenaltyError}</p>}
         <TendingsTable
           tendings={tendings}
-          isOverdue={isOverdue}
+          isWilting={isWilting}
           onReturn={handleReturn}
           returningId={returningId}
           onRenew={handleRenew}
@@ -94,19 +94,19 @@ const TendingsSection = ({
     );
   }
 
-  const allRows = buildGardenerRows(masterList, apprenticeList, tendings, isOverdue);
+  const allRows = buildGardenerRows(masterList, apprenticeList, tendings, isWilting);
   const directoryUserIds = new Set(allRows.map((row) => row.userId).filter(Boolean));
   const unresolvedTendings = tendings.filter((tending) => !directoryUserIds.has(tending.userId));
 
   const visibleRows = allRows.filter((row) => {
     const matchesRole = roleFilter === 'all' || row.role === roleFilter;
     const matchesSearch = row.name.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesOverdue = !showOverdueOnly || row.overdue > 0;
-    return matchesRole && matchesSearch && matchesOverdue;
+    const matchesWilting = !showWiltingOnly || row.wilting > 0;
+    return matchesRole && matchesSearch && matchesWilting;
   });
 
   const activeTendingCount = tendings.filter((tending) => !tending.returnedAt).length;
-  const overdueCount = tendings.filter(isOverdue).length;
+  const wiltingCount = tendings.filter(isWilting).length;
   const totalGardeners = masterList.length + apprenticeList.length;
 
   return (
@@ -138,10 +138,10 @@ const TendingsSection = ({
         <StatCard label="Active Tendings" value={activeTendingCount} />
         <StatCard
           label="Wilting Items"
-          value={overdueCount}
-          danger={overdueCount > 0}
-          onClick={() => setShowOverdueOnly((prev) => !prev)}
-          active={showOverdueOnly}
+          value={wiltingCount}
+          danger={wiltingCount > 0}
+          onClick={() => setShowWiltingOnly((prev) => !prev)}
+          active={showWiltingOnly}
         />
         <StatCard label="Unpaid Penalties" value={`₹${totalPenaltiesOwed}`} danger={totalPenaltiesOwed > 0} />
         <StatCard label="Total Gardeners" value={totalGardeners} />
@@ -171,7 +171,7 @@ const TendingsSection = ({
           </p>
           <TendingsTable
             tendings={unresolvedTendings}
-            isOverdue={isOverdue}
+            isWilting={isWilting}
             onReturn={handleReturn}
             returningId={returningId}
             onWaivePenalty={handleWaivePenalty}

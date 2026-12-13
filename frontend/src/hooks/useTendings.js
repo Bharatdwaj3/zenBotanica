@@ -134,7 +134,7 @@ export function useTendings(isAdmin) {
     }
   };
 
-  const isOverdue = (tending) => !tending.returnedAt && new Date(tending.dueAt) < new Date();
+  const isWilting = (tending) => !tending.returnedAt && new Date(tending.dueAt) < new Date();
   const totalPenaltiesOwed = tendings.reduce((sum, tending) => sum + (tending.penaltyAmount || 0), 0);
 
   return {
@@ -147,7 +147,7 @@ export function useTendings(isAdmin) {
     renewingId,
     renewError,
     handleRenew,
-    isOverdue,
+    isWilting,
     totalPenaltiesOwed,
     handlePayPenalty,
     payingPenaltyForTendingId,

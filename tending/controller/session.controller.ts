@@ -40,7 +40,7 @@ const getSpecimen = async (specimenId: number) => {
 };
 
 // Shared borrow logic — used by both the public `borrowBook` route (real user, via cookie/JWT)
-// and the internal `/internal/borrow` route (called by grove's cart checkout, no user session).
+// and the internal `/internal/tend` route (called by grove's cart checkout, no user session).
 // Returns a plain { status, body } result instead of writing to `res` directly, so both callers
 // can decide how to respond (one HTTP call vs. one entry in a checkout results list).
 const attemptBorrow = async (userId: number, userRole: string, specimenId: number) => {
@@ -53,18 +53,18 @@ const attemptBorrow = async (userId: number, userRole: string, specimenId: numbe
   if (!specimen) {
     return { status: 404, body: { message: "Specimen not found" } };
   }
-  if (specimen.availableCopies < 1) {
+  if (specimen.availableStock < 1) {
     return { status: 409, body: { message: "No copies currently available" } };
   }
 
-  const activeCareSessionCount = await prisma.loan.count({
+  const activeCareSessionCount = await prisma.tending.count({
     where: { userId, returnedAt: null },
   });
   if (activeCareSessionCount >= maxActive) {
     return { status: 403, body: { message: `You have reached the maximum of ${maxActive} active careSessions` } };
   }
 
-  const unpaidCareSessionPenaltys = await prisma.loan.aggregate({
+  const unpaidCareSessionPenaltys = await prisma.tending.aggregate({
     where: { userId, fineAmount: { gt: 0 } },
     _sum: { fineAmount: true },
   });
@@ -80,13 +80,13 @@ const attemptBorrow = async (userId: number, userRole: string, specimenId: numbe
   const dueAt = new Date();
   dueAt.setDate(dueAt.getDate() + SESSION_PERIOD_DAYS);
 
-  const careSession = await prisma.loan.create({
+  const careSession = await prisma.tending.create({
     data: { specimenId: specimen.id, userId, dueAt },
   });
 
   const groveRes = await adjustSpecimenCopies(specimen.id, -1);
   if (!(groveRes as any).ok) {
-    await prisma.loan.delete({ where: { id: careSession.id } });
+    await prisma.tending.delete({ where: { id: careSession.id } });
     return { status: 502, body: { message: "Could not reserve a copy right now — please try again" } };
   }
 
@@ -153,7 +153,7 @@ const returnBook = async (req: AuthRequest, res: Response): Promise<void> => {
     const userId = req.user?.id;
     const isAdmin = req.user?.role === "admin";
 
-    const careSession = await prisma.loan.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
@@ -171,7 +171,7 @@ const returnBook = async (req: AuthRequest, res: Response): Promise<void> => {
     const daysLate = Math.max(0, Math.ceil((returnedAt.getTime() - careSession.dueAt.getTime()) / (1000 * 60 * 60 * 24)));
     const fineAmount = daysLate * PENALTY_PER_DAY;
 
-    const updatedCareSession = await prisma.loan.update({
+    const updatedCareSession = await prisma.tending.update({
       where: { id: loanId },
       data: { returnedAt, fineAmount },
     });
@@ -189,7 +189,7 @@ const returnBook = async (req: AuthRequest, res: Response): Promise<void> => {
 
 const listMyCareSessions = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const careSessions = await prisma.loan.findMany({
+    const careSessions = await prisma.tending.findMany({
       where: { userId: req.user?.id },
       orderBy: { borrowedAt: "desc" },
     });
@@ -222,7 +222,7 @@ const attachUserInfo = async (careSessions: any[]) => {
 
 const listAllCareSessions = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const careSessions = await prisma.loan.findMany({ orderBy: { borrowedAt: "desc" } });
+    const careSessions = await prisma.tending.findMany({ orderBy: { borrowedAt: "desc" } });
     const careSessionsWithInfo = careSessions.map(withOverdueInfo);
     const enrichedCareSessions = await attachUserInfo(careSessionsWithInfo);
     res.status(200).json(enrichedCareSessions);
@@ -232,9 +232,9 @@ const listAllCareSessions = async (req: AuthRequest, res: Response): Promise<voi
   }
 };
 
-const listOverdueCareSessions = async (req: AuthRequest, res: Response): Promise<void> => {
+const listWiltingCareSessions = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const careSessions = await prisma.loan.findMany({
+    const careSessions = await prisma.tending.findMany({
       where: {
         returnedAt: null,
         dueAt: { lt: new Date() },
@@ -243,7 +243,7 @@ const listOverdueCareSessions = async (req: AuthRequest, res: Response): Promise
     });
     res.status(200).json(careSessions.map(withOverdueInfo));
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to fetch overdue careSessions";
+    const message = error instanceof Error ? error.message : "Failed to fetch wilting careSessions";
     res.status(500).json({ message });
   }
 };
@@ -254,7 +254,7 @@ const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
     const userId = req.user?.id;
     const isAdmin = req.user?.role === "admin";
 
-    const careSession = await prisma.loan.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
@@ -276,7 +276,7 @@ const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
     const newDueAt = new Date(careSession.dueAt);
     newDueAt.setDate(newDueAt.getDate() + SESSION_PERIOD_DAYS);
 
-    const updatedCareSession = await prisma.loan.update({
+    const updatedCareSession = await prisma.tending.update({
       where: { id: loanId },
       data: { dueAt: newDueAt, renewalCount: { increment: 1 } },
     });
@@ -288,9 +288,9 @@ const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
   }
 };
 
-export { borrowBook, issueCareSessionForMember, returnBook, listMyCareSessions, listAllCareSessions, listOverdueCareSessions, renewBook, attemptBorrow, createCareSessionPenalty, waiveCareSessionPenalty };
+export { borrowBook, issueCareSessionForMember, returnBook, listMyCareSessions, listAllCareSessions, listWiltingCareSessions, renewBook, attemptBorrow, createCareSessionPenalty, waiveCareSessionPenalty };
 
-// Creates (or returns the existing) payable `penalty` record for an overdue careSession's
+// Creates (or returns the existing) payable `penalty` record for a wilting careSession's
 // fineAmount, so the existing Razorpay penalty-payment flow can handle it. Idempotent —
 // safe to call every time the "Pay Penalty" button is clicked.
 const createCareSessionPenalty = async (req: AuthRequest, res: Response): Promise<void> => {
@@ -298,7 +298,7 @@ const createCareSessionPenalty = async (req: AuthRequest, res: Response): Promis
     const loanId = Number(req.params.id);
     const userId = req.user?.id;
 
-    const careSession = await prisma.loan.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
@@ -339,7 +339,7 @@ const waiveCareSessionPenalty = async (req: AuthRequest, res: Response): Promise
     const loanId = Number(req.params.id);
     const adminId = req.user?.id;
 
-    const careSession = await prisma.loan.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
@@ -364,7 +364,7 @@ const waiveCareSessionPenalty = async (req: AuthRequest, res: Response): Promise
       },
     });
 
-    const updatedCareSession = await prisma.loan.update({
+    const updatedCareSession = await prisma.tending.update({
       where: { id: careSession.id },
       data: { fineAmount: 0 },
     });

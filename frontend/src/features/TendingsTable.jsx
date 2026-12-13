@@ -10,7 +10,7 @@ const MAX_RENEWALS = 2;
 // someone else's tending isn't a thing admins do here).
 const TendingsTable = ({
   tendings,
-  isOverdue,
+  isWilting,
   onReturn,
   returningId,
   onRenew,
@@ -29,8 +29,8 @@ const TendingsTable = ({
   // Numeric group keys (0/1) return 0 for equal-status pairs, which is
   // what makes this sort stable — unlike a bare -1/1 ternary.
   const visibleTendings = [...unsortedVisibleTendings].sort((a, b) => {
-    const aGroup = isOverdue(a) ? 0 : 1;
-    const bGroup = isOverdue(b) ? 0 : 1;
+    const aGroup = isWilting(a) ? 0 : 1;
+    const bGroup = isWilting(b) ? 0 : 1;
     if (aGroup !== bGroup) return aGroup - bGroup;
     return new Date(a.dueAt) - new Date(b.dueAt);
   });
@@ -75,7 +75,7 @@ const TendingsTable = ({
             </thead>
             <tbody>
               {visibleTendings.map((tending) => {
-                const overdue = isOverdue(tending);
+                const wilting = isWilting(tending);
                 return (
                   <tr key={tending.id} className="border-b border-border last:border-0 hover:bg-foreground/5">
                     <td className="p-4">
@@ -92,7 +92,7 @@ const TendingsTable = ({
                     <td className="p-4">
                       {tending.returnedAt ? (
                         <span className="text-green-600">Returned</span>
-                      ) : overdue ? (
+                      ) : wilting ? (
                         <span className="text-red-500">Wilting</span>
                       ) : (
                         <span className="text-foreground/60">{checkedOutLabel}</span>
@@ -116,7 +116,7 @@ const TendingsTable = ({
                             {returningId === tending.id ? 'Returning...' : 'Return'}
                           </button>
                         )}
-                        {!tending.returnedAt && !overdue && onRenew && (tending.renewalCount ?? 0) < MAX_RENEWALS && (
+                        {!tending.returnedAt && !wilting && onRenew && (tending.renewalCount ?? 0) < MAX_RENEWALS && (
                           <button
                             onClick={() => onRenew(tending.id)}
                             disabled={renewingId === tending.id}

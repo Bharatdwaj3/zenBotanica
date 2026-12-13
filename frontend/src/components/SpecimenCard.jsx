@@ -115,8 +115,8 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
 
         <div className="mt-auto pt-3 border-t border-border flex items-center justify-between text-xs text-foreground/50">
           <span>{specimen.nursery}</span>
-          <span className={specimen.availableCopies > 0 ? 'text-secondary font-semibold' : 'text-primary font-semibold'}>
-            {specimen.availableCopies > 0 ? `${specimen.availableCopies} available` : 'Unavailable'}
+          <span className={specimen.availableStock > 0 ? 'text-secondary font-semibold' : 'text-primary font-semibold'}>
+            {specimen.availableStock > 0 ? `${specimen.availableStock} available` : 'Unavailable'}
           </span>
         </div>
       </div>

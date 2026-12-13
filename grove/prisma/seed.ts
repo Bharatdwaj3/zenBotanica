@@ -20,7 +20,7 @@ async function main() {
       update: {},
       create: {
         title: b.title, cultivator: b.cultivator, nursery: b.nursery, accessionNumber: b.accessionNumber,
-        genre: b.genre as any, totalCopies: 5, availableCopies: 5,
+        genre: b.genre as any, totalStock: 5, availableStock: 5,
         coverUrl: `https://covers.openlibrary.org/b/isbn/${b.accessionNumber}-M.jpg`,
       },
     });

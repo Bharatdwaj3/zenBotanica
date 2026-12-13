@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Leaf, Clock, AlertCircle, CheckCircle2 } from 'lucide-react';
 
-const TendingListItem = ({ tending, overdue, returning, onReturn, payingPenalty, onPayPenalty, isAdmin }) => {
+const TendingListItem = ({ tending, wilting, returning, onReturn, payingPenalty, onPayPenalty, isAdmin }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -29,7 +29,7 @@ const TendingListItem = ({ tending, overdue, returning, onReturn, payingPenalty,
           <span className="inline-flex items-center gap-1 text-xs text-primary mt-1">
             <CheckCircle2 size={12} /> Returned
           </span>
-        ) : overdue ? (
+        ) : wilting ? (
           <span className="inline-flex items-center gap-1 text-xs text-red-500 mt-1">
             <AlertCircle size={12} /> Wilting
           </span>

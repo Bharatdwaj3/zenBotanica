@@ -31,8 +31,8 @@ model specimen {
   nursery       String
   accessionNumber            String    @unique
   genre           Genre[]
-  totalCopies     Int       @default(1)
-  availableCopies Int       @default(1)
+  totalStock     Int       @default(1) @map("totalCopies")
+  availableStock Int       @default(1) @map("availableCopies")
   coverUrl        String?
   pdfUrl          String?
   description     String?

@@ -67,21 +67,21 @@ async function main() {
     specimenIds.push(await resolveSpecimenId(accessionNumber));
   }
 
-  // Mix of session states: active (not due yet), overdue, returned
+  // Mix of session states: active (not due yet), wilting, returned
   const sessionPlan = [
     { userIndex: 0, bookIndex: 0, dueInDays: 10, returned: false },  // active
-    { userIndex: 1, bookIndex: 1, dueInDays: -3, returned: false },  // overdue
+    { userIndex: 1, bookIndex: 1, dueInDays: -3, returned: false },  // wilting
     { userIndex: 2, bookIndex: 2, dueInDays: -1, returned: true },   // returned late
     { userIndex: 3, bookIndex: 3, dueInDays: 14, returned: false },  // active
-    { userIndex: 4, bookIndex: 4, dueInDays: -7, returned: false },  // overdue
+    { userIndex: 4, bookIndex: 4, dueInDays: -7, returned: false },  // wilting
     { userIndex: 5, bookIndex: 5, dueInDays: 5, returned: true },    // returned on time
     { userIndex: 6, bookIndex: 6, dueInDays: 7, returned: false },   // active
-    { userIndex: 7, bookIndex: 7, dueInDays: -5, returned: false },  // overdue
+    { userIndex: 7, bookIndex: 7, dueInDays: -5, returned: false },  // wilting
   ];
 
   console.log('Seeding sessions...');
   for (const l of sessionPlan) {
-    await prisma.loan.create({
+    await prisma.tending.create({
       data: {
         userId: userIds[l.userIndex],
         specimenId: specimenIds[l.bookIndex],

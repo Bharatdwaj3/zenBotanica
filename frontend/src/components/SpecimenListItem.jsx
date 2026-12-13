@@ -26,7 +26,7 @@ const GENRE_LABELS = {
 const formatGenre = (genre) => GENRE_LABELS[genre] || genre.charAt(0) + genre.slice(1).toLowerCase();
 
 const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onToggleWeeklyRead }) => {
-  const outOfStock = specimen.availableCopies === 0;
+  const outOfStock = specimen.availableStock === 0;
 
   return (
     <div
@@ -74,7 +74,7 @@ const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onTo
       )}
 
       <p className="text-xs text-foreground/50 mb-3">
-        {specimen.availableCopies} / {specimen.totalCopies} available
+        {specimen.availableStock} / {specimen.totalStock} available
       </p>
 
       <div className="mt-auto pt-3 border-t border-border space-y-2">

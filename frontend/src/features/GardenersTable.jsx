@@ -25,7 +25,7 @@ const GardenersTable = ({ rows, onSelect }) => (
             <td className="p-4 font-semibold">{row.name}</td>
             <td className="p-4 text-foreground/60 capitalize">{row.role}</td>
             <td className="p-4"><CountCell count={row.activeTendings} /></td>
-            <td className="p-4"><CountCell count={row.overdue} tone="danger" /></td>
+            <td className="p-4"><CountCell count={row.wilting} tone="danger" /></td>
             <td className="p-4">
               {row.outstandingPenalties > 0 ? (
                 <span className="text-red-500 font-semibold">₹{row.outstandingPenalties}</span>

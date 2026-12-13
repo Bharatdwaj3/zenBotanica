@@ -29,16 +29,16 @@ const getUserEmail = async (userId: number): Promise<string | null> => {
   }
 };
 
-// Sends care-reminders for: (a) sessions overdue right now, and (b) sessions due within 
+// Sends care-reminders for: (a) sessions wilting right now, and (b) sessions due within 
 // the next DUE_SOON_WINDOW_DAYS days. Runs once a day.
 export const runCareReminderCheck = async (): Promise<void> => {
-  console.log('[care-reminder.job] Running daily overdue/due-soon check...');
+  console.log('[care-reminder.job] Running daily wilting/due-soon check...');
 
   const now = new Date();
   const dueSoonThreshold = new Date();
   dueSoonThreshold.setDate(dueSoonThreshold.getDate() + DUE_SOON_WINDOW_DAYS);
 
-  const sessionsToRemind = await prisma.loan.findMany({
+  const sessionsToRemind = await prisma.tending.findMany({
     where: {
       returnedAt: null,
       dueAt: { lt: dueSoonThreshold },

@@ -29,20 +29,20 @@ const getSpecimen = async (req: Request<{ id: string }>, res: Response): Promise
 
 const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { title, cultivator, nursery, accessionNumber, genre, totalCopies, coverUrl, pdfUrl, description } = req.body;
+    const { title, cultivator, nursery, accessionNumber, genre, totalStock, coverUrl, pdfUrl, description } = req.body;
 
     if (!title || !cultivator || !accessionNumber) {
       res.status(400).json({ message: "title, cultivator, and accessionNumber are required" });
       return;
     }
 
-    const copies = Number(totalCopies) || 1;
+    const copies = Number(totalStock) || 1;
 
     const specimen = await prisma.specimen.create({
       data: {
         title, cultivator, nursery, accessionNumber, genre,
-        description, totalCopies: copies,
-        availableCopies: copies,
+        description, totalStock: copies,
+        availableStock: copies,
         coverUrl,
         pdfUrl,
         addedByUserId: req.user?.id,
@@ -61,10 +61,10 @@ const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> 
 
 const updateSpecimen = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
   try {
-    const { title, cultivator, nursery, accessionNumber, genre, totalCopies, coverUrl, pdfUrl, description } = req.body;
+    const { title, cultivator, nursery, accessionNumber, genre, totalStock, coverUrl, pdfUrl, description } = req.body;
     const specimen = await prisma.specimen.update({
       where: { id: Number(req.params.id) },
-      data: { title, cultivator, nursery, accessionNumber, genre, totalCopies, coverUrl, pdfUrl, description },
+      data: { title, cultivator, nursery, accessionNumber, genre, totalStock, coverUrl, pdfUrl, description },
     });
     res.status(200).json(specimen);
   } catch (error) {
@@ -91,7 +91,7 @@ const adjustCopies = async (req: Request<{ id: string }>, res: Response): Promis
     const { delta } = req.body; 
     const specimen = await prisma.specimen.update({
       where: { id: Number(req.params.id) },
-      data: { availableCopies: { increment: Number(delta) } },
+      data: { availableStock: { increment: Number(delta) } },
     });
     res.status(200).json(specimen);
   } catch (error) {
@@ -146,16 +146,16 @@ const getTrending = async (req: Request, res: Response): Promise<void> => {
   try {
     const limit = Number(req.query.limit) || 10;
     const days = Number(req.query.days) || 7;
-    const loanCountsRes = await fetch(`${TENDING_SERVICE_URL}/api/v1/internal/session-counts?days=${days}`, {
+    const tendingCountsRes = await fetch(`${TENDING_SERVICE_URL}/api/v1/internal/session-counts?days=${days}`, {
       headers: { "x-internal-secret": INTERNAL_SERVICE_SECRET },
     });
-    if (!loanCountsRes.ok) {
+    if (!tendingCountsRes.ok) {
       res.status(502).json({ message: "Failed to reach tending service" });
       return;
     }
-    const loanCounts: { specimenId: number; count: number }[] = await loanCountsRes.json();
+    const tendingCounts: { specimenId: number; count: number }[] = await tendingCountsRes.json();
 
-    const topIds = loanCounts.slice(0, limit).map((lc) => lc.specimenId);
+    const topIds = tendingCounts.slice(0, limit).map((lc) => lc.specimenId);
     if (topIds.length === 0) {
       res.status(200).json([]);
       return;
@@ -165,10 +165,10 @@ const getTrending = async (req: Request, res: Response): Promise<void> => {
       where: { id: { in: topIds }, deletedAt: null },
     });
 
-    const countBySpecimenId = new Map(loanCounts.map((lc) => [lc.specimenId, lc.count]));
+    const countBySpecimenId = new Map(tendingCounts.map((lc) => [lc.specimenId, lc.count]));
     const sortedSpecimens = specimens
-      .map((specimen) => ({ ...specimen, borrowCount: countBySpecimenId.get(specimen.id) || 0 }))
-      .sort((a, b) => b.borrowCount - a.borrowCount);
+      .map((specimen) => ({ ...specimen, tendCount: countBySpecimenId.get(specimen.id) || 0 }))
+      .sort((a, b) => b.tendCount - a.tendCount);
 
     res.status(200).json(sortedSpecimens);
   } catch (error) {
