@@ -130,7 +130,7 @@ const TendingsSection = ({
           onClick={() => window.location.href = "/staff/new"}
           className="btn-outline"
         >
-          <span className="text-lg leading-none">+</span> Add New Specimen
+          <span className="text-lg leading-none">+</span> Add New Plant
         </button>
       </div>
 
@@ -190,7 +190,7 @@ const TendingsSection = ({
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1.5">Specimen</label>
+                <label className="block text-sm font-medium mb-1.5">Plant</label>
                 {issueSpecimen ? (
                   <div className="flex items-center justify-between px-3 py-2 rounded-xl border border-border bg-background text-sm">
                     <span className="truncate">{issueSpecimen.title} — {issueSpecimen.cultivator}</span>

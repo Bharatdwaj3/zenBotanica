@@ -66,7 +66,7 @@ const TendingsTable = ({
             <thead>
               <tr className="table-header-row">
                 <th className="p-4">Cover</th>
-                <th className="p-4">Specimen</th>
+                <th className="p-4">Plant</th>
                 <th className="p-4">Due Date</th>
                 <th className="p-4">Status</th>
                 <th className="p-4">Penalty</th>
@@ -87,7 +87,7 @@ const TendingsTable = ({
                         )}
                       </div>
                     </td>
-                    <td className="p-4 font-semibold">{tending.specimen?.title ?? `Specimen #${tending.specimenId}`}</td>
+                    <td className="p-4 font-semibold">{tending.specimen?.title ?? `Plant #${tending.specimenId}`}</td>
                     <td className="p-4 text-foreground/60">{new Date(tending.dueAt).toLocaleDateString()}</td>
                     <td className="p-4">
                       {tending.returnedAt ? (

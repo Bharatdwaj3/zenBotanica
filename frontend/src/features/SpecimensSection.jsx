@@ -84,13 +84,13 @@ const SpecimensSection = () => {
           />
         </div>
 
-      {/* Add New Specimen quick action */}
+      {/* Add New Plant quick action */}
       <button
         type="button"
         onClick={() => window.location.href = "/staff/new"}
         className="btn-primary whitespace-nowrap"
       >
-        <span className="text-lg leading-none">+</span> Add New Specimen
+        <span className="text-lg leading-none">+</span> Add New Plant
       </button>
         <div className="flex gap-2 flex-wrap">
           {STATUS_FILTERS.map((status) => (

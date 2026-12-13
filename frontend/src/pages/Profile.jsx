@@ -102,7 +102,7 @@ export default function Profile() {
                   section === 'specimens' ? 'bg-primary text-white border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
                 }`}
               >
-                <Grove size={16} /> Specimens
+                <Grove size={16} /> Plants
               </button>
             </>
           ) : (

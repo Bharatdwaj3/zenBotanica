@@ -281,7 +281,7 @@ export default function NewSpecimen() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground/70 mb-1">Specimen PDF (optional)</label>
+              <label className="block text-sm font-medium text-foreground/70 mb-1">Care guide PDF (optional)</label>
               <input
                 type="file"
                 accept="application/pdf"
@@ -362,7 +362,7 @@ export default function NewSpecimen() {
               className="w-full justify-center btn-primary disabled:opacity-50"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              {saving ? (isEditing ? 'Saving...' : 'Adding...') : (isEditing ? 'Save Changes' : 'Add Specimen')}
+              {saving ? (isEditing ? 'Saving...' : 'Adding...') : (isEditing ? 'Save Changes' : 'Add Plant')}
               {!saving && <Save className="h-4 w-4" />}
             </button>
           </form>
