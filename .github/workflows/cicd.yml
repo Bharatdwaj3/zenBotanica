@@ -93,23 +93,14 @@ jobs:
             -e "/^  - name: ghcr.io\/bharatdwaj3\/frontend$/,/newTag:/ s|newTag: .*|newTag: \"${{ env.SHORT_SHA }}\"|" \
             -e "/^  - name: marketplace$/,/newTag:/ s|newTag: .*|newTag: \"${{ env.SHORT_SHA }}\"|" \
             -e "/^  - name: visitor-services$/,/newTag:/ s|newTag: .*|newTag: \"${{ env.SHORT_SHA }}\"|" \
-            k8s/services/kustomization.yaml
-      - name: Update image tags in Helm values.yaml
-        run: |
-          sed -i \
-            -e "/^grove:$/,/tag:/ s|tag: .*|tag: \"${{ env.SHORT_SHA }}\"|" \
-            -e "/^tending:$/,/tag:/ s|tag: .*|tag: \"${{ env.SHORT_SHA }}\"|" \
-            -e "/^gardeners:$/,/tag:/ s|tag: .*|tag: \"${{ env.SHORT_SHA }}\"|" \
-            -e "/^frontend:$/,/tag:/ s|tag: .*|tag: \"${{ env.SHORT_SHA }}\"|" \
-            -e "/^marketplace:$/,/tag:/ s|tag: .*|tag: \"${{ env.SHORT_SHA }}\"|" \
-            -e "/^visitorServices:$/,/tag:/ s|tag: .*|tag: \"${{ env.SHORT_SHA }}\"|" \
-            infra/helm/bonsai-services/values.yaml
+            k8s/nam-bonsai/workloads/kustomization.yaml
       - name: Commit and push updated manifest
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add k8s/services/kustomization.yaml infra/helm/bonsai-services/values.yaml
+          git add k8s/nam-bonsai/workloads/kustomization.yaml
           git commit -m "chore: update image tags to ${SHORT_SHA} [skip ci]" || echo "No changes to commit"
+          git pull --rebase origin main
           git push
 
   validate-observability:
@@ -121,4 +112,4 @@ jobs:
         uses: azure/setup-kubectl@v4
 
       - name: Validate observability manifests render correctly
-        run: kubectl kustomize k8s/observability/ > /dev/null
+        run: kubectl kustomize k8s/nam-bonsai/observability > /dev/null
