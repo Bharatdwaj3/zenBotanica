@@ -18,7 +18,7 @@ const Footer = () => {
             </Link>
             <p className="mt-4 text-foreground/50 text-sm max-w-xs">
               Your digital and walk-in grove.<br />
-              Tend, read, and renew — all in one place.
+              Tend, read, and extend — all in one place.
             </p>
           </div>
 

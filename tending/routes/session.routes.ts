@@ -8,7 +8,7 @@ import {
   listMyCareSessions, 
   listAllCareSessions, 
   listWiltingCareSessions,
-  renewBook,
+  extendTending,
   createCareSessionPenalty,
   waiveCareSessionPenalty,
 } from "../controller/session.controller.ts";
@@ -20,7 +20,7 @@ router.post("/", authUser, checkPermission("tendPlant"), tendPlant);
 router.post("/issue", authUser, checkPermission("issueSession"), issueCareSessionForMember);
 router.put("/:id/return", authUser, checkPermission("returnPlant"), returnPlant);
 router.get("/mine", authUser, checkPermission("viewSession"), listMyCareSessions);
-router.put("/:id/renew", authUser, checkPermission("returnPlant"), renewBook);
+router.put("/:id/extend", authUser, checkPermission("returnPlant"), extendTending);
 router.post("/:id/create-penalty", authUser, checkPermission("payPenalty"), createCareSessionPenalty);
 router.patch("/:id/waive-penalty", authUser, checkPermission("issuePenalty"), waiveCareSessionPenalty);
 router.get("/wilting", authUser, checkPermission("listSession"), listWiltingCareSessions);

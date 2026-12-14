@@ -46,7 +46,7 @@ export const tendAll = createAsyncThunk(
       const res = await tendCart();
       return res.data;
     } catch (err) {
-      return rejectWithValue(err.response?.data?.message || 'Checkout failed');
+      return rejectWithValue(err.response?.data?.message || 'Tending failed');
     }
   }
 );

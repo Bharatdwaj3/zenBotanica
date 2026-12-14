@@ -15,7 +15,7 @@ groveApi.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
       try {
-        // Catalog can't refresh its own tokens — only Gardeners can.
+        // Grove can't refresh its own tokens — only Gardeners can.
         await gardenersApi.post('/auth/refresh');
         return groveApi(originalRequest);
       } catch (refreshError) {

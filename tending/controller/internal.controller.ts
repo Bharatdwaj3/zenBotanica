@@ -31,7 +31,7 @@ export const getSessionCounts = async (req: Request, res: Response): Promise<voi
   }
 };
 
-// Called by grove's cart checkout — tends one specimen on behalf of a user, using the same
+// Called by grove's cart tend-all — tends one specimen on behalf of a user, using the same
 // caps (active-session limit, penalty threshold, role-based block) as the public tendPlant route.
 // userId/role are passed in the body since there's no real user session on an internal call.
 export const internalTend = async (req: Request, res: Response): Promise<void> => {

@@ -19,7 +19,7 @@ const ContentDetails = () => {
   const [tending, setTending] = useState(false);
   const [tendMessage, setTendMessage] = useState('');
   const [error, setError] = useState('');
-  const [similarByAuthor, setSimilarByAuthor] = useState([]);
+  const [similarByCultivator, setSimilarByCultivator] = useState([]);
   const [similarByGenre, setSimilarByGenre] = useState([]);
 
   const isBookmarked = specimen ? specimenmarkedSpecimens.some((b) => b.id === specimen.id) : false;
@@ -30,10 +30,10 @@ const ContentDetails = () => {
         const { data } = await getSpecimen(id);
         setSpecimen(data);
         getSimilarSpecimens(id).then((res) => {
-          setSimilarByAuthor(res.data.byAuthor || []);
+          setSimilarByCultivator(res.data.byCultivator || []);
           setSimilarByGenre(res.data.byGenre || []);
         }).catch(() => {
-          setSimilarByAuthor([]);
+          setSimilarByCultivator([]);
           setSimilarByGenre([]);
         });
       } catch {
@@ -153,7 +153,7 @@ const ContentDetails = () => {
             {tendMessage && <p className={`mt-4 text-sm font-medium ${tendMessage.includes('success') ? 'text-green-500' : 'text-red-500'}`}>{tendMessage}</p>}
           </div>
         </div>
-        <SimilarSpecimensRow title="More from this cultivator" specimens={similarByAuthor} />
+        <SimilarSpecimensRow title="More from this cultivator" specimens={similarByCultivator} />
         <SimilarSpecimensRow title="More in this category" specimens={similarByGenre} />
       </div>
     </div>

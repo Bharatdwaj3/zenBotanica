@@ -20,7 +20,7 @@ model tending {
   dueAt      DateTime
   returnedAt DateTime?
   penaltyAmount Float     @default(0) @map("fineAmount")
-  renewalCount    Int       @default(0)
+  extensionCount    Int       @default(0) @map("renewalCount")
   @@map("loan")
 }
 model penalty {

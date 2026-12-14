@@ -5,7 +5,7 @@ import type { Request, Response } from "express";
 import type { Response as ExpressResponse } from "express";
 
 const SESSION_PERIOD_DAYS = 14;
-const MAX_RENEWALS = 2;
+const MAX_EXTENSIONS = 2;
 const PENALTY_PER_DAY = 50;
 const MAX_UNPAID_PENALTYS = 1000;
 const MAX_ACTIVE_SESSIONS: Record<string, number> = {
@@ -40,13 +40,13 @@ const getSpecimen = async (specimenId: number) => {
 };
 
 // Shared tending logic — used by both the public `tendPlant` route (real user, via cookie/JWT)
-// and the internal `/internal/tend` route (called by grove's cart checkout, no user session).
+// and the internal `/internal/tend` route (called by grove's cart tend-all, no user session).
 // Returns a plain { status, body } result instead of writing to `res` directly, so both callers
-// can decide how to respond (one HTTP call vs. one entry in a checkout results list).
+// can decide how to respond (one HTTP call vs. one entry in a tend-all results list).
 const attemptTend = async (userId: number, userRole: string, specimenId: number) => {
   const maxActive = MAX_ACTIVE_SESSIONS[userRole] ?? 0;
   if (maxActive === 0) {
-    return { status: 403, body: { message: "Your role is not permitted to borrow books" } };
+    return { status: 403, body: { message: "Your role is not permitted to tend plants" } };
   }
 
   const specimen = await getSpecimen(specimenId);
@@ -74,7 +74,7 @@ const attemptTend = async (userId: number, userRole: string, specimenId: number)
   });
   const totalUnpaid = (unpaidCareSessionPenaltys._sum.penaltyAmount || 0) + (unpaidIssuedPenaltys._sum.amount || 0);
   if (totalUnpaid > MAX_UNPAID_PENALTYS) {
-    return { status: 403, body: { message: `You have unpaid penaltys of ${totalUnpaid} — please clear them before borrowing` } };
+    return { status: 403, body: { message: `You have unpaid penalties of ${totalUnpaid} — please clear them before borrowing` } };
   }
 
   const dueAt = new Date();
@@ -114,7 +114,7 @@ const tendPlant = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
 
 // Admin-only: issues a careSession on behalf of a chosen member. `tendPlant` above
 // always uses the caller's own id/role — that's correct for self-service
-// borrowing, but useless for an admin issuing on someone else's behalf
+// tending, but useless for an admin issuing on someone else's behalf
 // (admins have a 0-careSession cap, so it would always 403). This looks up the
 // target member's real role server-side rather than trusting the client.
 const issueCareSessionForMember = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
@@ -248,7 +248,7 @@ const listWiltingCareSessions = async (req: AuthRequest, res: Response): Promise
   }
 };
 
-const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
+const extendTending = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
   try {
     const tendingId = Number(req.params.id);
     const userId = req.user?.id;
@@ -264,12 +264,12 @@ const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
       return;
     }
     if (careSession.userId !== userId && !isAdmin) {
-      res.status(403).json({ message: "You can only renew your own careSessions" });
+      res.status(403).json({ message: "You can only extend your own careSessions" });
       return;
     }
 
-    if (careSession.renewalCount >= MAX_RENEWALS) {
-      res.status(400).json({ message: `You have reached the maximum of ${MAX_RENEWALS} renewals for this careSession` });
+    if (careSession.extensionCount >= MAX_EXTENSIONS) {
+      res.status(400).json({ message: `You have reached the maximum of ${MAX_EXTENSIONS} extensions for this careSession` });
       return;
     }
 
@@ -278,17 +278,17 @@ const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
 
     const updatedCareSession = await prisma.tending.update({
       where: { id: tendingId },
-      data: { dueAt: newDueAt, renewalCount: { increment: 1 } },
+      data: { dueAt: newDueAt, extensionCount: { increment: 1 } },
     });
 
     res.status(200).json(updatedCareSession);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to renew specimen";
+    const message = error instanceof Error ? error.message : "Failed to extend specimen";
     res.status(500).json({ message });
   }
 };
 
-export { tendPlant, issueCareSessionForMember, returnPlant, listMyCareSessions, listAllCareSessions, listWiltingCareSessions, renewBook, attemptTend, createCareSessionPenalty, waiveCareSessionPenalty };
+export { tendPlant, issueCareSessionForMember, returnPlant, listMyCareSessions, listAllCareSessions, listWiltingCareSessions, extendTending, attemptTend, createCareSessionPenalty, waiveCareSessionPenalty };
 
 // Creates (or returns the existing) payable `penalty` record for a wilting careSession's
 // penaltyAmount, so the existing Razorpay penalty-payment flow can handle it. Idempotent —

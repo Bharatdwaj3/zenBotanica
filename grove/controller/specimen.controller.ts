@@ -124,7 +124,7 @@ const getSimilarSpecimens = async (req: Request<{ id: string }>, res: Response):
       return;
     }
 
-    const [byAuthor, byGenre] = await Promise.all([
+    const [byCultivator, byGenre] = await Promise.all([
       prisma.specimen.findMany({
         where: { cultivator: specimen.cultivator, id: { not: specimenId }, deletedAt: null },
         take: 6,
@@ -135,7 +135,7 @@ const getSimilarSpecimens = async (req: Request<{ id: string }>, res: Response):
       }),
     ]);
 
-    res.status(200).json({ byAuthor, byGenre });
+    res.status(200).json({ byCultivator, byGenre });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch similar specimens";
     res.status(500).json({ message });

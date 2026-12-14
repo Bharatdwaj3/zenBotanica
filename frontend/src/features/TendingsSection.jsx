@@ -20,9 +20,9 @@ const TendingsSection = ({
   returnError,
   returningId,
   handleReturn,
-  renewingId,
-  renewError,
-  handleRenew,
+  extendingId,
+  extendError,
+  handleExtend,
   isWilting,
   totalPenaltiesOwed,
   handlePayPenalty,
@@ -77,15 +77,15 @@ const TendingsSection = ({
       <div>
         {error && <p className="text-sm text-primary mb-6">{error}</p>}
         {returnError && <p className="text-sm text-primary mb-6">{returnError}</p>}
-        {renewError && <p className="text-sm text-primary mb-6">{renewError}</p>}
+        {extendError && <p className="text-sm text-primary mb-6">{extendError}</p>}
         {payPenaltyError && <p className="text-sm text-red-500 mb-6">{payPenaltyError}</p>}
         <TendingsTable
           tendings={tendings}
           isWilting={isWilting}
           onReturn={handleReturn}
           returningId={returningId}
-          onRenew={handleRenew}
-          renewingId={renewingId}
+          onExtend={handleExtend}
+          extendingId={extendingId}
         />
         <div className="mt-8">
           <PenaltiesSection />

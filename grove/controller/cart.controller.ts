@@ -89,7 +89,7 @@ const tendAll = async (req: AuthRequest, res: Response): Promise<void> => {
         body: JSON.stringify({ userId, role: userRole, specimenId: item.specimenId }),
       });
       const body = await tendRes.json();
-      results.push({ specimenId: item.specimenId, success: tendRes.ok, message: tendRes.ok ? "Borrowed" : body.message });
+      results.push({ specimenId: item.specimenId, success: tendRes.ok, message: tendRes.ok ? "Tended" : body.message });
 
       if (tendRes.ok) {
         await prisma.cart_item.delete({ where: { id: item.id } });

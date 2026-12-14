@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getMyTendings, getAllTendings, returnSpecimen, renewSpecimen, createTendingPenalty, createPayOrder, verifyPayment, waiveTendingPenalty } from '../util/tendingApi';
+import { getMyTendings, getAllTendings, returnSpecimen, extendSpecimen, createTendingPenalty, createPayOrder, verifyPayment, waiveTendingPenalty } from '../util/tendingApi';
 import { getSpecimen } from '../util/groveApi';
 import { loadRazorpayScript } from '../util/razorpay';
 
@@ -9,8 +9,8 @@ export function useTendings(isAdmin) {
   const [returningId, setReturningId] = useState(null);
   const [error, setError] = useState('');
   const [returnError, setReturnError] = useState('');
-  const [renewingId, setRenewingId] = useState(null);
-  const [renewError, setRenewError] = useState('');
+  const [extendingId, setExtendingId] = useState(null);
+  const [extendError, setExtendError] = useState('');
   const [payingPenaltyForTendingId, setPayingPenaltyForTendingId] = useState(null);
   const [payPenaltyError, setPayPenaltyError] = useState('');
   const [waivingPenaltyForTendingId, setWaivingPenaltyForTendingId] = useState(null);
@@ -56,18 +56,18 @@ export function useTendings(isAdmin) {
     }
   };
 
-  // Server enforces MAX_RENEWALS (2); this just surfaces whatever message
-  // it sends back (e.g. "reached the maximum of 2 renewals").
-  const handleRenew = async (tendingId) => {
-    setRenewingId(tendingId);
-    setRenewError('');
+  // Server enforces MAX_EXTENSIONS (2); this just surfaces whatever message
+  // it sends back (e.g. "reached the maximum of 2 extensions").
+  const handleExtend = async (tendingId) => {
+    setExtendingId(tendingId);
+    setExtendError('');
     try {
-      await renewSpecimen(tendingId);
+      await extendSpecimen(tendingId);
       await fetchTendings();
     } catch (err) {
-      setRenewError(err.response?.data?.message || (err.response ? 'Something went wrong on our end.' : 'Cannot reach the server - check your network.'));
+      setExtendError(err.response?.data?.message || (err.response ? 'Something went wrong on our end.' : 'Cannot reach the server - check your network.'));
     } finally {
-      setRenewingId(null);
+      setExtendingId(null);
     }
   };
 
@@ -144,9 +144,9 @@ export function useTendings(isAdmin) {
     returnError,
     returningId,
     handleReturn,
-    renewingId,
-    renewError,
-    handleRenew,
+    extendingId,
+    extendError,
+    handleExtend,
     isWilting,
     totalPenaltiesOwed,
     handlePayPenalty,

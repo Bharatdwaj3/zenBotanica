@@ -6,8 +6,8 @@ const STEPS = [
   },
   {
     number: '02',
-    title: 'Read & Renew Tending',
-    description: 'Seamless in-browser reading, with a one-click renewal before your due date.',
+    title: 'Care Guides & Extensions',
+    description: 'Seamless in-browser care guides, with a one-click extension before your due date.',
   },
   {
     number: '03',

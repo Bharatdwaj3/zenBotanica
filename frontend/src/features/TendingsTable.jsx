@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { Leaf } from 'lucide-react';
 
-const MAX_RENEWALS = 2;
+const MAX_EXTENSIONS = 2;
 
 // Shared Active/History tendings table, used both for a signed-in user's own
 // tendings and for curator's unresolved-tendings view. Pass `onWaivePenalty` to show
 // the curator-only Waive Penalty action; omit it for the non-curator view.
-// Pass `onRenew` to show the Renew action (non-curator view only — renewing
+// Pass `onExtend` to show the Extend action (non-curator view only — extending
 // someone else's tending isn't a thing admins do here).
 const TendingsTable = ({
   tendings,
   isWilting,
   onReturn,
   returningId,
-  onRenew,
-  renewingId,
+  onExtend,
+  extendingId,
   onWaivePenalty,
   waivingPenaltyForTendingId,
   checkedOutLabel = 'Tended',
@@ -116,13 +116,13 @@ const TendingsTable = ({
                             {returningId === tending.id ? 'Returning...' : 'Return'}
                           </button>
                         )}
-                        {!tending.returnedAt && !wilting && onRenew && (tending.renewalCount ?? 0) < MAX_RENEWALS && (
+                        {!tending.returnedAt && !wilting && onExtend && (tending.extensionCount ?? 0) < MAX_EXTENSIONS && (
                           <button
-                            onClick={() => onRenew(tending.id)}
-                            disabled={renewingId === tending.id}
+                            onClick={() => onExtend(tending.id)}
+                            disabled={extendingId === tending.id}
                             className="btn-outline-sm disabled:opacity-50"
                           >
-                            {renewingId === tending.id ? 'Renewing...' : 'Renew'}
+                            {extendingId === tending.id ? 'Extending...' : 'Extend'}
                           </button>
                         )}
                         {onWaivePenalty && tending.penaltyAmount > 0 && (

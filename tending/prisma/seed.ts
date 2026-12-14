@@ -69,14 +69,14 @@ async function main() {
 
   // Mix of session states: active (not due yet), wilting, returned
   const sessionPlan = [
-    { userIndex: 0, bookIndex: 0, dueInDays: 10, returned: false },  // active
-    { userIndex: 1, bookIndex: 1, dueInDays: -3, returned: false },  // wilting
-    { userIndex: 2, bookIndex: 2, dueInDays: -1, returned: true },   // returned late
-    { userIndex: 3, bookIndex: 3, dueInDays: 14, returned: false },  // active
-    { userIndex: 4, bookIndex: 4, dueInDays: -7, returned: false },  // wilting
-    { userIndex: 5, bookIndex: 5, dueInDays: 5, returned: true },    // returned on time
-    { userIndex: 6, bookIndex: 6, dueInDays: 7, returned: false },   // active
-    { userIndex: 7, bookIndex: 7, dueInDays: -5, returned: false },  // wilting
+    { userIndex: 0, plantIndex: 0, dueInDays: 10, returned: false },  // active
+    { userIndex: 1, plantIndex: 1, dueInDays: -3, returned: false },  // wilting
+    { userIndex: 2, plantIndex: 2, dueInDays: -1, returned: true },   // returned late
+    { userIndex: 3, plantIndex: 3, dueInDays: 14, returned: false },  // active
+    { userIndex: 4, plantIndex: 4, dueInDays: -7, returned: false },  // wilting
+    { userIndex: 5, plantIndex: 5, dueInDays: 5, returned: true },    // returned on time
+    { userIndex: 6, plantIndex: 6, dueInDays: 7, returned: false },   // active
+    { userIndex: 7, plantIndex: 7, dueInDays: -5, returned: false },  // wilting
   ];
 
   console.log('Seeding sessions...');
@@ -84,7 +84,7 @@ async function main() {
     await prisma.tending.create({
       data: {
         userId: userIds[l.userIndex],
-        specimenId: specimenIds[l.bookIndex],
+        specimenId: specimenIds[l.plantIndex],
         tendedAt: daysFromNow(l.dueInDays - 14),
         dueAt: daysFromNow(l.dueInDays),
         returnedAt: l.returned ? daysFromNow(l.dueInDays - 2) : null,

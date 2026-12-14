@@ -31,7 +31,7 @@ export const tendSpecimen = (data) => tendingApi.post('/tending', data);
 export const issueTending = (data) => tendingApi.post('/tending/issue', data);
 export const returnSpecimen = (id) => tendingApi.put(`/tending/${id}/return`);
 export const getMyTendings = () => tendingApi.get('/tending/mine');
-export const renewSpecimen = (id) => tendingApi.put(`/tending/${id}/renew`);
+export const extendSpecimen = (id) => tendingApi.put(`/tending/${id}/extend`);
 export const getAllTendings = () => tendingApi.get('/tending');
 
 // Penalty routes
