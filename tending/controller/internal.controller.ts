@@ -1,15 +1,15 @@
 import prisma from '../config/prisma-client.ts';
 import type { Request, Response } from 'express';
-import { attemptBorrow } from './session.controller.ts';
+import { attemptTend } from './session.controller.ts';
 
 // Returns tending counts per specimen. Optionally scoped to the last N days
-// (e.g. ?days=7 for "trending this week") via the borrowedAt timestamp.
+// (e.g. ?days=7 for "trending this week") via the tendedAt timestamp.
 // With no `days` param, counts across all-time session history.
 export const getSessionCounts = async (req: Request, res: Response): Promise<void> => {
   try {
     const days = req.query.days ? Number(req.query.days) : null;
     const where = days
-      ? { borrowedAt: { gte: new Date(Date.now() - days * 24 * 60 * 60 * 1000) } }
+      ? { tendedAt: { gte: new Date(Date.now() - days * 24 * 60 * 60 * 1000) } }
       : {};
 
     const counts = await prisma.tending.groupBy({
@@ -32,7 +32,7 @@ export const getSessionCounts = async (req: Request, res: Response): Promise<voi
 };
 
 // Called by grove's cart checkout — tends one specimen on behalf of a user, using the same
-// caps (active-session limit, penalty threshold, role-based block) as the public borrowBook route.
+// caps (active-session limit, penalty threshold, role-based block) as the public tendPlant route.
 // userId/role are passed in the body since there's no real user session on an internal call.
 export const internalTend = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -41,7 +41,7 @@ export const internalTend = async (req: Request, res: Response): Promise<void> =
       res.status(400).json({ message: 'userId, role, and specimenId are required' });
       return;
     }
-    const result = await attemptBorrow(Number(userId), role, Number(specimenId));
+    const result = await attemptTend(Number(userId), role, Number(specimenId));
     res.status(result.status).json(result.body);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to tend specimen';

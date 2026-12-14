@@ -14,16 +14,16 @@ const MAX_ACTIVE_SESSIONS: Record<string, number> = {
   admin: 0,
 };
 
-const withOverdueInfo = (careSession: any) => {
-  const isOverdue = !careSession.returnedAt && careSession.dueAt < new Date();
-  const daysOverdue = isOverdue
+const withWiltingInfo = (careSession: any) => {
+  const isWilting = !careSession.returnedAt && careSession.dueAt < new Date();
+  const daysWilting = isWilting
     ? Math.ceil((new Date().getTime() - careSession.dueAt.getTime()) / (1000 * 60 * 60 * 24))
     : 0;
-  return { ...careSession, isOverdue, daysOverdue };
+  return { ...careSession, isWilting, daysWilting };
 };
 
-const adjustSpecimenCopies = async (specimenId: number, delta: number): Promise<Response> => {
-  return fetch(`${GROVE_SERVICE_URL}/api/v1/specimen/${specimenId}/copies`, {
+const adjustSpecimenStock = async (specimenId: number, delta: number): Promise<Response> => {
+  return fetch(`${GROVE_SERVICE_URL}/api/v1/specimen/${specimenId}/stock`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -39,11 +39,11 @@ const getSpecimen = async (specimenId: number) => {
   return res.json();
 };
 
-// Shared borrow logic — used by both the public `borrowBook` route (real user, via cookie/JWT)
+// Shared tending logic — used by both the public `tendPlant` route (real user, via cookie/JWT)
 // and the internal `/internal/tend` route (called by grove's cart checkout, no user session).
 // Returns a plain { status, body } result instead of writing to `res` directly, so both callers
 // can decide how to respond (one HTTP call vs. one entry in a checkout results list).
-const attemptBorrow = async (userId: number, userRole: string, specimenId: number) => {
+const attemptTend = async (userId: number, userRole: string, specimenId: number) => {
   const maxActive = MAX_ACTIVE_SESSIONS[userRole] ?? 0;
   if (maxActive === 0) {
     return { status: 403, body: { message: "Your role is not permitted to borrow books" } };
@@ -54,7 +54,7 @@ const attemptBorrow = async (userId: number, userRole: string, specimenId: numbe
     return { status: 404, body: { message: "Specimen not found" } };
   }
   if (specimen.availableStock < 1) {
-    return { status: 409, body: { message: "No copies currently available" } };
+    return { status: 409, body: { message: "No stock currently available" } };
   }
 
   const activeCareSessionCount = await prisma.tending.count({
@@ -65,14 +65,14 @@ const attemptBorrow = async (userId: number, userRole: string, specimenId: numbe
   }
 
   const unpaidCareSessionPenaltys = await prisma.tending.aggregate({
-    where: { userId, fineAmount: { gt: 0 } },
-    _sum: { fineAmount: true },
+    where: { userId, penaltyAmount: { gt: 0 } },
+    _sum: { penaltyAmount: true },
   });
-  const unpaidIssuedPenaltys = await prisma.fine.aggregate({
+  const unpaidIssuedPenaltys = await prisma.penalty.aggregate({
     where: { userId, paid: false },
     _sum: { amount: true },
   });
-  const totalUnpaid = (unpaidCareSessionPenaltys._sum.fineAmount || 0) + (unpaidIssuedPenaltys._sum.amount || 0);
+  const totalUnpaid = (unpaidCareSessionPenaltys._sum.penaltyAmount || 0) + (unpaidIssuedPenaltys._sum.amount || 0);
   if (totalUnpaid > MAX_UNPAID_PENALTYS) {
     return { status: 403, body: { message: `You have unpaid penaltys of ${totalUnpaid} — please clear them before borrowing` } };
   }
@@ -84,7 +84,7 @@ const attemptBorrow = async (userId: number, userRole: string, specimenId: numbe
     data: { specimenId: specimen.id, userId, dueAt },
   });
 
-  const groveRes = await adjustSpecimenCopies(specimen.id, -1);
+  const groveRes = await adjustSpecimenStock(specimen.id, -1);
   if (!(groveRes as any).ok) {
     await prisma.tending.delete({ where: { id: careSession.id } });
     return { status: 502, body: { message: "Could not reserve a copy right now — please try again" } };
@@ -93,7 +93,7 @@ const attemptBorrow = async (userId: number, userRole: string, specimenId: numbe
   return { status: 201, body: careSession };
 };
 
-const borrowBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
+const tendPlant = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
   try {
     const { specimenId } = req.body;
     const userId = req.user?.id;
@@ -104,7 +104,7 @@ const borrowBook = async (req: AuthRequest, res: ExpressResponse): Promise<void>
       return;
     }
 
-    const result = await attemptBorrow(userId!, userRole, Number(specimenId));
+    const result = await attemptTend(userId!, userRole, Number(specimenId));
     res.status(result.status).json(result.body);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to tend specimen";
@@ -112,7 +112,7 @@ const borrowBook = async (req: AuthRequest, res: ExpressResponse): Promise<void>
   }
 };
 
-// Admin-only: issues a careSession on behalf of a chosen member. `borrowBook` above
+// Admin-only: issues a careSession on behalf of a chosen member. `tendPlant` above
 // always uses the caller's own id/role — that's correct for self-service
 // borrowing, but useless for an admin issuing on someone else's behalf
 // (admins have a 0-careSession cap, so it would always 403). This looks up the
@@ -139,7 +139,7 @@ const issueCareSessionForMember = async (req: AuthRequest, res: ExpressResponse)
       return;
     }
 
-    const result = await attemptBorrow(Number(userId), member.role, Number(specimenId));
+    const result = await attemptTend(Number(userId), member.role, Number(specimenId));
     res.status(result.status).json(result.body);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to issue careSession";
@@ -147,13 +147,13 @@ const issueCareSessionForMember = async (req: AuthRequest, res: ExpressResponse)
   }
 };
 
-const returnBook = async (req: AuthRequest, res: Response): Promise<void> => {
+const returnPlant = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const loanId = Number(req.params.id);
+    const tendingId = Number(req.params.id);
     const userId = req.user?.id;
     const isAdmin = req.user?.role === "admin";
 
-    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: tendingId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
@@ -169,15 +169,15 @@ const returnBook = async (req: AuthRequest, res: Response): Promise<void> => {
 
     const returnedAt = new Date();
     const daysLate = Math.max(0, Math.ceil((returnedAt.getTime() - careSession.dueAt.getTime()) / (1000 * 60 * 60 * 24)));
-    const fineAmount = daysLate * PENALTY_PER_DAY;
+    const penaltyAmount = daysLate * PENALTY_PER_DAY;
 
     const updatedCareSession = await prisma.tending.update({
-      where: { id: loanId },
-      data: { returnedAt, fineAmount },
+      where: { id: tendingId },
+      data: { returnedAt, penaltyAmount },
     });
-    const groveRes = await adjustSpecimenCopies(careSession.specimenId, 1);
+    const groveRes = await adjustSpecimenStock(careSession.specimenId, 1);
     if (!(groveRes as any).ok) {
-      console.error(`CareSession ${loanId} returned, but Catalog copy count was not incremented. Needs manual fix.`);
+      console.error(`CareSession ${tendingId} returned, but Flora stock count was not incremented. Needs manual fix.`);
     }
 
     res.status(200).json(updatedCareSession);
@@ -191,9 +191,9 @@ const listMyCareSessions = async (req: AuthRequest, res: Response): Promise<void
   try {
     const careSessions = await prisma.tending.findMany({
       where: { userId: req.user?.id },
-      orderBy: { borrowedAt: "desc" },
+      orderBy: { tendedAt: "desc" },
     });
-    res.status(200).json(careSessions.map(withOverdueInfo));
+    res.status(200).json(careSessions.map(withWiltingInfo));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch careSessions";
     res.status(500).json({ message });
@@ -222,8 +222,8 @@ const attachUserInfo = async (careSessions: any[]) => {
 
 const listAllCareSessions = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const careSessions = await prisma.tending.findMany({ orderBy: { borrowedAt: "desc" } });
-    const careSessionsWithInfo = careSessions.map(withOverdueInfo);
+    const careSessions = await prisma.tending.findMany({ orderBy: { tendedAt: "desc" } });
+    const careSessionsWithInfo = careSessions.map(withWiltingInfo);
     const enrichedCareSessions = await attachUserInfo(careSessionsWithInfo);
     res.status(200).json(enrichedCareSessions);
   } catch (error) {
@@ -241,7 +241,7 @@ const listWiltingCareSessions = async (req: AuthRequest, res: Response): Promise
       },
       orderBy: { dueAt: "asc" },
     });
-    res.status(200).json(careSessions.map(withOverdueInfo));
+    res.status(200).json(careSessions.map(withWiltingInfo));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch wilting careSessions";
     res.status(500).json({ message });
@@ -250,11 +250,11 @@ const listWiltingCareSessions = async (req: AuthRequest, res: Response): Promise
 
 const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
   try {
-    const loanId = Number(req.params.id);
+    const tendingId = Number(req.params.id);
     const userId = req.user?.id;
     const isAdmin = req.user?.role === "admin";
 
-    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: tendingId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
@@ -277,7 +277,7 @@ const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
     newDueAt.setDate(newDueAt.getDate() + SESSION_PERIOD_DAYS);
 
     const updatedCareSession = await prisma.tending.update({
-      where: { id: loanId },
+      where: { id: tendingId },
       data: { dueAt: newDueAt, renewalCount: { increment: 1 } },
     });
 
@@ -288,17 +288,17 @@ const renewBook = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
   }
 };
 
-export { borrowBook, issueCareSessionForMember, returnBook, listMyCareSessions, listAllCareSessions, listWiltingCareSessions, renewBook, attemptBorrow, createCareSessionPenalty, waiveCareSessionPenalty };
+export { tendPlant, issueCareSessionForMember, returnPlant, listMyCareSessions, listAllCareSessions, listWiltingCareSessions, renewBook, attemptTend, createCareSessionPenalty, waiveCareSessionPenalty };
 
 // Creates (or returns the existing) payable `penalty` record for a wilting careSession's
-// fineAmount, so the existing Razorpay penalty-payment flow can handle it. Idempotent —
+// penaltyAmount, so the existing Razorpay penalty-payment flow can handle it. Idempotent —
 // safe to call every time the "Pay Penalty" button is clicked.
 const createCareSessionPenalty = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const loanId = Number(req.params.id);
+    const tendingId = Number(req.params.id);
     const userId = req.user?.id;
 
-    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: tendingId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
@@ -307,20 +307,20 @@ const createCareSessionPenalty = async (req: AuthRequest, res: Response): Promis
       res.status(403).json({ message: "You can only pay penaltys on your own careSessions" });
       return;
     }
-    if (!careSession.fineAmount || careSession.fineAmount <= 0) {
+    if (!careSession.penaltyAmount || careSession.penaltyAmount <= 0) {
       res.status(400).json({ message: "This careSession has no outstanding penalty" });
       return;
     }
 
-    const penalty = await prisma.fine.upsert({
-      where: { loanId: careSession.id },
+    const penalty = await prisma.penalty.upsert({
+      where: { tendingId: careSession.id },
       update: {},
       create: {
         userId: careSession.userId,
-        amount: careSession.fineAmount,
+        amount: careSession.penaltyAmount,
         reason: "Late",
         issuedBy: careSession.userId,
-        loanId: careSession.id,
+        tendingId: careSession.id,
       },
     });
 
@@ -336,37 +336,37 @@ const createCareSessionPenalty = async (req: AuthRequest, res: Response): Promis
 // since it also covers orphaned careSessions where the original user no longer exists.
 const waiveCareSessionPenalty = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const loanId = Number(req.params.id);
+    const tendingId = Number(req.params.id);
     const adminId = req.user?.id;
 
-    const careSession = await prisma.tending.findUnique({ where: { id: loanId } });
+    const careSession = await prisma.tending.findUnique({ where: { id: tendingId } });
     if (!careSession) {
       res.status(404).json({ message: "CareSession not found" });
       return;
     }
-    if (!careSession.fineAmount || careSession.fineAmount <= 0) {
+    if (!careSession.penaltyAmount || careSession.penaltyAmount <= 0) {
       res.status(400).json({ message: "This careSession has no outstanding penalty" });
       return;
     }
 
-    const waivedAmount = careSession.fineAmount;
+    const waivedAmount = careSession.penaltyAmount;
 
-    await prisma.fine.upsert({
-      where: { loanId: careSession.id },
+    await prisma.penalty.upsert({
+      where: { tendingId: careSession.id },
       update: { waived: true },
       create: {
         userId: careSession.userId,
         amount: waivedAmount,
         reason: "Waived by admin",
         issuedBy: adminId ?? careSession.userId,
-        loanId: careSession.id,
+        tendingId: careSession.id,
         waived: true,
       },
     });
 
     const updatedCareSession = await prisma.tending.update({
       where: { id: careSession.id },
-      data: { fineAmount: 0 },
+      data: { penaltyAmount: 0 },
     });
 
     res.status(200).json(updatedCareSession);

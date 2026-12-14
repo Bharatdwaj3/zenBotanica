@@ -16,14 +16,14 @@ model tending {
   id         Int       @id @default(autoincrement())
   specimenId Int
   userId     Int
-  borrowedAt DateTime  @default(now())
+  tendedAt DateTime  @default(now()) @map("borrowedAt")
   dueAt      DateTime
   returnedAt DateTime?
-  fineAmount Float     @default(0) 
+  penaltyAmount Float     @default(0) @map("fineAmount")
   renewalCount    Int       @default(0)
   @@map("loan")
 }
-model fine {
+model penalty {
   id         Int       @id @default(autoincrement())
   userId     Int
   amount     Float
@@ -32,7 +32,8 @@ model fine {
   paid       Boolean   @default(false)
   waived     Boolean   @default(false)
   createdAt  DateTime  @default(now())
-  loanId     Int?      @unique
+  tendingId     Int?      @unique @map("loanId")
+  @@map("fine")
 }
 
 model care_task {

@@ -1,7 +1,7 @@
 const PERMISSIONS: Record<string, string[]> = {
-  curator: ['listSession', 'viewSession', 'returnBook', 'forceReturnBook', 'issuePenalty', 'issueSession', 'listCareTask', 'manageCareTask', 'waivePenalty', 'completeCareTask'],
-  botanist: ['borrowBook', 'returnBook', 'viewSession', 'payPenalty', 'listCareTask'],
-  apprentice: ['borrowBook', 'returnBook', 'viewSession', 'payPenalty'],
+  curator: ['listSession', 'viewSession', 'returnPlant', 'forceReturnPlant', 'issuePenalty', 'issueSession', 'listCareTask', 'manageCareTask', 'waivePenalty', 'completeCareTask'],
+  botanist: ['tendPlant', 'returnPlant', 'viewSession', 'payPenalty', 'listCareTask'],
+  apprentice: ['tendPlant', 'returnPlant', 'viewSession', 'payPenalty'],
   caretaker: ['listCareTask', 'completeCareTask'],
 };
 

@@ -67,7 +67,7 @@ const listCart = async (req: AuthRequest, res: Response): Promise<void> => {
 // (e.g. hitting the active-tending cap partway through the cart).
 // Only successfully-tended items are removed from the cart — failures stay so the user
 // can see what didn't go through and try again later.
-const checkout = async (req: AuthRequest, res: Response): Promise<void> => {
+const tendAll = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const userId = req.user?.id;
     const userRole = req.user?.role || "";
@@ -98,9 +98,9 @@ const checkout = async (req: AuthRequest, res: Response): Promise<void> => {
 
     res.status(200).json({ results });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Checkout failed";
+    const message = error instanceof Error ? error.message : "Tending failed";
     res.status(500).json({ message });
   }
 };
 
-export { addToCart, removeFromCart, listCart, checkout };
+export { addToCart, removeFromCart, listCart, tendAll };

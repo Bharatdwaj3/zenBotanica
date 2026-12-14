@@ -33,7 +33,7 @@ export const getSpecimen = (id) => groveApi.get(`/specimen/${id}`);
 export const addSpecimen = (data) => groveApi.post('/specimen', data);
 export const updateSpecimen = (id, data) => groveApi.put(`/specimen/${id}`, data);
 export const deleteSpecimen = (id) => groveApi.delete(`/specimen/${id}`);
-export const adjustSpecimenCopies = (id, data) => groveApi.patch(`/specimen/${id}/copies`, data);
+export const adjustSpecimenStock = (id, data) => groveApi.patch(`/specimen/${id}/stock`, data);
 export const getNewArrivals = (limit = 10) => groveApi.get(`/specimen/new-arrivals?limit=${limit}`);
 export const getSimilarSpecimens = (id) => groveApi.get(`/specimen/${id}/similar`);
 export const getTrending = (limit = 10, days = 7) => groveApi.get(`/specimen/trending?limit=${limit}&days=${days}`);
@@ -52,7 +52,7 @@ export const deleteFile = (fileName) => groveApi.delete(`/storage/file/${fileNam
 export const getCart = () => groveApi.get('/cart');
 export const addToCart = (specimenId) => groveApi.post('/cart', { specimenId });
 export const removeFromCart = (specimenId) => groveApi.delete(`/cart/${specimenId}`);
-export const checkoutCart = () => groveApi.post('/cart/checkout');
+export const tendCart = () => groveApi.post('/cart/tend-all');
 
 // Wishlist routes
 export const getWishlist = () => groveApi.get('/wishlist');

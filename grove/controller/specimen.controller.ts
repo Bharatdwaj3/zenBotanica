@@ -36,13 +36,13 @@ const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> 
       return;
     }
 
-    const copies = Number(totalStock) || 1;
+    const stock = Number(totalStock) || 1;
 
     const specimen = await prisma.specimen.create({
       data: {
         title, cultivator, nursery, accessionNumber, genre,
-        description, totalStock: copies,
-        availableStock: copies,
+        description, totalStock: stock,
+        availableStock: stock,
         coverUrl,
         pdfUrl,
         addedByUserId: req.user?.id,
@@ -86,7 +86,7 @@ const removeSpecimen = async (req: Request<{ id: string }>, res: Response): Prom
   }
 };
 
-const adjustCopies = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
+const adjustStock = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
   try {
     const { delta } = req.body; 
     const specimen = await prisma.specimen.update({
@@ -95,7 +95,7 @@ const adjustCopies = async (req: Request<{ id: string }>, res: Response): Promis
     });
     res.status(200).json(specimen);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to adjust copies";
+    const message = error instanceof Error ? error.message : "Failed to adjust stock";
     res.status(500).json({ message });
   }
 };
@@ -234,4 +234,4 @@ const getFeatured = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export { listSpecimens, getSpecimen, registerSpecimen, updateSpecimen, removeSpecimen, adjustCopies, getNewArrivals, getSimilarSpecimens, getTrending, bulkSetFeatured, bulkSetWeeklyRead, getFeatured };
+export { listSpecimens, getSpecimen, registerSpecimen, updateSpecimen, removeSpecimen, adjustStock, getNewArrivals, getSimilarSpecimens, getTrending, bulkSetFeatured, bulkSetWeeklyRead, getFeatured };

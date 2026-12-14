@@ -2,19 +2,19 @@ import React, { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, Leaf, X, CheckCircle2, AlertCircle } from 'lucide-react';
-import { fetchCart, removeSpecimenFromCart, checkout, clearCheckoutResults } from '../store/cartSlice';
+import { fetchCart, removeSpecimenFromCart, tendAll, clearTendResults } from '../store/cartSlice';
 
 const Cart = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { items, loading, error, checkoutResults, checkingOut } = useSelector((state) => state.cart);
+  const { items, loading, error, tendResults, tendingAll } = useSelector((state) => state.cart);
 
   useEffect(() => {
     dispatch(fetchCart());
   }, [dispatch]);
 
   const handleRemove = (specimenId) => dispatch(removeSpecimenFromCart(specimenId));
-  const handleCheckout = () => dispatch(checkout());
+  const handleTendAll = () => dispatch(tendAll());
 
   if (loading) {
     return (
@@ -33,17 +33,17 @@ const Cart = () => {
 
         {error && <p className="text-sm text-red-500 mb-6">{error}</p>}
 
-        {checkoutResults && (
+        {tendResults && (
           <div className="bg-card rounded-2xl border border-border p-5 mb-6 space-y-2">
             <p className="font-bold mb-2">Tending results</p>
-            {checkoutResults.map((r) => (
+            {tendResults.map((r) => (
               <div key={r.specimenId} className="flex items-center gap-2 text-sm">
                 {r.success ? <CheckCircle2 size={16} className="text-green-500" /> : <AlertCircle size={16} className="text-red-500" />}
                 <span>{r.message}</span>
               </div>
             ))}
             <button
-              onClick={() => dispatch(clearCheckoutResults())}
+              onClick={() => dispatch(clearTendResults())}
               className="text-xs text-foreground/50 hover:text-foreground mt-2"
             >
               Dismiss
@@ -88,11 +88,11 @@ const Cart = () => {
             </div>
 
             <button
-              onClick={handleCheckout}
-              disabled={checkingOut}
+              onClick={handleTendAll}
+              disabled={tendingAll}
               className="w-full btn-primary disabled:opacity-50"
             >
-              {checkingOut ? 'Tending...' : 'Tend All'}
+              {tendingAll ? 'Tending...' : 'Tend All'}
             </button>
           </>
         )}

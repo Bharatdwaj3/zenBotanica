@@ -85,10 +85,10 @@ async function main() {
       data: {
         userId: userIds[l.userIndex],
         specimenId: specimenIds[l.bookIndex],
-        borrowedAt: daysFromNow(l.dueInDays - 14),
+        tendedAt: daysFromNow(l.dueInDays - 14),
         dueAt: daysFromNow(l.dueInDays),
         returnedAt: l.returned ? daysFromNow(l.dueInDays - 2) : null,
-        fineAmount: !l.returned && l.dueInDays < 0 ? Math.abs(l.dueInDays) * 5 : 0,
+        penaltyAmount: !l.returned && l.dueInDays < 0 ? Math.abs(l.dueInDays) * 5 : 0,
       },
     });
   }
@@ -96,16 +96,16 @@ async function main() {
 
   // Penaltys: mix of paid and unpaid
   const penaltyPlan = [
-    { userIndex: 1, amount: 15, reason: 'Overdue return', paid: false },
-    { userIndex: 4, amount: 35, reason: 'Overdue return', paid: false },
-    { userIndex: 7, amount: 25, reason: 'Overdue return', paid: false },
+    { userIndex: 1, amount: 15, reason: 'Wilting return', paid: false },
+    { userIndex: 4, amount: 35, reason: 'Wilting return', paid: false },
+    { userIndex: 7, amount: 25, reason: 'Wilting return', paid: false },
     { userIndex: 2, amount: 10, reason: 'Late return fee', paid: true },
     { userIndex: 5, amount: 5, reason: 'Damaged cover', paid: true },
   ];
 
   console.log('Seeding penaltys...');
   for (const f of penaltyPlan) {
-    await prisma.fine.create({
+    await prisma.penalty.create({
       data: {
         userId: userIds[f.userIndex],
         amount: f.amount,

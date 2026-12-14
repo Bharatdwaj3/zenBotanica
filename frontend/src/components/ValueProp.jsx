@@ -23,7 +23,7 @@ export const ValueProp = () => (
       &ldquo;One grove card, every format.&rdquo;
     </h3>
     <p className="max-w-2xl mx-auto text-lg text-foreground/60 mb-16">
-      Tend physical specimens from the grove, or read digital copies straight in your browser.
+      Tend physical specimens from the grove, or read digital care guides straight in your browser.
       We&apos;ll even remind you before something&apos;s due.
     </p>
 

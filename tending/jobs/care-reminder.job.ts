@@ -48,8 +48,8 @@ export const runCareReminderCheck = async (): Promise<void> => {
   console.log(`[care-reminder.job] Found ${sessionsToRemind.length} session(s) needing a care-reminder.`);
 
   for (const session of sessionsToRemind) {
-    const isOverdue = session.dueAt < now;
-    const daysOverdue = isOverdue
+    const isWilting = session.dueAt < now;
+    const daysWilting = isWilting
       ? Math.ceil((now.getTime() - session.dueAt.getTime()) / (1000 * 60 * 60 * 24))
       : 0;
 
@@ -64,7 +64,7 @@ export const runCareReminderCheck = async (): Promise<void> => {
     }
 
     try {
-      await sendReminderEmail({ to: email, specimenTitle, dueAt: session.dueAt, isOverdue, daysOverdue });
+      await sendReminderEmail({ to: email, specimenTitle, dueAt: session.dueAt, isWilting, daysWilting });
       console.log(`[care-reminder.job] Sent care-reminder to ${email} for session ${session.id}`);
     } catch (error) {
       console.error(`[care-reminder.job] Failed to send care-reminder for session ${session.id}:`, error);

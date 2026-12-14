@@ -2,9 +2,9 @@ import { Router } from "express";
 import { authUser } from "../middleware/auth.middleware.ts";
 import checkPermission from "../middleware/permission.middleware.ts";
 import { 
-  borrowBook, 
+  tendPlant, 
   issueCareSessionForMember,
-  returnBook, 
+  returnPlant, 
   listMyCareSessions, 
   listAllCareSessions, 
   listWiltingCareSessions,
@@ -16,11 +16,11 @@ import { runCareReminderCheck } from "../jobs/care-reminder.job.ts";
 
 const router = Router();
 
-router.post("/", authUser, checkPermission("borrowBook"), borrowBook);
+router.post("/", authUser, checkPermission("tendPlant"), tendPlant);
 router.post("/issue", authUser, checkPermission("issueSession"), issueCareSessionForMember);
-router.put("/:id/return", authUser, checkPermission("returnBook"), returnBook);
+router.put("/:id/return", authUser, checkPermission("returnPlant"), returnPlant);
 router.get("/mine", authUser, checkPermission("viewSession"), listMyCareSessions);
-router.put("/:id/renew", authUser, checkPermission("returnBook"), renewBook);
+router.put("/:id/renew", authUser, checkPermission("returnPlant"), renewBook);
 router.post("/:id/create-penalty", authUser, checkPermission("payPenalty"), createCareSessionPenalty);
 router.patch("/:id/waive-penalty", authUser, checkPermission("issuePenalty"), waiveCareSessionPenalty);
 router.get("/wilting", authUser, checkPermission("listSession"), listWiltingCareSessions);

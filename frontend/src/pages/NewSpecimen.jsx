@@ -245,7 +245,7 @@ export default function NewSpecimen() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground/70 mb-1">Total Copies</label>
+                <label className="block text-sm font-medium text-foreground/70 mb-1">Total Stock</label>
                 <input
                   type="number"
                   name="totalStock"

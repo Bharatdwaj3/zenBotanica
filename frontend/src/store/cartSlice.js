@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getCart, addToCart, removeFromCart, checkoutCart } from '../util/groveApi';
+import { getCart, addToCart, removeFromCart, tendCart } from '../util/groveApi';
 
 export const fetchCart = createAsyncThunk(
   'cart/fetchCart',
@@ -39,11 +39,11 @@ export const removeSpecimenFromCart = createAsyncThunk(
   }
 );
 
-export const checkout = createAsyncThunk(
-  'cart/checkout',
+export const tendAll = createAsyncThunk(
+  'cart/tendAll',
   async (_, { rejectWithValue }) => {
     try {
-      const res = await checkoutCart();
+      const res = await tendCart();
       return res.data;
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || 'Checkout failed');
@@ -57,12 +57,12 @@ const cartSlice = createSlice({
     items: [],
     loading: false,
     error: null,
-    checkoutResults: null,
-    checkingOut: false,
+    tendResults: null,
+    tendingAll: false,
   },
   reducers: {
-    clearCheckoutResults: (state) => {
-      state.checkoutResults = null;
+    clearTendResults: (state) => {
+      state.tendResults = null;
     },
   },
   extraReducers: (builder) => {
@@ -80,17 +80,17 @@ const cartSlice = createSlice({
       .addCase(addSpecimenToCart.rejected, (state, action) => { state.error = action.payload; })
       .addCase(removeSpecimenFromCart.fulfilled, (state, action) => { state.items = Array.isArray(action.payload) ? action.payload : []; })
       .addCase(removeSpecimenFromCart.rejected, (state, action) => { state.error = action.payload; })
-      .addCase(checkout.pending, (state) => { state.checkingOut = true; })
-      .addCase(checkout.fulfilled, (state, action) => {
-        state.checkingOut = false;
-        state.checkoutResults = action.payload.results;
+      .addCase(tendAll.pending, (state) => { state.tendingAll = true; })
+      .addCase(tendAll.fulfilled, (state, action) => {
+        state.tendingAll = false;
+        state.tendResults = action.payload.results;
       })
-      .addCase(checkout.rejected, (state, action) => {
-        state.checkingOut = false;
+      .addCase(tendAll.rejected, (state, action) => {
+        state.tendingAll = false;
         state.error = action.payload;
       });
   },
 });
 
-export const { clearCheckoutResults } = cartSlice.actions;
+export const { clearTendResults } = cartSlice.actions;
 export default cartSlice.reducer;
