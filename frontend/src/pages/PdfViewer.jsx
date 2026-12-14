@@ -44,7 +44,7 @@ const PdfViewer = () => {
     <div className="h-screen w-full flex flex-col bg-zinc-900">
       <div className="p-4 flex items-center justify-between border-b border-white/10">
         <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-white/70 hover:text-white transition-colors">
-          <ArrowLeft size={20} /> Exit Reader
+          <ArrowLeft size={20} /> Exit Care Guide
         </button>
         <h2 className="text-white font-bold truncate max-w-md">{specimen.title}</h2>
         <div className="w-24" /> {/* Spacer */}

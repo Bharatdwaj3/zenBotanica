@@ -3,7 +3,7 @@ import { authUser } from "../middleware/auth.middleware.ts";
 import checkPermission from "../middleware/permission.middleware.ts";
 import { 
   tendPlant, 
-  issueCareSessionForMember,
+  issueCareSessionForGardener,
   returnPlant, 
   listMyCareSessions, 
   listAllCareSessions, 
@@ -17,7 +17,7 @@ import { runCareReminderCheck } from "../jobs/care-reminder.job.ts";
 const router = Router();
 
 router.post("/", authUser, checkPermission("tendPlant"), tendPlant);
-router.post("/issue", authUser, checkPermission("issueSession"), issueCareSessionForMember);
+router.post("/issue", authUser, checkPermission("issueSession"), issueCareSessionForGardener);
 router.put("/:id/return", authUser, checkPermission("returnPlant"), returnPlant);
 router.get("/mine", authUser, checkPermission("viewSession"), listMyCareSessions);
 router.put("/:id/extend", authUser, checkPermission("returnPlant"), extendTending);

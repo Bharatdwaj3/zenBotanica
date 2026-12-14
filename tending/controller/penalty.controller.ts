@@ -49,17 +49,17 @@ const issuePenalty = async (req: AuthRequest, res: Response): Promise<void> => {
   }
 };
 
-// Lists the current user's own admin-issued penaltys (the `penalty` table only —
+// Lists the current user's own admin-issued penalties (the `penalty` table only —
 // automatic late fees on sessions are shown separately via /session/mine).
-const listMyPenaltys = async (req: AuthRequest, res: Response): Promise<void> => {
+const listMyPenalties = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const penaltys = await prisma.penalty.findMany({
+    const penalties = await prisma.penalty.findMany({
       where: { userId: req.user?.id },
       orderBy: { createdAt: "desc" },
     });
-    res.status(200).json(penaltys);
+    res.status(200).json(penalties);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to fetch penaltys";
+    const message = error instanceof Error ? error.message : "Failed to fetch penalties";
     res.status(500).json({ message });
   }
 };
@@ -77,7 +77,7 @@ const createPayOrder = async (req: AuthRequest, res: Response): Promise<void> =>
       return;
     }
     if (penalty.userId !== userId) {
-      res.status(403).json({ message: "You can only pay your own penaltys" });
+      res.status(403).json({ message: "You can only pay your own penalties" });
       return;
     }
     if (penalty.paid) {
@@ -149,4 +149,4 @@ const verifyPayment = async (req: AuthRequest, res: Response): Promise<void> => 
   }
 };
 
-export { issuePenalty, listMyPenaltys, createPayOrder, verifyPayment };
+export { issuePenalty, listMyPenalties, createPayOrder, verifyPayment };

@@ -29,7 +29,7 @@ export const sendReminderEmail = async ({
     : `CareReminder: "${specimenTitle}" is due soon`;
 
   const body = isWilting
-    ? `Your session of "${specimenTitle}" was due on ${dueAt.toDateString()} and is now ${daysWilting} day(s) past due and wilting. Please return it as soon as possible to avoid further penaltys.`
+    ? `Your session of "${specimenTitle}" was due on ${dueAt.toDateString()} and is now ${daysWilting} day(s) past due and wilting. Please return it as soon as possible to avoid further penalties.`
     : `Your session of "${specimenTitle}" is due on ${dueAt.toDateString()}. Please return or extend it before then.`;
 
   await transporter.sendMail({

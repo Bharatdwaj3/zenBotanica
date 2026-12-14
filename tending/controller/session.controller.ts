@@ -7,7 +7,7 @@ import type { Response as ExpressResponse } from "express";
 const SESSION_PERIOD_DAYS = 14;
 const MAX_EXTENSIONS = 2;
 const PENALTY_PER_DAY = 50;
-const MAX_UNPAID_PENALTYS = 1000;
+const MAX_UNPAID_PENALTIES = 1000;
 const MAX_ACTIVE_SESSIONS: Record<string, number> = {
   student: 3,
   faculty: 5,
@@ -64,16 +64,16 @@ const attemptTend = async (userId: number, userRole: string, specimenId: number)
     return { status: 403, body: { message: `You have reached the maximum of ${maxActive} active careSessions` } };
   }
 
-  const unpaidCareSessionPenaltys = await prisma.tending.aggregate({
+  const unpaidCareSessionPenalties = await prisma.tending.aggregate({
     where: { userId, penaltyAmount: { gt: 0 } },
     _sum: { penaltyAmount: true },
   });
-  const unpaidIssuedPenaltys = await prisma.penalty.aggregate({
+  const unpaidIssuedPenalties = await prisma.penalty.aggregate({
     where: { userId, paid: false },
     _sum: { amount: true },
   });
-  const totalUnpaid = (unpaidCareSessionPenaltys._sum.penaltyAmount || 0) + (unpaidIssuedPenaltys._sum.amount || 0);
-  if (totalUnpaid > MAX_UNPAID_PENALTYS) {
+  const totalUnpaid = (unpaidCareSessionPenalties._sum.penaltyAmount || 0) + (unpaidIssuedPenalties._sum.amount || 0);
+  if (totalUnpaid > MAX_UNPAID_PENALTIES) {
     return { status: 403, body: { message: `You have unpaid penalties of ${totalUnpaid} — please clear them before borrowing` } };
   }
 
@@ -112,12 +112,12 @@ const tendPlant = async (req: AuthRequest, res: ExpressResponse): Promise<void> 
   }
 };
 
-// Admin-only: issues a careSession on behalf of a chosen member. `tendPlant` above
+// Admin-only: issues a careSession on behalf of a chosen gardener. `tendPlant` above
 // always uses the caller's own id/role — that's correct for self-service
 // tending, but useless for an admin issuing on someone else's behalf
 // (admins have a 0-careSession cap, so it would always 403). This looks up the
-// target member's real role server-side rather than trusting the client.
-const issueCareSessionForMember = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
+// target gardener's real role server-side rather than trusting the client.
+const issueCareSessionForGardener = async (req: AuthRequest, res: ExpressResponse): Promise<void> => {
   try {
     const { specimenId, userId } = req.body;
     if (!specimenId || !userId) {
@@ -125,21 +125,21 @@ const issueCareSessionForMember = async (req: AuthRequest, res: ExpressResponse)
       return;
     }
 
-    const memberRes = await fetch(`${GARDENERS_SERVICE_URL}/api/v1/internal/users/by-ids?ids=${Number(userId)}`, {
+    const gardenerRes = await fetch(`${GARDENERS_SERVICE_URL}/api/v1/internal/users/by-ids?ids=${Number(userId)}`, {
       headers: { "x-internal-secret": INTERNAL_SERVICE_SECRET },
     });
-    if (!memberRes.ok) {
-      res.status(502).json({ message: "Could not verify member" });
+    if (!gardenerRes.ok) {
+      res.status(502).json({ message: "Could not verify gardener" });
       return;
     }
-    const gardeners = await memberRes.json();
-    const member = Array.isArray(gardeners) ? gardeners[0] : null;
-    if (!member) {
-      res.status(404).json({ message: "Member not found" });
+    const gardeners = await gardenerRes.json();
+    const gardener = Array.isArray(gardeners) ? gardeners[0] : null;
+    if (!gardener) {
+      res.status(404).json({ message: "Gardener not found" });
       return;
     }
 
-    const result = await attemptTend(Number(userId), member.role, Number(specimenId));
+    const result = await attemptTend(Number(userId), gardener.role, Number(specimenId));
     res.status(result.status).json(result.body);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to issue careSession";
@@ -288,7 +288,7 @@ const extendTending = async (req: AuthRequest, res: ExpressResponse): Promise<vo
   }
 };
 
-export { tendPlant, issueCareSessionForMember, returnPlant, listMyCareSessions, listAllCareSessions, listWiltingCareSessions, extendTending, attemptTend, createCareSessionPenalty, waiveCareSessionPenalty };
+export { tendPlant, issueCareSessionForGardener, returnPlant, listMyCareSessions, listAllCareSessions, listWiltingCareSessions, extendTending, attemptTend, createCareSessionPenalty, waiveCareSessionPenalty };
 
 // Creates (or returns the existing) payable `penalty` record for a wilting careSession's
 // penaltyAmount, so the existing Razorpay penalty-payment flow can handle it. Idempotent —
@@ -304,7 +304,7 @@ const createCareSessionPenalty = async (req: AuthRequest, res: Response): Promis
       return;
     }
     if (careSession.userId !== userId) {
-      res.status(403).json({ message: "You can only pay penaltys on your own careSessions" });
+      res.status(403).json({ message: "You can only pay penalties on your own careSessions" });
       return;
     }
     if (!careSession.penaltyAmount || careSession.penaltyAmount <= 0) {

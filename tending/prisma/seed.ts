@@ -94,7 +94,7 @@ async function main() {
   }
   console.log(`Seeded ${sessionPlan.length} sessions.`);
 
-  // Penaltys: mix of paid and unpaid
+  // Penalties: mix of paid and unpaid
   const penaltyPlan = [
     { userIndex: 1, amount: 15, reason: 'Wilting return', paid: false },
     { userIndex: 4, amount: 35, reason: 'Wilting return', paid: false },
@@ -103,7 +103,7 @@ async function main() {
     { userIndex: 5, amount: 5, reason: 'Damaged cover', paid: true },
   ];
 
-  console.log('Seeding penaltys...');
+  console.log('Seeding penalties...');
   for (const f of penaltyPlan) {
     await prisma.penalty.create({
       data: {
@@ -115,7 +115,7 @@ async function main() {
       },
     });
   }
-  console.log(`Seeded ${penaltyPlan.length} penaltys.`);
+  console.log(`Seeded ${penaltyPlan.length} penalties.`);
 
   console.log('Done.');
 }

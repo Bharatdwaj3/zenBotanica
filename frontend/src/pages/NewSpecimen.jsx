@@ -275,7 +275,7 @@ export default function NewSpecimen() {
                 value={form.description}
                 onChange={handleChange}
                 rows={4}
-                placeholder="A short summary readers will see on the specimen's page..."
+                placeholder="A short summary visitors will see on the specimen's page..."
                 className="w-full px-4 py-2.5 bg-card border border-border rounded-xl focus:outline-none focus:border-primary transition-colors resize-none"
               />
             </div>
