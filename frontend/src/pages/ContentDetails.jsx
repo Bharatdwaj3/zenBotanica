@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { ArrowLeft, Leaf, Building2, Hash, Tag, Copy, FileText, Bookmark } from 'lucide-react';
+import { ArrowLeft, Leaf, Building2, Hash, Tag, Copy, FileText, Heart } from 'lucide-react';
 import { getSpecimen, getSimilarSpecimens } from '../util/groveApi';
 import { tendSpecimen as tendSpecimenRequest } from '../util/tendingApi';
-import { toggleBookmark } from '../store/specimenmarkSlice';
+import { addSpecimenToWishlist, removeSpecimenFromWishlist, fetchWishlist } from '../store/wishlistSlice';
 import SimilarSpecimensRow from '../components/SimilarSpecimensRow';
 
 const ContentDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const specimenmarkedSpecimens = useSelector((state) => state.specimenmark.specimens);
+  const wishlistItems = useSelector((state) => state.wishlist.items);
   const { user } = useSelector((state) => state.avatar);
   const isAdmin = user?.role === 'curator';
   const [specimen, setSpecimen] = useState(null);
@@ -22,7 +22,11 @@ const ContentDetails = () => {
   const [similarByCultivator, setSimilarByCultivator] = useState([]);
   const [similarByGenre, setSimilarByGenre] = useState([]);
 
-  const isBookmarked = specimen ? specimenmarkedSpecimens.some((b) => b.id === specimen.id) : false;
+  const inWishlist = specimen ? wishlistItems.some((item) => item.specimenId === specimen.id) : false;
+
+  useEffect(() => {
+    if (user) dispatch(fetchWishlist());
+  }, [user, dispatch]);
 
   useEffect(() => {
     const fetchSpecimen = async () => {
@@ -60,8 +64,9 @@ const ContentDetails = () => {
     }
   };
 
-  const handleToggleBookmark = () => {
-    dispatch(toggleBookmark({ id: specimen.id, title: specimen.title, cultivator: specimen.cultivator, coverUrl: specimen.coverUrl }));
+  const handleToggleWishlist = () => {
+    if (!user) { navigate('/login'); return; }
+    dispatch(inWishlist ? removeSpecimenFromWishlist(specimen.id) : addSpecimenToWishlist(specimen.id));
   };
 
   if (loading) {
@@ -108,8 +113,8 @@ const ContentDetails = () => {
           <div className="md:col-span-8 flex flex-col">
             <div className="flex items-start justify-between gap-4 mb-2">
               <h1 className="text-4xl font-black tracking-tight">{specimen.title}</h1>
-              <button onClick={handleToggleBookmark} aria-label={isBookmarked ? 'Remove from wishlist' : 'Add to wishlist'} className="shrink-0 p-2 rounded-xl border border-border hover:bg-foreground/5 transition-all">
-                <Bookmark size={22} className={isBookmarked ? 'fill-primary text-primary' : 'text-foreground/60'} />
+              <button onClick={handleToggleWishlist} aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'} className="shrink-0 p-2 rounded-xl border border-border hover:bg-foreground/5 transition-all">
+                <Heart size={22} className={inWishlist ? 'fill-primary text-primary' : 'text-foreground/60'} />
               </button>
             </div>
             <p className="text-xl text-foreground/60 mb-6 font-medium">{specimen.cultivator}</p>

@@ -22,13 +22,13 @@ export const payViolationFine = async (req: AuthRequest, res: Response): Promise
     const userId = req.user?.id;
     const violation = await prisma.violation.findUnique({ where: { id: violationId } });
     if (!violation || violation.touristId !== userId) {
-      res.status(403).json({ message: "Unauthorized to pay this fine" });
+      res.status(403).json({ message: "Unauthorized to pay this penalty" });
       return;
     }
     const updated = await prisma.violation.update({ where: { id: violationId }, data: { paid: true } });
     res.status(200).json(updated);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to pay fine";
+    const message = error instanceof Error ? error.message : "Failed to pay penalty";
     res.status(500).json({ message });
   }
 };
