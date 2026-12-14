@@ -1,15 +1,15 @@
 import prisma from "../config/prisma-client.ts";
 
 const specimens = [
-  { title: "Monstera Deliciosa", cultivator: "Nature", nursery: "Tropical Nursery", accessionNumber: "9780000000001", genre: ["FLORA"] },
-  { title: "Ficus Lyrata", cultivator: "Nature", nursery: "Indoor Nursery", accessionNumber: "9780000000002", genre: ["FLORA"] },
-  { title: "Red-Eared Slider", cultivator: "Nature", nursery: "Aquatic Habitat", accessionNumber: "9780000000004", genre: ["FAUNA"] },
-  { title: "Amanita Muscaria", cultivator: "Nature", nursery: "Forest Floor", accessionNumber: "9780000000007", genre: ["FUNGUS"] },
-  { title: "Amethyst Geode", cultivator: "Earth", nursery: "Mineral Deposits", accessionNumber: "9780000000009", genre: ["MINERAL"] },
-  { title: "Antique Brass Compass", cultivator: "Artisan", nursery: "Vintage Artifacts", accessionNumber: "9780000000011", genre: ["ARTIFACT"] },
-  { title: "Holy Basil (Tulsi)", cultivator: "Nature", nursery: "Herbal Garden", accessionNumber: "9780000000013", genre: ["HERB"] },
-  { title: "Heirloom Tomato Seeds", cultivator: "Nature", nursery: "Seed Vault", accessionNumber: "9780000000015", genre: ["SEED"] },
-  { title: "Mysterious Glowing Spore", cultivator: "Unknown", nursery: "Deep Cave", accessionNumber: "9780000000017", genre: ["UNKNOWN"] },
+  { title: "Monstera Deliciosa", cultivator: "Nature", nursery: "Tropical Nursery", accessionNumber: "9780000000001", kind: ["FLORA"] },
+  { title: "Ficus Lyrata", cultivator: "Nature", nursery: "Indoor Nursery", accessionNumber: "9780000000002", kind: ["FLORA"] },
+  { title: "Red-Eared Slider", cultivator: "Nature", nursery: "Aquatic Habitat", accessionNumber: "9780000000004", kind: ["FAUNA"] },
+  { title: "Amanita Muscaria", cultivator: "Nature", nursery: "Forest Floor", accessionNumber: "9780000000007", kind: ["FUNGUS"] },
+  { title: "Amethyst Geode", cultivator: "Earth", nursery: "Mineral Deposits", accessionNumber: "9780000000009", kind: ["MINERAL"] },
+  { title: "Antique Brass Compass", cultivator: "Artisan", nursery: "Vintage Artifacts", accessionNumber: "9780000000011", kind: ["ARTIFACT"] },
+  { title: "Holy Basil (Tulsi)", cultivator: "Nature", nursery: "Herbal Garden", accessionNumber: "9780000000013", kind: ["HERB"] },
+  { title: "Heirloom Tomato Seeds", cultivator: "Nature", nursery: "Seed Vault", accessionNumber: "9780000000015", kind: ["SEED"] },
+  { title: "Mysterious Glowing Spore", cultivator: "Unknown", nursery: "Deep Cave", accessionNumber: "9780000000017", kind: ["UNKNOWN"] },
 ];
 
 async function main() {
@@ -20,7 +20,7 @@ async function main() {
       update: {},
       create: {
         title: b.title, cultivator: b.cultivator, nursery: b.nursery, accessionNumber: b.accessionNumber,
-        genre: b.genre as any, totalStock: 5, availableStock: 5,
+        kind: b.kind as any, totalStock: 5, availableStock: 5,
         coverUrl: `https://covers.openlibrary.org/b/isbn/${b.accessionNumber}-M.jpg`,
       },
     });

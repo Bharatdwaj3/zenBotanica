@@ -15,7 +15,7 @@ export default function SpecimenGridSkeleton({ count = 6 }) {
           {/* Cultivator Skeleton */}
           <Skeleton width="w-1/2" height="h-4" rounded="rounded-md" />
           
-          {/* Genre/Category Skeleton */}
+          {/* Kind/Category Skeleton */}
           <div className="flex gap-2 mt-2">
             <Skeleton width="w-16" height="h-6" rounded="rounded-full" />
             <Skeleton width="w-20" height="h-6" rounded="rounded-full" />

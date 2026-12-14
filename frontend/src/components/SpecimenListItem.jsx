@@ -18,14 +18,14 @@ const ToggleSwitch = ({ checked, onChange, label, activeColor }) => (
   </button>
 );
 
-const GENRE_LABELS = {
+const KIND_LABELS = {
   FLORA: 'Flora',
   FAUNA: 'Fauna',
   SELF_HELP: 'Self-Help',
 };
-const formatGenre = (genre) => GENRE_LABELS[genre] || genre.charAt(0) + genre.slice(1).toLowerCase();
+const formatKind = (kind) => KIND_LABELS[kind] || kind.charAt(0) + kind.slice(1).toLowerCase();
 
-const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onToggleWeeklyRead }) => {
+const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onToggleWeeklyBloom }) => {
   const outOfStock = specimen.availableStock === 0;
 
   return (
@@ -63,11 +63,11 @@ const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onTo
       <p className="font-bold leading-snug mb-0.5 line-clamp-2">{specimen.title}</p>
       <p className="text-sm text-foreground/70 truncate mb-2">{specimen.cultivator}</p>
 
-      {specimen.genre?.length > 0 && (
+      {specimen.kind?.length > 0 && (
         <div className="flex flex-wrap gap-1 mb-3">
-          {specimen.genre.map((g) => (
+          {specimen.kind.map((g) => (
             <span key={g} className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-foreground/5 text-foreground/60">
-              {formatGenre(g)}
+              {formatKind(g)}
             </span>
           ))}
         </div>
@@ -85,8 +85,8 @@ const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onTo
           activeColor="bg-primary"
         />
         <ToggleSwitch
-          checked={specimen.weeklyRead}
-          onChange={() => onToggleWeeklyRead(specimen)}
+          checked={specimen.weeklyBloom}
+          onChange={() => onToggleWeeklyBloom(specimen)}
           label={<span className="flex items-center gap-1"><Repeat size={12} /> Weekly Read</span>}
           activeColor="bg-green-500"
         />

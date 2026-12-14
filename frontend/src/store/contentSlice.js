@@ -5,8 +5,8 @@ export const fetchSpecimens = createAsyncThunk(
   'content/fetchSpecimens',
   async (_, { getState, rejectWithValue }) => {
     try {
-      const { sortBy, selectedGenre, searchQuery } = getState().content;
-      const isFiltering = selectedGenre !== 'all' || (searchQuery || '').trim() !== '';
+      const { sortBy, selectedKind, searchQuery } = getState().content;
+      const isFiltering = selectedKind !== 'all' || (searchQuery || '').trim() !== '';
       const res = isFiltering
         ? await getSpecimens()
         : sortBy === 'trending' ? await getTrending(20)
@@ -22,7 +22,7 @@ export const fetchSpecimens = createAsyncThunk(
 );
 
 const initialState = {
-  selectedGenre: 'all',
+  selectedKind: 'all',
   searchQuery: '',
   sortBy: 'recent',
   specimens: [],
@@ -34,8 +34,8 @@ const contentSlice = createSlice({
   name: 'content',
   initialState,
   reducers: {
-    setGenre: (state, action) => {
-      state.selectedGenre = action.payload;
+    setKind: (state, action) => {
+      state.selectedKind = action.payload;
     },
     setSearchQuery: (state, action) => {
       state.searchQuery = action.payload;
@@ -61,5 +61,5 @@ const contentSlice = createSlice({
   },
 });
 
-export const { setGenre, setSearchQuery, setSortBy } = contentSlice.actions;
+export const { setKind, setSearchQuery, setSortBy } = contentSlice.actions;
 export default contentSlice.reducer;

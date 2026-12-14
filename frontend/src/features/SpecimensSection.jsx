@@ -3,15 +3,15 @@ import { Leaf, Star, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSpecimens } from '../hooks/useSpecimens';
 import SpecimenListItem from '../components/SpecimenListItem';
 
-const STATUS_FILTERS = ['All', 'Featured', 'Weekly Reads', 'Out of Stock'];
+const STATUS_FILTERS = ['All', 'Featured', 'Weekly Blooms', 'Out of Stock'];
 const PAGE_SIZE = 12;
 
-const GENRE_LABELS = {
+const KIND_LABELS = {
   FLORA: 'Flora',
   FAUNA: 'Fauna',
   SELF_HELP: 'Self-Help',
 };
-const formatGenre = (genre) => GENRE_LABELS[genre] || genre.charAt(0) + genre.slice(1).toLowerCase();
+const formatKind = (kind) => KIND_LABELS[kind] || kind.charAt(0) + kind.slice(1).toLowerCase();
 
 const SpecimensSection = () => {
   const {
@@ -22,20 +22,20 @@ const SpecimensSection = () => {
     bulkSaving,
     toggleSpecimenSelection,
     handleBulkFeatured,
-    handleBulkWeeklyRead,
+    handleBulkWeeklyBloom,
     toggleFeatured,
-    toggleWeeklyRead,
+    toggleWeeklyBloom,
   } = useSpecimens();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
-  const [genreFilter, setGenreFilter] = useState(null);
+  const [kindFilter, setKindFilter] = useState(null);
   const [page, setPage] = useState(1);
 
-  const availableGenres = useMemo(() => {
-    const genres = new Set();
-    specimenList.forEach((specimen) => specimen.genre?.forEach((g) => genres.add(g)));
-    return [...genres].sort();
+  const availableKinds = useMemo(() => {
+    const kinds = new Set();
+    specimenList.forEach((specimen) => specimen.kind?.forEach((g) => kinds.add(g)));
+    return [...kinds].sort();
   }, [specimenList]);
 
   const visibleSpecimens = specimenList.filter((specimen) => {
@@ -45,10 +45,10 @@ const SpecimensSection = () => {
     const matchesStatus =
       statusFilter === 'All' ||
       (statusFilter === 'Featured' && specimen.featured) ||
-      (statusFilter === 'Weekly Reads' && specimen.weeklyRead) ||
+      (statusFilter === 'Weekly Blooms' && specimen.weeklyBloom) ||
       (statusFilter === 'Out of Stock' && specimen.availableStock === 0);
-    const matchesGenre = !genreFilter || specimen.genre?.includes(genreFilter);
-    return matchesSearch && matchesStatus && matchesGenre;
+    const matchesKind = !kindFilter || specimen.kind?.includes(kindFilter);
+    return matchesSearch && matchesStatus && matchesKind;
   });
 
   const totalPages = Math.max(1, Math.ceil(visibleSpecimens.length / PAGE_SIZE));
@@ -109,19 +109,19 @@ const SpecimensSection = () => {
         </div>
       </div>
 
-      {availableGenres.length > 0 && (
+      {availableKinds.length > 0 && (
         <div className="flex gap-2 flex-wrap mb-4">
-          {availableGenres.map((genre) => (
+          {availableKinds.map((kind) => (
             <button
-              key={genre}
-              onClick={() => resetToFirstPage(setGenreFilter)((current) => (current === genre ? null : genre))}
+              key={kind}
+              onClick={() => resetToFirstPage(setKindFilter)((current) => (current === kind ? null : kind))}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                genreFilter === genre
+                kindFilter === kind
                   ? 'bg-foreground text-background border-foreground'
                   : 'bg-transparent border-border text-foreground/60'
               }`}
             >
-              {formatGenre(genre)}
+              {formatKind(kind)}
             </button>
           ))}
         </div>
@@ -145,18 +145,18 @@ const SpecimensSection = () => {
             Remove from Featured
           </button>
           <button
-            onClick={() => handleBulkWeeklyRead(true)}
+            onClick={() => handleBulkWeeklyBloom(true)}
             disabled={bulkSaving}
             className="px-3 py-1.5 bg-green-500 text-white rounded-lg text-xs font-semibold hover:bg-green-600 transition-all disabled:opacity-50"
           >
-            Add to Weekly Reads
+            Add to Weekly Blooms
           </button>
           <button
-            onClick={() => handleBulkWeeklyRead(false)}
+            onClick={() => handleBulkWeeklyBloom(false)}
             disabled={bulkSaving}
             className="px-3 py-1.5 bg-card border border-border rounded-lg text-xs font-semibold hover:border-primary transition-all disabled:opacity-50"
           >
-            Remove from Weekly Reads
+            Remove from Weekly Blooms
           </button>
         </div>
       )}
@@ -176,7 +176,7 @@ const SpecimensSection = () => {
                 selected={selectedSpecimenIds.has(specimen.id)}
                 onToggle={toggleSpecimenSelection}
                 onToggleFeatured={toggleFeatured}
-                onToggleWeeklyRead={toggleWeeklyRead}
+                onToggleWeeklyBloom={toggleWeeklyBloom}
               />
             ))}
           </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getSpecimens, setBulkFeatured, setBulkWeeklyRead } from '../util/groveApi';
+import { getSpecimens, setBulkFeatured, setBulkWeeklyBloom } from '../util/groveApi';
 
 export function useSpecimens({ enabled = true } = {}) {
   const [specimenList, setSpecimenList] = useState([]);
@@ -50,12 +50,12 @@ export function useSpecimens({ enabled = true } = {}) {
     }
   };
 
-  const handleBulkWeeklyRead = async (weeklyRead) => {
+  const handleBulkWeeklyBloom = async (weeklyBloom) => {
     if (selectedSpecimenIds.size === 0) return;
     setBulkSaving(true);
     setError('');
     try {
-      await setBulkWeeklyRead({ ids: Array.from(selectedSpecimenIds), weeklyRead });
+      await setBulkWeeklyBloom({ ids: Array.from(selectedSpecimenIds), weeklyBloom });
       await fetchSpecimens();
       setSelectedSpecimenIds(new Set());
     } catch (err) {
@@ -75,10 +75,10 @@ export function useSpecimens({ enabled = true } = {}) {
     }
   };
 
-  const toggleWeeklyRead = async (specimen) => {
+  const toggleWeeklyBloom = async (specimen) => {
     setError('');
     try {
-      await setBulkWeeklyRead({ ids: [specimen.id], weeklyRead: !specimen.weeklyRead });
+      await setBulkWeeklyBloom({ ids: [specimen.id], weeklyBloom: !specimen.weeklyBloom });
       await fetchSpecimens();
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to update weekly read status');
@@ -93,9 +93,9 @@ export function useSpecimens({ enabled = true } = {}) {
     bulkSaving,
     toggleSpecimenSelection,
     handleBulkFeatured,
-    handleBulkWeeklyRead,
+    handleBulkWeeklyBloom,
     toggleFeatured,
-    toggleWeeklyRead,
+    toggleWeeklyBloom,
     refetch: fetchSpecimens,
   };
 }

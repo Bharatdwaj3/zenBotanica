@@ -29,7 +29,7 @@ const getSpecimen = async (req: Request<{ id: string }>, res: Response): Promise
 
 const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { title, cultivator, nursery, accessionNumber, genre, totalStock, coverUrl, pdfUrl, description } = req.body;
+    const { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description } = req.body;
 
     if (!title || !cultivator || !accessionNumber) {
       res.status(400).json({ message: "title, cultivator, and accessionNumber are required" });
@@ -40,7 +40,7 @@ const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> 
 
     const specimen = await prisma.specimen.create({
       data: {
-        title, cultivator, nursery, accessionNumber, genre,
+        title, cultivator, nursery, accessionNumber, kind,
         description, totalStock: stock,
         availableStock: stock,
         coverUrl,
@@ -61,10 +61,10 @@ const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> 
 
 const updateSpecimen = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
   try {
-    const { title, cultivator, nursery, accessionNumber, genre, totalStock, coverUrl, pdfUrl, description } = req.body;
+    const { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description } = req.body;
     const specimen = await prisma.specimen.update({
       where: { id: Number(req.params.id) },
-      data: { title, cultivator, nursery, accessionNumber, genre, totalStock, coverUrl, pdfUrl, description },
+      data: { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description },
     });
     res.status(200).json(specimen);
   } catch (error) {
@@ -124,18 +124,18 @@ const getSimilarSpecimens = async (req: Request<{ id: string }>, res: Response):
       return;
     }
 
-    const [byCultivator, byGenre] = await Promise.all([
+    const [byCultivator, byKind] = await Promise.all([
       prisma.specimen.findMany({
         where: { cultivator: specimen.cultivator, id: { not: specimenId }, deletedAt: null },
         take: 6,
       }),
       prisma.specimen.findMany({
-        where: { genre: { hasSome: specimen.genre }, id: { not: specimenId }, deletedAt: null },
+        where: { kind: { hasSome: specimen.kind }, id: { not: specimenId }, deletedAt: null },
         take: 6,
       }),
     ]);
 
-    res.status(200).json({ byCultivator, byGenre });
+    res.status(200).json({ byCultivator, byKind });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch similar specimens";
     res.status(500).json({ message });
@@ -201,20 +201,20 @@ const bulkSetFeatured = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-const bulkSetWeeklyRead = async (req: Request, res: Response): Promise<void> => {
+const bulkSetWeeklyBloom = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { ids, weeklyRead } = req.body;
+    const { ids, weeklyBloom } = req.body;
     if (!Array.isArray(ids) || ids.length === 0) {
       res.status(400).json({ message: "ids must be a non-empty array" });
       return;
     }
-    if (typeof weeklyRead !== "boolean") {
-      res.status(400).json({ message: "weeklyRead must be a boolean" });
+    if (typeof weeklyBloom !== "boolean") {
+      res.status(400).json({ message: "weeklyBloom must be a boolean" });
       return;
     }
     const result = await prisma.specimen.updateMany({
       where: { id: { in: ids.map(Number) } },
-      data: { weeklyRead },
+      data: { weeklyBloom },
     });
     res.status(200).json({ updated: result.count });
   } catch (error) {
@@ -234,4 +234,4 @@ const getFeatured = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export { listSpecimens, getSpecimen, registerSpecimen, updateSpecimen, removeSpecimen, adjustStock, getNewArrivals, getSimilarSpecimens, getTrending, bulkSetFeatured, bulkSetWeeklyRead, getFeatured };
+export { listSpecimens, getSpecimen, registerSpecimen, updateSpecimen, removeSpecimen, adjustStock, getNewArrivals, getSimilarSpecimens, getTrending, bulkSetFeatured, bulkSetWeeklyBloom, getFeatured };

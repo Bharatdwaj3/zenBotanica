@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authUser } from '../middleware/auth.middleware.ts';
 import checkPermission from '../middleware/permission.middleware.ts';
 import { requireInternalSecret } from '../middleware/internal.middleware.ts';
-import { listSpecimens, getSpecimen, registerSpecimen, updateSpecimen, removeSpecimen, adjustStock, getNewArrivals, getSimilarSpecimens, getTrending, getFeatured, bulkSetFeatured, bulkSetWeeklyRead } from '../controller/specimen.controller.ts';
+import { listSpecimens, getSpecimen, registerSpecimen, updateSpecimen, removeSpecimen, adjustStock, getNewArrivals, getSimilarSpecimens, getTrending, getFeatured, bulkSetFeatured, bulkSetWeeklyBloom } from '../controller/specimen.controller.ts';
 
 const router = Router();
 
@@ -18,6 +18,6 @@ router.put('/:id', authUser, checkPermission('editSpecimen'), updateSpecimen);
 router.delete('/:id', authUser, checkPermission('delSpecimen'), removeSpecimen);
 router.patch('/:id/stock', requireInternalSecret, adjustStock);
 router.patch('/bulk-featured', authUser, checkPermission('editSpecimen'), bulkSetFeatured);
-router.patch('/bulk-weekly-read', authUser, checkPermission('editSpecimen'), bulkSetWeeklyRead);
+router.patch('/bulk-weekly-bloom', authUser, checkPermission('editSpecimen'), bulkSetWeeklyBloom);
 
 export default router;

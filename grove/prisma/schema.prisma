@@ -13,7 +13,7 @@ datasource db {
   provider = "postgresql"
 }
 
-enum Genre {
+enum Kind {
   FLORA
   FAUNA
   FUNGUS
@@ -22,6 +22,8 @@ enum Genre {
   HERB
   SEED
   UNKNOWN
+
+  @@map("Genre")
 }
 
 model specimen {
@@ -30,7 +32,7 @@ model specimen {
   cultivator          String
   nursery       String
   accessionNumber            String    @unique
-  genre           Genre[]
+  kind            Kind[] @map("genre")
   totalStock     Int       @default(1) @map("totalCopies")
   availableStock Int       @default(1) @map("availableCopies")
   coverUrl        String?
@@ -40,7 +42,7 @@ model specimen {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   featured        Boolean   @default(false)
-  weeklyRead      Boolean   @default(false)
+  weeklyBloom      Boolean   @default(false) @map("weeklyRead")
   deletedAt       DateTime?
   cartItems       cart_item[]
   wishlistItems   wishlist_item[]

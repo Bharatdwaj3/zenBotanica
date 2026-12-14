@@ -13,11 +13,11 @@ export default function Explore() {
     filteredSpecimens,
     loading,
     error,
-    selectedGenre,
+    selectedKind,
     sortBy,
     searchQuery,
     setSearchQuery,
-    setSelectedGenre,
+    setSelectedKind,
     setSortBy,
   } = useExploreSpecimens();
 
@@ -55,7 +55,7 @@ export default function Explore() {
 
           <div className="flex flex-col gap-4">
             <SortButtons selected={sortBy} onChange={setSortBy} />
-            <CategoryFilter selected={selectedGenre} onChange={setSelectedGenre} />
+            <CategoryFilter selected={selectedKind} onChange={setSelectedKind} />
           </div>
         </div>
 

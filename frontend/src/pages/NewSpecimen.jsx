@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Save, Loader2, ShieldAlert } from 'lucide-react';
 import { addSpecimen, updateSpecimen, getSpecimen, uploadFile, extractPdf } from '../util/groveApi';
 
-const GENRES = [
+const KINDS = [
   'FLORA', 'FAUNA', 'FUNGUS', 'MINERAL', 'ARTIFACT',
   'HERB', 'SEED', 'UNKNOWN'
 ];
@@ -25,7 +25,7 @@ export default function NewSpecimen() {
     cultivator: '',
     nursery: '',
     accessionNumber: '',
-    genre: [],
+    kind: [],
     totalStock: 1,
     availableStock: 1,
     description: '',
@@ -48,7 +48,7 @@ export default function NewSpecimen() {
           cultivator: data.cultivator || '',
           nursery: data.nursery || '',
           accessionNumber: data.accessionNumber || '',
-          genre: data.genre || [],
+          kind: data.genre || [],
           totalStock: data.totalStock ?? 1,
           availableStock: data.availableStock ?? 1,
           description: data.description || '',
@@ -68,12 +68,12 @@ export default function NewSpecimen() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const toggleGenre = (g) => {
+  const toggleKind = (g) => {
     setForm((prev) => ({
       ...prev,
-      genre: prev.genre.includes(g)
-        ? prev.genre.filter((x) => x !== g)
-        : [...prev.genre, g],
+      kind: prev.kind.includes(g)
+        ? prev.kind.filter((x) => x !== g)
+        : [...prev.kind, g],
     }));
   };
 
@@ -337,15 +337,15 @@ export default function NewSpecimen() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground/70 mb-2">Genres</label>
+              <label className="block text-sm font-medium text-foreground/70 mb-2">Kinds</label>
               <div className="flex flex-wrap gap-2">
-                {GENRES.map((g) => (
+                {KINDS.map((g) => (
                   <button
                     key={g}
                     type="button"
-                    onClick={() => toggleGenre(g)}
+                    onClick={() => toggleKind(g)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                      form.genre.includes(g)
+                      form.kind.includes(g)
                         ? 'bg-primary text-white border-primary'
                         : 'bg-card border-border text-foreground/60 hover:border-primary'
                     }`}

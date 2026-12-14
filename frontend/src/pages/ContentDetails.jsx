@@ -20,7 +20,7 @@ const ContentDetails = () => {
   const [tendMessage, setTendMessage] = useState('');
   const [error, setError] = useState('');
   const [similarByCultivator, setSimilarByCultivator] = useState([]);
-  const [similarByGenre, setSimilarByGenre] = useState([]);
+  const [similarByKind, setSimilarByKind] = useState([]);
 
   const inWishlist = specimen ? wishlistItems.some((item) => item.specimenId === specimen.id) : false;
 
@@ -35,10 +35,10 @@ const ContentDetails = () => {
         setSpecimen(data);
         getSimilarSpecimens(id).then((res) => {
           setSimilarByCultivator(res.data.byCultivator || []);
-          setSimilarByGenre(res.data.byGenre || []);
+          setSimilarByKind(res.data.byKind || []);
         }).catch(() => {
           setSimilarByCultivator([]);
-          setSimilarByGenre([]);
+          setSimilarByKind([]);
         });
       } catch {
         setError('Failed to load plant details');
@@ -127,7 +127,7 @@ const ContentDetails = () => {
               <div className="space-y-4 text-foreground/70">
                 <div className="flex items-center gap-3"><Tag size={18} />
                   <div className="flex flex-wrap gap-1">
-                    {specimen.genre.map(g => <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{g.replace('_', ' ')}</span>)}
+                    {specimen.kind.map(g => <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{g.replace('_', ' ')}</span>)}
                   </div>
                 </div>
                 <div className="flex items-center gap-3"><Copy size={18} /><span>{specimen.availableStock} of {specimen.totalStock} copies available</span></div>
@@ -159,7 +159,7 @@ const ContentDetails = () => {
           </div>
         </div>
         <SimilarSpecimensRow title="More from this cultivator" specimens={similarByCultivator} />
-        <SimilarSpecimensRow title="More in this category" specimens={similarByGenre} />
+        <SimilarSpecimensRow title="More in this category" specimens={similarByKind} />
       </div>
     </div>
   );

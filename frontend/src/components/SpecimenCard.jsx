@@ -97,11 +97,11 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
           </div>
         )}
 
-        {specimen.genre?.[0] && (
+        {specimen.kind?.[0] && (
           <div className="absolute top-3 left-3">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card/95 backdrop-blur-sm border border-border text-xs font-semibold text-foreground/70">
               <Tag size={11} />
-              {specimen.genre[0].replace('_', ' ')}
+              {specimen.kind[0].replace('_', ' ')}
             </span>
           </div>
         )}
