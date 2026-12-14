@@ -1,3 +1,4 @@
+// obsolete for nam-bonsai lane: unused template page, not rendered anywhere
 import React from 'react';
 
 const Content = () => {
