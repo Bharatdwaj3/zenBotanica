@@ -87,7 +87,7 @@ const SpecimenListItem = ({ specimen, selected, onToggle, onToggleFeatured, onTo
         <ToggleSwitch
           checked={specimen.weeklyBloom}
           onChange={() => onToggleWeeklyBloom(specimen)}
-          label={<span className="flex items-center gap-1"><Repeat size={12} /> Weekly Read</span>}
+          label={<span className="flex items-center gap-1"><Repeat size={12} /> Weekly Bloom</span>}
           activeColor="bg-green-500"
         />
       </div>

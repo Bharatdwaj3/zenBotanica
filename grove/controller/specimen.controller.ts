@@ -218,7 +218,7 @@ const bulkSetWeeklyBloom = async (req: Request, res: Response): Promise<void> =>
     });
     res.status(200).json({ updated: result.count });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to update weekly read status";
+    const message = error instanceof Error ? error.message : "Failed to update weekly bloom status";
     res.status(500).json({ message });
   }
 };

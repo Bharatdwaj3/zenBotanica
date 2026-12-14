@@ -59,7 +59,7 @@ export function useSpecimens({ enabled = true } = {}) {
       await fetchSpecimens();
       setSelectedSpecimenIds(new Set());
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to update weekly read status');
+      setError(err.response?.data?.message || 'Failed to update weekly bloom status');
     } finally {
       setBulkSaving(false);
     }
@@ -81,7 +81,7 @@ export function useSpecimens({ enabled = true } = {}) {
       await setBulkWeeklyBloom({ ids: [specimen.id], weeklyBloom: !specimen.weeklyBloom });
       await fetchSpecimens();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to update weekly read status');
+      setError(err.response?.data?.message || 'Failed to update weekly bloom status');
     }
   };
 
