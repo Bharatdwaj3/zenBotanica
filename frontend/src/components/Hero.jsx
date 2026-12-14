@@ -93,7 +93,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
             className="btn-outline"
           >
             <Leaf size={14} strokeWidth={2.5} />
-            View My Tendings
+            View My Roekts
           </Link>
         </div>
 

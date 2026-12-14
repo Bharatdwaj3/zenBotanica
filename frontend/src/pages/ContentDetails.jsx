@@ -94,7 +94,7 @@ const ContentDetails = () => {
     <div className="min-h-screen bg-background text-foreground pt-28 pb-20 px-6">
       <div className="max-w-4xl mx-auto">
         <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-foreground/60 hover:text-foreground mb-8 transition-colors">
-          <ArrowLeft size={20} /> Back to the Flora
+          <ArrowLeft size={20} /> Back to All-wyrt
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">

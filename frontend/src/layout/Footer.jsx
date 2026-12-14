@@ -28,7 +28,7 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3 text-foreground/50 text-sm">
               <li><Link to="/explore" className="hover:text-primary transition-colors">Explore Plants</Link></li>
-              <li><Link to="/profile" className="hover:text-primary transition-colors">My Tendings</Link></li>
+              <li><Link to="/profile" className="hover:text-primary transition-colors">My Roekts</Link></li>
             </ul>
           </div>
 

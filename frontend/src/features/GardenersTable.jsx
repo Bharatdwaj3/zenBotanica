@@ -1,3 +1,4 @@
+import { roleLabel } from '../util/roleLabel';
 import React from 'react';
 
 const CountCell = ({ count, tone }) => {
@@ -11,11 +12,11 @@ const GardenersTable = ({ rows, onSelect }) => (
     <table className="w-full text-sm">
       <thead>
         <tr className="table-header-row">
-          <th className="p-4">Gardener</th>
+          <th className="p-4">Garth-mann</th>
           <th className="p-4">Role</th>
-          <th className="p-4">Active Tendings</th>
-          <th className="p-4">Wilting</th>
-          <th className="p-4">Outstanding Penalties</th>
+          <th className="p-4">Active Roekts</th>
+          <th className="p-4">Visna</th>
+          <th className="p-4">Outstanding Wite</th>
           <th className="p-4"></th>
         </tr>
       </thead>
@@ -23,7 +24,7 @@ const GardenersTable = ({ rows, onSelect }) => (
         {rows.map((row) => (
           <tr key={row.id} className="border-b border-border last:border-0 hover:bg-foreground/5">
             <td className="p-4 font-semibold">{row.name}</td>
-            <td className="p-4 text-foreground/60 capitalize">{row.role}</td>
+            <td className="p-4 text-foreground/60 capitalize">{roleLabel(row.role)}</td>
             <td className="p-4"><CountCell count={row.activeTendings} /></td>
             <td className="p-4"><CountCell count={row.wilting} tone="danger" /></td>
             <td className="p-4">

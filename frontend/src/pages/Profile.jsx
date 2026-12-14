@@ -1,3 +1,4 @@
+import { roleLabel } from '../util/roleLabel';
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Mail, Calendar, Leaf, GraduationCap } from 'lucide-react';
@@ -55,7 +56,7 @@ export default function Profile() {
             <div>
               <h1 className="font-display text-2xl tracking-wide">{getDisplayName(user)}</h1>
               <span className="inline-block mt-1 px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-xs font-bold rounded-full capitalize">
-                {user.role}
+                {roleLabel(user.role)}
               </span>
             </div>
           </div>
@@ -79,8 +80,8 @@ export default function Profile() {
 
           {!isAdmin && !tendingsState.loading && (
             <div className="grid grid-cols-2 gap-3 border-t border-border pt-4 mt-4">
-              <StatCard label="Active Tendings" value={activeTendingCount} />
-              <StatCard label="Wilting" value={wiltingCount} danger={wiltingCount > 0} />
+              <StatCard label="Active Roekts" value={activeTendingCount} />
+              <StatCard label="Visna" value={wiltingCount} danger={wiltingCount > 0} />
             </div>
           )}
         </div>
@@ -94,7 +95,7 @@ export default function Profile() {
                   section === 'tendings' ? 'bg-primary text-white border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
                 }`}
               >
-                <Leaf size={16} /> System Tendings
+                <Leaf size={16} /> System Roekts
               </button>
               <button
                 onClick={() => setSection('specimens')}

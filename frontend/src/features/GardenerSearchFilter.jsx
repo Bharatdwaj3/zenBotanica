@@ -1,3 +1,4 @@
+import { roleLabel } from '../util/roleLabel';
 import React from 'react';
 import { Search } from 'lucide-react';
 
@@ -24,7 +25,7 @@ const GardenerSearchFilter = ({ searchQuery, onSearchChange, roleFilter, onRoleF
               : 'bg-foreground/5 border-border text-foreground/70'
           }`}
         >
-          {role}
+          {roleLabel(role)}
         </button>
       ))}
     </div>

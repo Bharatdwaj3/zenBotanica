@@ -33,7 +33,7 @@ const PenaltiesTable = ({ penalties, payingId, onPay }) => {
                 {penalty.paid ? (
                   <span className="text-green-600">Paid</span>
                 ) : (
-                  <span className="text-red-500">Unpaid</span>
+                  <span className="text-red-500">Un-gold</span>
                 )}
               </td>
               <td className="p-4">
@@ -75,7 +75,7 @@ const PenaltiesSection = () => {
 
   return (
     <div>
-      <h2 className="font-display text-lg tracking-wide mb-3">Penalties & Fee Ledger</h2>
+      <h2 className="font-display text-lg tracking-wide mb-3">Wite & Fee Ledger</h2>
       {error && <p className="text-sm text-primary mb-6">{error}</p>}
       {payError && <p className="text-sm text-red-500 mb-6">{payError}</p>}
       <PenaltiesTable penalties={penalties} payingId={payingId} onPay={handlePay} />

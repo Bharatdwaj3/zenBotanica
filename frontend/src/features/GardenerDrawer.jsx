@@ -1,3 +1,4 @@
+import { roleLabel } from '../util/roleLabel';
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 
@@ -33,7 +34,7 @@ const GardenerDrawer = ({ gardener, renderTending, onClose }) => {
             <X size={18} />
           </button>
         </div>
-        <p className="text-sm text-foreground/60 capitalize mb-4">{gardener.role}</p>
+        <p className="text-sm text-foreground/60 capitalize mb-4">{roleLabel(gardener.role)}</p>
 
         <div className="flex gap-2 flex-wrap">
           {Object.keys(STATUS_LABELS).map((status) => (

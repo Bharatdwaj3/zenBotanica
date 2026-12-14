@@ -1,3 +1,4 @@
+import { roleLabel } from '../util/roleLabel';
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
@@ -160,7 +161,7 @@ const Navbar = () => {
                       >
                         <div className="px-4 py-3 border-b border-border bg-foreground/[0.02]">
                           <p className="font-display text-base tracking-wide text-foreground">{getDisplayName(user)}</p>
-                          <p className="text-xs text-foreground/50 capitalize">{user.role}</p>
+                          <p className="text-xs text-foreground/50 capitalize">{roleLabel(user.role)}</p>
                         </div>
 
                         <div className="py-2">

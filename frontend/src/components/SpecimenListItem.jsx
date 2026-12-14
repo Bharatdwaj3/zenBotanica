@@ -19,7 +19,7 @@ const ToggleSwitch = ({ checked, onChange, label, activeColor }) => (
 );
 
 const GENRE_LABELS = {
-  FLORA: 'Flora',
+  FLORA: 'All-wyrt',
   FAUNA: 'Fauna',
   SELF_HELP: 'Self-Help',
 };
