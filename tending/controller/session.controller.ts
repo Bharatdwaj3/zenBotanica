@@ -9,8 +9,8 @@ const MAX_EXTENSIONS = 2;
 const PENALTY_PER_DAY = 50;
 const MAX_UNPAID_PENALTIES = 1000;
 const MAX_ACTIVE_SESSIONS: Record<string, number> = {
-  student: 3,
-  faculty: 5,
+  apprentice: 3,
+  botanist: 5,
   admin: 0,
 };
 
