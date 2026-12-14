@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# obsolete for nam-bonsai lane: nam secrets now come from ESO + OpenBao; this reads the kam SOPS files
 # Apply the nam-bonsai secrets. The SOPS files are stamped kam-bonsai; the namespace is
 # rewritten in a pipe, so nothing is written to disk and no value is printed.
 # usage: nam-secrets.sh           apply to the cluster (creates the namespace from namespace.yaml)
