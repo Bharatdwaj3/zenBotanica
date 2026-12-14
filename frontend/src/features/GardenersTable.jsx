@@ -12,11 +12,11 @@ const GardenersTable = ({ rows, onSelect }) => (
     <table className="w-full text-sm">
       <thead>
         <tr className="table-header-row">
-          <th className="p-4">Garth-mann</th>
+          <th className="p-4">Gardener</th>
           <th className="p-4">Role</th>
-          <th className="p-4">Active Roekts</th>
-          <th className="p-4">Visna</th>
-          <th className="p-4">Outstanding Wite</th>
+          <th className="p-4">Active Tendings</th>
+          <th className="p-4">Wilting</th>
+          <th className="p-4">Outstanding Penalties</th>
           <th className="p-4"></th>
         </tr>
       </thead>

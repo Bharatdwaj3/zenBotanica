@@ -47,7 +47,7 @@ export default function Login() {
         <div className="relative w-full md:w-[40%] bg-[#4f8a6f] flex flex-col justify-center px-8 md:px-12 py-10 text-[#e7e3d8] shrink-0">
           <div className="absolute top-8 left-8 flex items-center gap-2">
             <Sprout className="text-[#e7e3d8]" size={20} />
-            <span className="text-xs font-bold uppercase tracking-[0.2em]">Mionchoillte</span>
+            <span className="text-xs font-bold uppercase tracking-[0.2em]">Frith-garth</span>
           </div>
 
           <h1 className="text-5xl md:text-6xl font-black tracking-tighter mb-4 leading-none">

@@ -2,7 +2,7 @@ import React from 'react';
 
 const GENRES = [
   { id: 'all', label: 'All Plants' },
-  { id: 'FLORA', label: 'All-wyrt' },
+  { id: 'FLORA', label: 'Flora' },
   { id: 'FAUNA', label: 'Fauna' },
   { id: 'FUNGUS', label: 'Fungi' },
   { id: 'MINERAL', label: 'Minerals' },

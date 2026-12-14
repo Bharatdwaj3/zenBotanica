@@ -31,7 +31,7 @@ const TendingListItem = ({ tending, wilting, returning, onReturn, payingPenalty,
           </span>
         ) : wilting ? (
           <span className="inline-flex items-center gap-1 text-xs text-red-500 mt-1">
-            <AlertCircle size={12} /> Visna
+            <AlertCircle size={12} /> Wilting
           </span>
         ) : null}
         {tending.penaltyAmount > 0 && (

@@ -123,7 +123,7 @@ const TendingsSection = ({
           onClick={() => { setShowIssueModal(true); setIssueError(""); setIssueSuccess(""); }}
           className="btn-primary"
         >
-          <span className="text-lg leading-none">+</span> Issue Roekt
+          <span className="text-lg leading-none">+</span> Issue Tending
         </button>
         <button
           type="button"
@@ -135,15 +135,15 @@ const TendingsSection = ({
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-        <StatCard label="Active Roekts" value={activeTendingCount} />
+        <StatCard label="Active Tendings" value={activeTendingCount} />
         <StatCard
-          label="Visna Items"
+          label="Wilting Items"
           value={wiltingCount}
           danger={wiltingCount > 0}
           onClick={() => setShowWiltingOnly((prev) => !prev)}
           active={showWiltingOnly}
         />
-        <StatCard label="Un-gold Wite" value={`₹${totalPenaltiesOwed}`} danger={totalPenaltiesOwed > 0} />
+        <StatCard label="Unpaid Penalties" value={`₹${totalPenaltiesOwed}`} danger={totalPenaltiesOwed > 0} />
         <StatCard label="Total Gardeners" value={totalGardeners} />
       </div>
 
@@ -165,7 +165,7 @@ const TendingsSection = ({
 
       {unresolvedTendings.length > 0 && (
         <div className="mt-8">
-          <h3 className="text-lg font-bold mb-1">Unresolved Roekts</h3>
+          <h3 className="text-lg font-bold mb-1">Unresolved Tendings</h3>
           <p className="text-sm text-foreground/50 mb-3">
             These tendings reference a user not found in the current directory.
           </p>
@@ -182,11 +182,11 @@ const TendingsSection = ({
         </div>
       )}
 
-      {/* Issue Roekt Modal */}
+      {/* Issue Tending Modal */}
       {showIssueModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-lg font-bold mb-4">Issue Roekt</h3>
+            <h3 className="text-lg font-bold mb-4">Issue Tending</h3>
 
             <div className="space-y-4">
               <div>
@@ -224,7 +224,7 @@ const TendingsSection = ({
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1.5">Garth-mann</label>
+                <label className="block text-sm font-medium mb-1.5">Gardener</label>
                 <select
                   value={issueUserId}
                   onChange={(e) => setIssueUserId(e.target.value)}
@@ -253,7 +253,7 @@ const TendingsSection = ({
                   setIssueSuccess("");
                   try {
                     await issueTending({ specimenId: issueSpecimen.id, userId: Number(issueUserId) });
-                    setIssueSuccess("Roekt issued successfully");
+                    setIssueSuccess("Tending issued successfully");
                     setIssueSpecimen(null);
                     setSpecimenQuery("");
                     setIssueUserId("");
@@ -266,7 +266,7 @@ const TendingsSection = ({
                 }}
                 className="flex-1 btn-primary disabled:opacity-50"
               >
-                {issuing ? "Issuing…" : "Issue Roekt"}
+                {issuing ? "Issuing…" : "Issue Tending"}
               </button>
               <button
                 type="button"

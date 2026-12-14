@@ -224,7 +224,7 @@ export default function NewSpecimen() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground/70 mb-1">Sproti-garth</label>
+                <label className="block text-sm font-medium text-foreground/70 mb-1">Nursery</label>
                 <input
                   name="nursery"
                   value={form.nursery}

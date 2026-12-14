@@ -5,4 +5,4 @@ const ROLE_LABELS = {
   caretaker: 'Groth-ward',
   curator: 'Frathi-ward',
 };
-export const roleLabel = (role) => ROLE_LABELS[role] || role;
+export const roleLabel = (role) => (ROLE_LABELS[role] ? `${ROLE_LABELS[role]} (${role})` : role);

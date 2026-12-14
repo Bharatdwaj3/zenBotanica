@@ -7,7 +7,7 @@ const STATUS_FILTERS = ['All', 'Featured', 'Weekly Reads', 'Out of Stock'];
 const PAGE_SIZE = 12;
 
 const GENRE_LABELS = {
-  FLORA: 'All-wyrt',
+  FLORA: 'Flora',
   FAUNA: 'Fauna',
   SELF_HELP: 'Self-Help',
 };

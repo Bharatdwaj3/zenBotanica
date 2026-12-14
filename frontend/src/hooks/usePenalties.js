@@ -45,7 +45,7 @@ export function usePenalties() {
         amount: data.order.amount,
         currency: data.order.currency,
         order_id: data.order.id,
-        name: 'Mionchoillte Penalty Payment',
+        name: 'Frith-garth Penalty Payment',
         description: `${penalty.reason} penalty`,
         handler: async (response) => {
           try {

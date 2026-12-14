@@ -25,7 +25,7 @@ const TendingsTable = ({
   const historyTendings = tendings.filter((tending) => tending.returnedAt);
   const unsortedVisibleTendings = tab === 'active' ? activeTendings : historyTendings;
 
-  // Visna tendings first, then earliest due date first within each group.
+  // Wilting tendings first, then earliest due date first within each group.
   // Numeric group keys (0/1) return 0 for equal-status pairs, which is
   // what makes this sort stable — unlike a bare -1/1 ternary.
   const visibleTendings = [...unsortedVisibleTendings].sort((a, b) => {
@@ -93,7 +93,7 @@ const TendingsTable = ({
                       {tending.returnedAt ? (
                         <span className="text-green-600">Returned</span>
                       ) : wilting ? (
-                        <span className="text-red-500">Visna</span>
+                        <span className="text-red-500">Wilting</span>
                       ) : (
                         <span className="text-foreground/60">{checkedOutLabel}</span>
                       )}
