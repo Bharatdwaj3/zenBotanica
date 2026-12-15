@@ -1,3 +1,4 @@
+import BotanicalFacts from '../components/BotanicalFacts';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
@@ -137,6 +138,8 @@ const ContentDetails = () => {
             {specimen.description && (
               <p className="text-foreground/70 leading-relaxed mb-8">{specimen.description}</p>
             )}
+
+            <BotanicalFacts specimenId={specimen.id} />
 
             <div className="flex flex-wrap gap-4 mt-auto pt-8 border-t border-border">
               {isAdmin ? (

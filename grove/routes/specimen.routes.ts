@@ -1,3 +1,4 @@
+import { getBotanyFacts } from '../controller/botany.controller.ts';
 import { Router } from 'express';
 import { authUser } from '../middleware/auth.middleware.ts';
 import checkPermission from '../middleware/permission.middleware.ts';
@@ -12,6 +13,7 @@ router.get('/trending', getTrending);
 router.get('/featured', getFeatured);
 router.get('/:id', getSpecimen);
 router.get('/:id/similar', getSimilarSpecimens);
+router.get("/:id/botany", getBotanyFacts);
 
 router.post('/', authUser, checkPermission('addSpecimen'), registerSpecimen);
 router.put('/:id', authUser, checkPermission('editSpecimen'), updateSpecimen);

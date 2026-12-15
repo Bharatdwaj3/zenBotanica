@@ -29,7 +29,7 @@ const getSpecimen = async (req: Request<{ id: string }>, res: Response): Promise
 
 const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description } = req.body;
+    const { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description, scientificName } = req.body;
 
     if (!title || !cultivator || !accessionNumber) {
       res.status(400).json({ message: "title, cultivator, and accessionNumber are required" });
@@ -41,7 +41,7 @@ const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> 
     const specimen = await prisma.specimen.create({
       data: {
         title, cultivator, nursery, accessionNumber, kind,
-        description, totalStock: stock,
+        description, scientificName, totalStock: stock,
         availableStock: stock,
         coverUrl,
         pdfUrl,
@@ -61,10 +61,10 @@ const registerSpecimen = async (req: AuthRequest, res: Response): Promise<void> 
 
 const updateSpecimen = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
   try {
-    const { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description } = req.body;
+    const { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description, scientificName } = req.body;
     const specimen = await prisma.specimen.update({
       where: { id: Number(req.params.id) },
-      data: { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description },
+      data: { title, cultivator, nursery, accessionNumber, kind, totalStock, coverUrl, pdfUrl, description, scientificName },
     });
     res.status(200).json(specimen);
   } catch (error) {
