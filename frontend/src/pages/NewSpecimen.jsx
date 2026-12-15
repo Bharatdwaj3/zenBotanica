@@ -29,6 +29,7 @@ export default function NewSpecimen() {
     totalStock: 1,
     availableStock: 1,
     description: '',
+    scientificName: '',
   });
   const [pdfFile, setPdfFile] = useState(null);
   const [coverFile, setCoverFile] = useState(null);
@@ -52,6 +53,7 @@ export default function NewSpecimen() {
           totalStock: data.totalStock ?? 1,
           availableStock: data.availableStock ?? 1,
           description: data.description || '',
+          scientificName: data.scientificName || '',
         });
         setExistingCoverUrl(data.coverUrl || '');
         setExistingPdfUrl(data.pdfUrl || '');
@@ -232,6 +234,17 @@ export default function NewSpecimen() {
                   className="w-full px-4 py-2.5 bg-card border border-border rounded-xl focus:outline-none focus:border-primary transition-colors"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-foreground/70 mb-1">Scientific name (optional)</label>
+              <input
+                name="scientificName"
+                value={form.scientificName}
+                onChange={handleChange}
+                placeholder="e.g. Monstera deliciosa"
+                className="w-full px-4 py-2.5 bg-card border border-border rounded-xl focus:outline-none focus:border-primary transition-colors"
+              />
             </div>
 
             <div className="grid grid-cols-3 gap-4">
