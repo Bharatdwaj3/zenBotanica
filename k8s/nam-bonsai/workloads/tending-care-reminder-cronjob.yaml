@@ -4,7 +4,8 @@ metadata:
   name: tending-care-reminder
   namespace: nam-bonsai
 spec:
-  schedule: "*/5 * * * *"
+  schedule: "0 8 * * *"
+  timeZone: "Asia/Kolkata"
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:
