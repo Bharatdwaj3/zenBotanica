@@ -8,4 +8,5 @@ export const protectedRoutes = {
   '/wishlist': 'any',
   '/cart': 'any',
   '/staff/new': ['curator', 'masters'],
+  '/staff/shop': ['curator', 'admin'],
 };

@@ -11,6 +11,8 @@ import {Login, Signup} from "./auth/index";
 import {Navbar} from "./components/index";
 import ContentDetails from "./pages/ContentDetails";
 import Cart from "./pages/Cart";
+import Shop from "./pages/Shop";
+import StaffShop from "./pages/StaffShop";
 import Wishlist from "./pages/Wishlist";
 
 import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
@@ -31,6 +33,8 @@ function App() {
 
               <Route path="/content/:id" element={<ContentDetails/>}/>
               <Route path="/explore" element={<Explore />} />
+              <Route path="/shop" element={<Shop/>}/>
+              <Route path="/staff/shop" element={<ProtectedRoute path="/staff/shop"><StaffShop/></ProtectedRoute>}/>
               <Route path="/cart" element={<ProtectedRoute path="/cart"><Cart/></ProtectedRoute>}/>
               <Route path="/wishlist" element={<ProtectedRoute path="/wishlist"><Wishlist/></ProtectedRoute>}/>
 

@@ -2,20 +2,17 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { Leaf, Tag, Pencil, Trash2, ShoppingCart, Heart } from 'lucide-react';
+import { Leaf, Tag, Pencil, Trash2, Heart } from 'lucide-react';
 import { deleteSpecimen } from '../util/groveApi';
-import { addSpecimenToCart, removeSpecimenFromCart } from '../store/cartSlice';
 import { addSpecimenToWishlist, removeSpecimenFromWishlist } from '../store/wishlistSlice';
 
 const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.avatar);
-  const cartItems = useSelector((state) => state.cart.items);
   const wishlistItems = useSelector((state) => state.wishlist.items);
   const isAdmin = showAdminActions && user?.role === 'curator';
 
-  const inCart = cartItems.some((item) => item.specimenId === specimen.id);
   const inWishlist = wishlistItems.some((item) => item.specimenId === specimen.id);
 
   const handleDelete = async (e) => {
@@ -27,11 +24,6 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
     } catch (err) {
       alert('Failed to delete plant');
     }
-  };
-
-  const handleToggleCart = (e) => {
-    e.stopPropagation();
-    dispatch(inCart ? removeSpecimenFromCart(specimen.id) : addSpecimenToCart(specimen.id));
   };
 
   const handleToggleWishlist = (e) => {
@@ -86,13 +78,6 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
               className="p-2 rounded-full bg-card/90 border border-border text-foreground/60 hover:text-primary transition-all"
             >
               <Heart size={14} className={inWishlist ? 'fill-primary text-primary' : ''} />
-            </button>
-            <button
-              onClick={handleToggleCart}
-              aria-label={inCart ? 'Remove from cart' : 'Add to cart'}
-              className="p-2 rounded-full bg-card/90 border border-border text-foreground/60 hover:text-primary transition-all"
-            >
-              <ShoppingCart size={14} className={inCart ? 'fill-primary text-primary' : ''} />
             </button>
           </div>
         )}

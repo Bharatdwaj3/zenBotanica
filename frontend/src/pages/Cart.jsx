@@ -1,22 +1,84 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { ShoppingCart, Leaf, X, CheckCircle2, AlertCircle } from 'lucide-react';
-import { fetchCart, removeSpecimenFromCart, tendAll, clearTendResults } from '../store/cartSlice';
+import { Link } from 'react-router-dom';
+import { ShoppingCart, Package, X, Plus, Minus, CheckCircle2, AlertCircle } from 'lucide-react';
+import { fetchCart, setProductQuantity, removeProductFromBasket } from '../store/cartSlice';
+import { startCheckout, verifyShopPayment } from '../util/shopApi';
+import { loadRazorpayScript } from '../util/razorpay';
 
+// The basket for the garden shop (this page keeps the /cart route).
 const Cart = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { items, loading, error, tendResults, tendingAll } = useSelector((state) => state.cart);
+  const { items, total, loading } = useSelector((state) => state.cart);
+  const [paying, setPaying] = useState(false);
+  const [message, setMessage] = useState(null);
 
   useEffect(() => {
     dispatch(fetchCart());
   }, [dispatch]);
 
-  const handleRemove = (specimenId) => dispatch(removeSpecimenFromCart(specimenId));
-  const handleTendAll = () => dispatch(tendAll());
+  const changeQuantity = async (productId, quantity) => {
+    setMessage(null);
+    const result = await dispatch(setProductQuantity({ productId, quantity }));
+    if (setProductQuantity.rejected.match(result)) {
+      setMessage({ type: 'error', text: result.payload });
+    }
+  };
 
-  if (loading) {
+  const handleRemove = (productId) => {
+    setMessage(null);
+    dispatch(removeProductFromBasket(productId));
+  };
+
+  const handleCheckout = async () => {
+    setPaying(true);
+    setMessage(null);
+    try {
+      const scriptLoaded = await loadRazorpayScript();
+      if (!scriptLoaded) {
+        setMessage({ type: 'error', text: 'Could not load the payment window - check your connection and try again.' });
+        setPaying(false);
+        return;
+      }
+
+      const { data } = await startCheckout();
+
+      const razorpayOptions = {
+        key: data.keyId,
+        amount: data.order.amount,
+        currency: data.order.currency,
+        order_id: data.order.id,
+        name: 'Frith-garth Shop',
+        description: 'Garden supplies',
+        handler: async (response) => {
+          try {
+            await verifyShopPayment({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            await dispatch(fetchCart());
+            setMessage({ type: 'success', text: 'Payment received. Thank you!' });
+          } catch (err) {
+            setMessage({ type: 'error', text: 'Payment succeeded but verification failed - please contact support.' });
+          } finally {
+            setPaying(false);
+          }
+        },
+        modal: {
+          ondismiss: () => setPaying(false),
+        },
+      };
+
+      const razorpayInstance = new window.Razorpay(razorpayOptions);
+      razorpayInstance.open();
+    } catch (err) {
+      setMessage({ type: 'error', text: err.response?.data?.message || 'Failed to start payment - please try again.' });
+      setPaying(false);
+    }
+  };
+
+  if (loading && items.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -28,57 +90,68 @@ const Cart = () => {
     <div className="min-h-screen bg-background text-foreground pt-28 pb-20 px-6">
       <div className="max-w-3xl mx-auto">
         <h1 className="font-display text-3xl tracking-wide mb-8 flex items-center gap-3">
-          <ShoppingCart size={28} /> My Cart
+          <ShoppingCart size={28} /> My basket
         </h1>
 
-        {error && <p className="text-sm text-red-500 mb-6">{error}</p>}
-
-        {tendResults && (
-          <div className="bg-card rounded-2xl border border-border p-5 mb-6 space-y-2">
-            <p className="font-bold mb-2">Tending results</p>
-            {tendResults.map((r) => (
-              <div key={r.specimenId} className="flex items-center gap-2 text-sm">
-                {r.success ? <CheckCircle2 size={16} className="text-green-500" /> : <AlertCircle size={16} className="text-red-500" />}
-                <span>{r.message}</span>
-              </div>
-            ))}
-            <button
-              onClick={() => dispatch(clearTendResults())}
-              className="text-xs text-foreground/50 hover:text-foreground mt-2"
-            >
-              Dismiss
-            </button>
+        {message && (
+          <div className="bg-card rounded-2xl border border-border p-4 mb-6 flex items-center gap-2 text-sm">
+            {message.type === 'success' ? (
+              <CheckCircle2 size={16} className="text-green-500" />
+            ) : (
+              <AlertCircle size={16} className="text-red-500" />
+            )}
+            <span>{message.text}</span>
           </div>
         )}
 
         {items.length === 0 ? (
           <div className="bg-card rounded-2xl border border-border p-12 text-center text-foreground/60">
             <ShoppingCart size={32} className="mx-auto mb-3 text-foreground/20" />
-            Your cart is empty.
+            Your basket is empty.
+            <div className="mt-4">
+              <Link to="/shop" className="text-primary font-semibold">Browse the garden shop</Link>
+            </div>
           </div>
         ) : (
           <>
             <div className="space-y-4 mb-8">
               {items.map((item) => (
                 <div key={item.id} className="bg-card rounded-2xl border border-border p-4 flex gap-4 items-center">
-                  <div
-                    className="w-14 h-20 rounded-lg bg-foreground/5 overflow-hidden flex-shrink-0 cursor-pointer"
-                    onClick={() => navigate(`/content/${item.specimenId}`)}
-                  >
-                    {item.specimen?.coverUrl ? (
-                      <img src={item.specimen.coverUrl} className="w-full h-full object-cover" alt={item.specimen.title} />
+                  <div className="w-16 h-16 rounded-lg bg-foreground/5 overflow-hidden flex-shrink-0">
+                    {item.product?.imageUrl ? (
+                      <img src={item.product.imageUrl} className="w-full h-full object-cover" alt={item.product.name} />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <Leaf size={20} className="text-foreground/20" />
+                        <Package size={20} className="text-foreground/20" />
                       </div>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold truncate">{item.specimen?.title ?? 'Unknown plant'}</p>
-                    <p className="text-sm text-foreground/60">{item.specimen?.cultivator}</p>
+                    <p className="font-bold truncate">{item.product?.name ?? 'Unknown product'}</p>
+                    <p className="text-sm text-foreground/60">₹{item.product?.price} each</p>
                   </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => changeQuantity(item.productId, item.quantity - 1)}
+                      disabled={item.quantity <= 1}
+                      aria-label="One less"
+                      className="p-1.5 rounded-lg border border-border hover:bg-foreground/5 disabled:opacity-30"
+                    >
+                      <Minus size={14} />
+                    </button>
+                    <span className="w-6 text-center text-sm font-semibold">{item.quantity}</span>
+                    <button
+                      onClick={() => changeQuantity(item.productId, item.quantity + 1)}
+                      aria-label="One more"
+                      className="p-1.5 rounded-lg border border-border hover:bg-foreground/5"
+                    >
+                      <Plus size={14} />
+                    </button>
+                  </div>
+                  <p className="w-20 text-right font-bold">₹{item.quantity * (item.product?.price ?? 0)}</p>
                   <button
-                    onClick={() => handleRemove(item.specimenId)}
+                    onClick={() => handleRemove(item.productId)}
+                    aria-label="Remove"
                     className="p-2 rounded-lg hover:bg-foreground/5 text-foreground/40 hover:text-red-500 transition-colors"
                   >
                     <X size={18} />
@@ -87,12 +160,17 @@ const Cart = () => {
               ))}
             </div>
 
+            <div className="flex items-center justify-between mb-4 text-lg">
+              <span className="font-bold">Total</span>
+              <span className="font-bold">₹{total}</span>
+            </div>
+
             <button
-              onClick={handleTendAll}
-              disabled={tendingAll}
+              onClick={handleCheckout}
+              disabled={paying}
               className="w-full btn-primary disabled:opacity-50"
             >
-              {tendingAll ? 'Tending...' : 'Tend All'}
+              {paying ? 'Opening payment...' : `Pay ₹${total}`}
             </button>
           </>
         )}

@@ -1,96 +1,98 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getCart, addToCart, removeFromCart, tendCart } from '../util/groveApi';
+import { getBasket, addToBasket, setBasketQuantity, removeFromBasket } from '../util/shopApi';
 
-export const fetchCart = createAsyncThunk(
-  'cart/fetchCart',
-  async (_, { rejectWithValue }) => {
+// The "cart" slice is now the shop basket (marketplace service). Name kept so the Navbar badge keeps working.
+const errorText = (err, fallback) => err.response?.data?.message || fallback;
+
+export const fetchCart = createAsyncThunk('cart/fetchCart', async (_, { rejectWithValue }) => {
+  try {
+    const res = await getBasket();
+    return res.data;
+  } catch (err) {
+    return rejectWithValue(errorText(err, 'Failed to load basket'));
+  }
+});
+
+export const addProductToBasket = createAsyncThunk(
+  'cart/addProductToBasket',
+  async ({ productId, quantity = 1 }, { rejectWithValue }) => {
     try {
-      const res = await getCart();
+      await addToBasket(productId, quantity);
+      const res = await getBasket();
       return res.data;
     } catch (err) {
-      return rejectWithValue(err.response?.data?.message || 'Failed to load cart');
+      return rejectWithValue(errorText(err, 'Failed to add to basket'));
     }
   }
 );
 
-export const addSpecimenToCart = createAsyncThunk(
-  'cart/addSpecimenToCart',
-  async (specimenId, { rejectWithValue }) => {
+export const setProductQuantity = createAsyncThunk(
+  'cart/setProductQuantity',
+  async ({ productId, quantity }, { rejectWithValue }) => {
     try {
-      await addToCart(specimenId);
-      const res = await getCart();
+      await setBasketQuantity(productId, quantity);
+      const res = await getBasket();
       return res.data;
     } catch (err) {
-      return rejectWithValue(err.response?.data?.message || 'Failed to add to cart');
+      return rejectWithValue(errorText(err, 'Failed to change quantity'));
     }
   }
 );
 
-export const removeSpecimenFromCart = createAsyncThunk(
-  'cart/removeSpecimenFromCart',
-  async (specimenId, { rejectWithValue }) => {
+export const removeProductFromBasket = createAsyncThunk(
+  'cart/removeProductFromBasket',
+  async (productId, { rejectWithValue }) => {
     try {
-      await removeFromCart(specimenId);
-      const res = await getCart();
+      await removeFromBasket(productId);
+      const res = await getBasket();
       return res.data;
     } catch (err) {
-      return rejectWithValue(err.response?.data?.message || 'Failed to remove from cart');
+      return rejectWithValue(errorText(err, 'Failed to remove from basket'));
     }
   }
 );
 
-export const tendAll = createAsyncThunk(
-  'cart/tendAll',
-  async (_, { rejectWithValue }) => {
-    try {
-      const res = await tendCart();
-      return res.data;
-    } catch (err) {
-      return rejectWithValue(err.response?.data?.message || 'Tending failed');
-    }
-  }
-);
+const applyBasket = (state, payload) => {
+  state.items = Array.isArray(payload?.items) ? payload.items : [];
+  state.total = typeof payload?.total === 'number' ? payload.total : 0;
+  state.error = null;
+};
 
 const cartSlice = createSlice({
   name: 'cart',
   initialState: {
     items: [],
+    total: 0,
     loading: false,
     error: null,
-    tendResults: null,
-    tendingAll: false,
   },
-  reducers: {
-    clearTendResults: (state) => {
-      state.tendResults = null;
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchCart.pending, (state) => { state.loading = true; })
+      .addCase(fetchCart.pending, (state) => {
+        state.loading = true;
+      })
       .addCase(fetchCart.fulfilled, (state, action) => {
         state.loading = false;
-        state.items = Array.isArray(action.payload) ? action.payload : [];
+        applyBasket(state, action.payload);
       })
       .addCase(fetchCart.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
-      .addCase(addSpecimenToCart.fulfilled, (state, action) => { state.items = Array.isArray(action.payload) ? action.payload : []; })
-      .addCase(addSpecimenToCart.rejected, (state, action) => { state.error = action.payload; })
-      .addCase(removeSpecimenFromCart.fulfilled, (state, action) => { state.items = Array.isArray(action.payload) ? action.payload : []; })
-      .addCase(removeSpecimenFromCart.rejected, (state, action) => { state.error = action.payload; })
-      .addCase(tendAll.pending, (state) => { state.tendingAll = true; })
-      .addCase(tendAll.fulfilled, (state, action) => {
-        state.tendingAll = false;
-        state.tendResults = action.payload.results;
+      .addCase(addProductToBasket.fulfilled, (state, action) => applyBasket(state, action.payload))
+      .addCase(addProductToBasket.rejected, (state, action) => {
+        state.error = action.payload;
       })
-      .addCase(tendAll.rejected, (state, action) => {
-        state.tendingAll = false;
+      .addCase(setProductQuantity.fulfilled, (state, action) => applyBasket(state, action.payload))
+      .addCase(setProductQuantity.rejected, (state, action) => {
+        state.error = action.payload;
+      })
+      .addCase(removeProductFromBasket.fulfilled, (state, action) => applyBasket(state, action.payload))
+      .addCase(removeProductFromBasket.rejected, (state, action) => {
         state.error = action.payload;
       });
   },
 });
 
-export const { clearTendResults } = cartSlice.actions;
 export default cartSlice.reducer;
