@@ -1,7 +1,7 @@
 # nam-bonsai observability
 
 Prometheus (metrics), cAdvisor (container metrics), Loki + Promtail (logs) and Grafana (dashboards), on demand.
-The workloads come from the shared `k8s/observability` manifests (not edited here); this folder is the nam-bonsai overlay.
+The workloads come from the nam-owned copy in `base/` (copied from the old shared `k8s/observability`, which kam still uses); this folder is the nam-bonsai overlay.
 It runs in its own namespace, `nam-observability`, delivered by the Argo CD Application `nam-observability`
 (`../argo/observability-application.yaml`). Everything starts at 0 replicas.
 
