@@ -15,7 +15,14 @@ model product {
   farmerId    Int
   certified   Boolean   @default(false)
   certifiedBy Int?
+  category    String    @default("general")
+  imageUrl    String?
+  stock       Int       @default(0)
+  plantId     Int?
+  active      Boolean   @default(true)
   listings    listing[]
+  basketItems basket_item[]
+  orderItems  shop_order_item[]
 }
 
 model listing {
@@ -27,4 +34,38 @@ model listing {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
   product    product  @relation(fields: [productId], references: [id])
+}
+
+model basket_item {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  productId Int
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  product   product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model shop_order {
+  id                Int               @id @default(autoincrement())
+  userId            Int
+  amount            Int
+  status            String            @default("CREATED")
+  razorpayOrderId   String?           @unique
+  razorpayPaymentId String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  items             shop_order_item[]
+}
+
+model shop_order_item {
+  id        Int        @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  name      String
+  price     Int
+  quantity  Int
+  order     shop_order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   product    @relation(fields: [productId], references: [id])
 }

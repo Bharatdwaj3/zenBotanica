@@ -182,6 +182,20 @@ spec:
         pathType: Prefix
       - backend:
           service:
+            name: marketplace
+            port:
+              number: 4005
+        path: /api/v1/basket
+        pathType: Prefix
+      - backend:
+          service:
+            name: marketplace
+            port:
+              number: 4005
+        path: /api/v1/order
+        pathType: Prefix
+      - backend:
+          service:
             name: visitor-services
             port:
               number: 4004

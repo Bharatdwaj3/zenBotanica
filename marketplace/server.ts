@@ -3,6 +3,8 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import productRoutes from './routes/product.routes.ts';
 import listingRoutes from './routes/listing.routes.ts';
+import basketRoutes from './routes/basket.routes.ts';
+import orderRoutes from './routes/order.routes.ts';
 import { PORT, FRONTEND_ORIGIN } from './config/env.config.ts';
 
 const app = express();
@@ -13,6 +15,8 @@ app.use(cookieParser());
 
 app.use('/api/v1/product', productRoutes);
 app.use('/api/v1/listing', listingRoutes);
+app.use('/api/v1/basket', basketRoutes);
+app.use('/api/v1/order', orderRoutes);
 
 
 app.listen(PORT, () => {
