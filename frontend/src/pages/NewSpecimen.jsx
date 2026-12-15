@@ -48,7 +48,7 @@ export default function NewSpecimen() {
           cultivator: data.cultivator || '',
           nursery: data.nursery || '',
           accessionNumber: data.accessionNumber || '',
-          kind: data.genre || [],
+          kind: data.kind || [],
           totalStock: data.totalStock ?? 1,
           availableStock: data.availableStock ?? 1,
           description: data.description || '',
