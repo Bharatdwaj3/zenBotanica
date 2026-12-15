@@ -1,11 +1,12 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# Connects the shared k8s/observability stack to nam-bonsai only. That folder is not edited.
+# nam-bonsai's own copy of the observability manifests lives in ./base (copied from the old shared stack).
+# kam-bonsai keeps using the shared k8s/observability, so changing one lane cannot change the other.
 namespace: nam-observability
 
 resources:
-  - ../../observability
+  - base
   - namespace.yaml
   - ingress.yaml
   - secrets
