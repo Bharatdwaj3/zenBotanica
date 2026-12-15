@@ -6,7 +6,7 @@
 set -euo pipefail
 BAO_NS=nam-secrets
 NS=nam-bonsai
-SRC=infra/dev/secrets
+SRC=k8s/nam-bonsai/secrets-src
 NAMES="dev-tls-secret ghcr-secret gardeners-secrets grove-secrets marketplace-secrets tending-secrets visitor-services-secrets"
 MODE="${1:-run}"
 die() { echo "STOP: $*" >&2; exit 1; }

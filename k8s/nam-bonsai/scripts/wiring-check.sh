@@ -119,7 +119,7 @@ PY2
 echo "== 7. copied secrets: URL hosts checked against the nam-bonsai Services (key names and hosts only)"
 for s in gardeners grove marketplace tending visitor-services; do
   echo "  -- $s-secrets"
-  sops -d --output-type json infra/dev/secrets/$s-secrets.sops.yaml | python3 $T/sec.py $T/svcs.txt || RC=1
+  sops -d --output-type json k8s/nam-bonsai/secrets-src/$s-secrets.sops.yaml | python3 $T/sec.py $T/svcs.txt || RC=1
 done
 [ $RC -eq 0 ] && echo "RESULT: no wiring problems found" || echo "RESULT: problems found (see PROBLEM and <-- lines)"
 exit $RC
