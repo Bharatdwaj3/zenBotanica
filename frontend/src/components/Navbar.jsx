@@ -219,6 +219,26 @@ const Navbar = () => {
                               Plant visits
                             </Link>
                           )}
+                          {(user.role === 'apprentice' || user.role === 'botanist' || user.role === 'caretaker' || user.role === 'curator' || user.role === 'admin') && (
+                            <Link
+                              to="/orders"
+                              onClick={() => setIsMenuOpen(false)}
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-foreground/5 hover:text-primary transition-colors"
+                            >
+                              <ClipboardList size={16} />
+                              My orders
+                            </Link>
+                          )}
+                          {(user.role === 'curator' || user.role === 'admin') && (
+                            <Link
+                              to="/staff/orders"
+                              onClick={() => setIsMenuOpen(false)}
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-foreground/5 hover:text-primary transition-colors"
+                            >
+                              <Package size={16} />
+                              Manage orders
+                            </Link>
+                          )}
                         </div>
 
                         <div className="border-t border-border py-2">

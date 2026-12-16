@@ -12,6 +12,7 @@ const Cart = () => {
   const { items, total, loading } = useSelector((state) => state.cart);
   const [paying, setPaying] = useState(false);
   const [message, setMessage] = useState(null);
+  const [ship, setShip] = useState({ name: '', phone: '', address: '' });
 
   useEffect(() => {
     dispatch(fetchCart());
@@ -31,6 +32,11 @@ const Cart = () => {
   };
 
   const handleCheckout = async () => {
+    const phoneOk = /^(\+91)?[0-9]{10}$/.test(ship.phone.replace(/[\s-]/g, ''));
+    if (ship.name.trim().length < 2 || phoneOk === false || ship.address.trim().length < 10) {
+      setMessage({ type: 'error', text: 'Please fill in your name, a 10-digit phone number and the full delivery address.' });
+      return;
+    }
     setPaying(true);
     setMessage(null);
     try {
@@ -41,7 +47,11 @@ const Cart = () => {
         return;
       }
 
-      const { data } = await startCheckout();
+      const { data } = await startCheckout({
+        name: ship.name.trim(),
+        phone: ship.phone.trim(),
+        address: ship.address.trim(),
+      });
 
       const razorpayOptions = {
         key: data.keyId,
@@ -58,7 +68,7 @@ const Cart = () => {
               razorpay_signature: response.razorpay_signature,
             });
             await dispatch(fetchCart());
-            setMessage({ type: 'success', text: 'Payment received. Thank you!' });
+            setMessage({ type: 'success', text: 'Payment received. Thank you! Follow it under My orders.' });
           } catch (err) {
             setMessage({ type: 'error', text: 'Payment succeeded but verification failed - please contact support.' });
           } finally {
@@ -158,6 +168,33 @@ const Cart = () => {
                   </button>
                 </div>
               ))}
+            </div>
+
+            <div className="bg-card rounded-2xl border border-border p-5 mb-6 space-y-3">
+              <h2 className="font-bold">Delivery details</h2>
+              <input
+                value={ship.name}
+                onChange={(e) => setShip({ ...ship, name: e.target.value })}
+                placeholder="Full name"
+                maxLength={80}
+                className="w-full rounded-lg border border-border bg-background p-3 text-sm"
+              />
+              <input
+                value={ship.phone}
+                onChange={(e) => setShip({ ...ship, phone: e.target.value })}
+                placeholder="Phone (10 digits)"
+                type="tel"
+                maxLength={16}
+                className="w-full rounded-lg border border-border bg-background p-3 text-sm"
+              />
+              <textarea
+                value={ship.address}
+                onChange={(e) => setShip({ ...ship, address: e.target.value })}
+                placeholder="Full delivery address with pincode"
+                rows={3}
+                maxLength={400}
+                className="w-full rounded-lg border border-border bg-background p-3 text-sm"
+              />
             </div>
 
             <div className="flex items-center justify-between mb-4 text-lg">

@@ -10,6 +10,21 @@ export const checkout = async (req: AuthRequest, res: Response): Promise<void> =
       res.status(503).json({ message: "Payments are not configured" });
       return;
     }
+    const shipName = String(req.body?.name ?? "").trim();
+    const shipPhone = String(req.body?.phone ?? "").replace(/[\s-]/g, "");
+    const shipAddress = String(req.body?.address ?? "").trim();
+    if (shipName.length < 2 || shipName.length > 80) {
+      res.status(400).json({ message: "Please enter the name for delivery" });
+      return;
+    }
+    if (/^(\+91)?[0-9]{10}$/.test(shipPhone) === false) {
+      res.status(400).json({ message: "Please enter a 10-digit phone number" });
+      return;
+    }
+    if (shipAddress.length < 10 || shipAddress.length > 400) {
+      res.status(400).json({ message: "Please enter the full delivery address" });
+      return;
+    }
     const userId = Number(req.user?.id);
     const items = await prisma.basket_item.findMany({ where: { userId }, include: { product: true } });
     if (items.length === 0) { res.status(400).json({ message: "Your basket is empty" }); return; }
@@ -24,6 +39,9 @@ export const checkout = async (req: AuthRequest, res: Response): Promise<void> =
       data: {
         userId,
         amount,
+        shipName,
+        shipPhone,
+        shipAddress,
         items: { create: items.map((i) => ({ productId: i.productId, name: i.product.name, price: i.product.price, quantity: i.quantity })) },
       },
     });
@@ -97,6 +115,51 @@ export const myOrders = async (req: AuthRequest, res: Response): Promise<void> =
     res.status(200).json(orders);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch orders";
+    res.status(500).json({ message });
+  }
+};
+
+const FULFILMENT = ["NEW", "PACKED", "SHIPPED", "DELIVERED"];
+
+// Staff: paid orders with delivery details, newest first. Optional ?fulfilment=NEW|PACKED|SHIPPED|DELIVERED
+export const allOrders = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const f = String(req.query.fulfilment ?? "");
+    const where: any = { status: "PAID" };
+    if (FULFILMENT.includes(f)) where.fulfilment = f;
+    const orders = await prisma.shop_order.findMany({ where, include: { items: true }, orderBy: { id: "desc" }, take: 200 });
+    res.status(200).json(orders);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to fetch orders";
+    res.status(500).json({ message });
+  }
+};
+
+// Staff: move a paid order forward (NEW -> PACKED -> SHIPPED -> DELIVERED). Never backward.
+export const setFulfilment = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const id = Number(req.params.id);
+    const next = String(req.body?.fulfilment ?? "");
+    const note = req.body?.trackingNote ? String(req.body.trackingNote).trim().slice(0, 300) : null;
+    if (Number.isInteger(id) === false || FULFILMENT.includes(next) === false) {
+      res.status(400).json({ message: "fulfilment must be one of: " + FULFILMENT.join(", ") });
+      return;
+    }
+    const order = await prisma.shop_order.findUnique({ where: { id } });
+    if (order == null) { res.status(404).json({ message: "Order not found" }); return; }
+    if (order.status !== "PAID") { res.status(409).json({ message: "Only paid orders can be fulfilled" }); return; }
+    if (FULFILMENT.indexOf(next) <= FULFILMENT.indexOf(order.fulfilment)) {
+      res.status(409).json({ message: "An order can only move forward" });
+      return;
+    }
+    const updated = await prisma.shop_order.update({
+      where: { id },
+      data: { fulfilment: next, trackingNote: note ?? order.trackingNote },
+      include: { items: true },
+    });
+    res.status(200).json(updated);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to update order";
     res.status(500).json({ message });
   }
 };

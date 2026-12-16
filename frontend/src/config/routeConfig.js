@@ -11,4 +11,6 @@ export const protectedRoutes = {
   '/staff/shop': ['curator', 'admin'],
   '/my-plants': ['apprentice', 'botanist'],
   '/visits': ['caretaker', 'curator'],
+  '/orders': 'any',
+  '/staff/orders': ['curator', 'admin'],
 };

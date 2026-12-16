@@ -16,6 +16,8 @@ import StaffShop from "./pages/StaffShop";
 import Wishlist from "./pages/Wishlist";
 import MyPlants from "./pages/MyPlants";
 import Visits from "./pages/Visits";
+import MyOrders from "./pages/MyOrders";
+import StaffOrders from "./pages/StaffOrders";
 
 import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 
@@ -41,6 +43,8 @@ function App() {
               <Route path="/wishlist" element={<ProtectedRoute path="/wishlist"><Wishlist/></ProtectedRoute>}/>
               <Route path="/my-plants" element={<ProtectedRoute path="/my-plants"><MyPlants/></ProtectedRoute>}/>
               <Route path="/visits" element={<ProtectedRoute path="/visits"><Visits/></ProtectedRoute>}/>
+              <Route path="/orders" element={<ProtectedRoute path="/orders"><MyOrders/></ProtectedRoute>}/>
+              <Route path="/staff/orders" element={<ProtectedRoute path="/staff/orders"><StaffOrders/></ProtectedRoute>}/>
 
               <Route path="/staff/new" element={<ProtectedRoute path="/staff/new"><NewSpecimen /></ProtectedRoute>} />
               <Route path="/read/:id" element={<ProtectedRoute path="/read/:id"><PdfViewer /></ProtectedRoute>} />

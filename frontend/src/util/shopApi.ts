@@ -49,9 +49,14 @@ export const setBasketQuantity = (productId, quantity) => shopApi.patch(`/basket
 export const removeFromBasket = (productId) => shopApi.delete(`/basket/${productId}`);
 
 // Orders and payment
-export const startCheckout = () => shopApi.post('/order/checkout');
+export const startCheckout = (shipping) => shopApi.post('/order/checkout', shipping);
 export const verifyShopPayment = (data) => shopApi.post('/order/verify', data);
 export const getMyOrders = () => shopApi.get('/order');
+
+// Staff (curator, admin)
+export const getAllOrders = (params = {}) => shopApi.get('/order/all', { params });
+export const setOrderFulfilment = (id, fulfilment, trackingNote) =>
+  shopApi.patch(`/order/${id}/fulfilment`, { fulfilment, trackingNote });
 
 // Staff (curator / admin)
 export const getAllProducts = () => shopApi.get('/product/all');
