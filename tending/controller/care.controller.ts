@@ -17,7 +17,12 @@ export const getCareTasks = async (req: AuthRequest, res: Response): Promise<voi
       orderBy: { nextDueAt: 'asc' },
     });
     
-    res.status(200).json(tasks);
+    const loanIds = tasks.map((t: any) => t.tendingId).filter((x: any) => x != null);
+    const loans = loanIds.length > 0
+      ? await prisma.tending.findMany({ where: { id: { in: loanIds } } })
+      : [];
+    const loanById = new Map(loans.map((l: any) => [l.id, l]));
+    res.status(200).json(tasks.map((t: any) => ({ ...t, visitAddress: (loanById.get(t.tendingId) as any)?.visitAddress ?? null })));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch care tasks";
     res.status(500).json({ message });

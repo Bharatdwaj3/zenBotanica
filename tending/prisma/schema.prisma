@@ -23,6 +23,7 @@ model tending {
   extensionCount    Int       @default(0) @map("renewalCount")
   fostered          Boolean   @default(false)
   endedReason       String?
+  visitAddress      String?
   @@map("loan")
 }
 model penalty {

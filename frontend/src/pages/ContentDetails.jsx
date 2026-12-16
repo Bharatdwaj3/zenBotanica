@@ -1,5 +1,6 @@
 import BotanicalFacts from '../components/BotanicalFacts';
 import GrowItYourself from '../components/GrowItYourself';
+import FosterPlant from '../components/FosterPlant';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
@@ -142,6 +143,7 @@ const ContentDetails = () => {
 
             <BotanicalFacts specimenId={specimen.id} />
             <GrowItYourself specimenId={specimen.id} />
+            <FosterPlant specimen={specimen} />
 
             <div className="flex flex-wrap gap-4 mt-auto pt-8 border-t border-border">
               {isAdmin ? (

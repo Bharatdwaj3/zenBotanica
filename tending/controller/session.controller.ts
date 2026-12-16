@@ -197,7 +197,12 @@ const listMyCareSessions = async (req: AuthRequest, res: Response): Promise<void
       where: { userId: req.user?.id },
       orderBy: { tendedAt: "desc" },
     });
-    res.status(200).json(careSessions.map(withWiltingInfo));
+    const fosteredIds = careSessions.filter((c: any) => c.fostered).map((c: any) => c.id);
+    const tasks = fosteredIds.length > 0
+      ? await prisma.care_task.findMany({ where: { tendingId: { in: fosteredIds } } })
+      : [];
+    const taskByLoan = new Map(tasks.map((t: any) => [t.tendingId, t]));
+    res.status(200).json(careSessions.map((c: any) => ({ ...withWiltingInfo(c), careTask: taskByLoan.get(c.id) ?? null })));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch careSessions";
     res.status(500).json({ message });

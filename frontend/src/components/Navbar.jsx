@@ -2,7 +2,7 @@ import { roleLabel } from '../util/roleLabel';
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
-import { Search, Menu, X, User, LogOut, ShoppingCart, Package } from 'lucide-react';
+import { Search, Menu, X, User, LogOut, ShoppingCart, Package, Leaf, ClipboardList } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fetchUser, clearUser } from '../store/avatarSlice';
 import { fetchCart } from '../store/cartSlice';
@@ -197,6 +197,26 @@ const Navbar = () => {
                             >
                               <Package size={16} />
                               Manage shop
+                            </Link>
+                          )}
+                          {(user.role === 'apprentice' || user.role === 'botanist') && (
+                            <Link
+                              to="/my-plants"
+                              onClick={() => setIsMenuOpen(false)}
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-foreground/5 hover:text-primary transition-colors"
+                            >
+                              <Leaf size={16} />
+                              My plants
+                            </Link>
+                          )}
+                          {(user.role === 'caretaker' || user.role === 'curator') && (
+                            <Link
+                              to="/visits"
+                              onClick={() => setIsMenuOpen(false)}
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-foreground/5 hover:text-primary transition-colors"
+                            >
+                              <ClipboardList size={16} />
+                              Plant visits
                             </Link>
                           )}
                         </div>

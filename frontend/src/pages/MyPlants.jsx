@@ -1,0 +1,183 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Leaf, MapPin, CalendarClock, UserCheck, History } from 'lucide-react';
+import {
+  getMyLoans, returnLoan, getVisits, getPlant,
+  conditionLabel, errorText, formatDate,
+} from '../util/fosterApi';
+
+const PlantCard = ({ loan, plant, onChanged, index }) => {
+  const task = loan.careTask;
+  const active = !loan.returnedAt;
+  const overdue = active && task && task.caretakerId && new Date(task.nextDueAt) < new Date();
+  const [open, setOpen] = useState(false);
+  const [visits, setVisits] = useState(null);
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const toggleHistory = async () => {
+    const next = !open;
+    setOpen(next);
+    if (next && task && visits === null) {
+      try {
+        const res = await getVisits(task.id);
+        setVisits(Array.isArray(res.data) ? res.data : []);
+      } catch (err) {
+        setVisits([]);
+        setNote(errorText(err, 'Could not load visits'));
+      }
+    }
+  };
+
+  const handleReturn = async () => {
+    if (!window.confirm('Return this plant? Its retainer will stop visiting.')) return;
+    setBusy(true);
+    setNote('');
+    try {
+      await returnLoan(loan.id);
+      onChanged();
+    } catch (err) {
+      setNote(errorText(err, 'Could not return the plant'));
+      setBusy(false);
+    }
+  };
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.05 }}
+      className="content-card p-5 flex gap-4"
+    >
+      <div className="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-foreground/5 flex items-center justify-center">
+        {plant?.coverUrl ? (
+          <img src={plant.coverUrl} alt={plant.title} className="w-full h-full object-cover" />
+        ) : (
+          <Leaf size={32} className="text-foreground/20" />
+        )}
+      </div>
+
+      <div className="flex-grow min-w-0">
+        <h3 className="text-lg font-bold leading-snug">
+          {plant ? <Link to={`/content/${plant.id}`}>{plant.title}</Link> : `Plant #${loan.specimenId}`}
+        </h3>
+        {plant?.scientificName && <p className="text-xs italic text-foreground/50">{plant.scientificName}</p>}
+
+        {active ? (
+          <div className="mt-2 space-y-1 text-sm text-foreground/70">
+            <p className="flex items-center gap-2">
+              <UserCheck size={14} />
+              {task?.caretakerId ? 'A retainer is assigned' : 'Waiting for a retainer to be assigned'}
+            </p>
+            {task && task.caretakerId && (
+              <p className={'flex items-center gap-2 ' + (overdue ? 'text-primary font-semibold' : '')}>
+                <CalendarClock size={14} />
+                Next visit {overdue ? 'was due ' : ''}{formatDate(task.nextDueAt)}
+              </p>
+            )}
+            {loan.visitAddress && (
+              <p className="flex items-center gap-2"><MapPin size={14} />{loan.visitAddress}</p>
+            )}
+          </div>
+        ) : (
+          <p className="mt-2 text-sm text-foreground/60">
+            {loan.endedReason === 'dead' ? 'This plant did not survive.' : 'Returned'} - {formatDate(loan.returnedAt)}
+          </p>
+        )}
+
+        <div className="mt-3 flex flex-wrap gap-3 items-center">
+          {task && (
+            <button onClick={toggleHistory} className="text-sm text-primary font-semibold flex items-center gap-1">
+              <History size={14} /> {open ? 'Hide visits' : 'Visit history'}
+            </button>
+          )}
+          {active && (
+            <button onClick={handleReturn} disabled={busy} className="text-sm text-foreground/60 underline disabled:opacity-50">
+              Return plant
+            </button>
+          )}
+        </div>
+
+        {open && (
+          <ul className="mt-3 space-y-2 text-sm">
+            {visits === null && <li className="text-foreground/50">Loading...</li>}
+            {visits && visits.length === 0 && <li className="text-foreground/50">No visits yet.</li>}
+            {visits && visits.map((v) => (
+              <li key={v.id} className="border-t border-border pt-2">
+                <span className="font-semibold">{formatDate(v.visitedAt)}</span> - {conditionLabel(v.condition)}
+                {v.note && <span className="text-foreground/60">: {v.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        {note && <p className="text-xs text-red-500 mt-2">{note}</p>}
+      </div>
+    </motion.article>
+  );
+};
+
+const MyPlants = () => {
+  const [loans, setLoans] = useState(null);
+  const [plants, setPlants] = useState({});
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      const res = await getMyLoans();
+      const mine = (Array.isArray(res.data) ? res.data : []).filter((l) => l.fostered);
+      setLoans(mine);
+      const ids = [...new Set(mine.map((l) => l.specimenId))];
+      const found = await Promise.all(ids.map((id) => getPlant(id).then((r) => r.data).catch(() => null)));
+      const map = {};
+      found.forEach((p) => { if (p) map[p.id] = p; });
+      setPlants(map);
+    } catch (err) {
+      setError(errorText(err, 'Could not load your plants'));
+      setLoans([]);
+    }
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  const active = (loans || []).filter((l) => !l.returnedAt);
+  const past = (loans || []).filter((l) => l.returnedAt);
+
+  return (
+    <main className="max-w-4xl mx-auto px-4 py-10">
+      <h1 className="font-display text-3xl tracking-wide mb-1">My plants</h1>
+      <p className="text-sm text-foreground/60 mb-8">
+        Plants you are fostering. A retainer visits every 3 days; you do the basic care in between.
+      </p>
+
+      {error && <p className="text-sm text-red-500 mb-4">{error}</p>}
+      {loans === null && <p className="text-foreground/50">Loading...</p>}
+
+      {loans && active.length === 0 && (
+        <div className="content-card p-6 text-sm">
+          You are not fostering any plants yet. <Link to="/explore" className="text-primary font-semibold">Explore plants</Link> and
+          pick one to foster.
+        </div>
+      )}
+
+      <div className="space-y-4">
+        {active.map((l, i) => (
+          <PlantCard key={l.id} loan={l} plant={plants[l.specimenId]} onChanged={load} index={i} />
+        ))}
+      </div>
+
+      {past.length > 0 && (
+        <>
+          <h2 className="font-display text-xl tracking-wide mt-10 mb-3">Past plants</h2>
+          <div className="space-y-4">
+            {past.map((l, i) => (
+              <PlantCard key={l.id} loan={l} plant={plants[l.specimenId]} onChanged={load} index={i} />
+            ))}
+          </div>
+        </>
+      )}
+    </main>
+  );
+};
+
+export default MyPlants;

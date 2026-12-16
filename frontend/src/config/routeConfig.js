@@ -9,4 +9,6 @@ export const protectedRoutes = {
   '/cart': 'any',
   '/staff/new': ['curator', 'masters'],
   '/staff/shop': ['curator', 'admin'],
+  '/my-plants': ['apprentice', 'botanist'],
+  '/visits': ['caretaker', 'curator'],
 };

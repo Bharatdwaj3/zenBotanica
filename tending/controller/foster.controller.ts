@@ -39,6 +39,7 @@ export const fosterPlant = async (req: AuthRequest, res: Response): Promise<void
     const userId = req.user?.id;
     const role = req.user?.role || "";
     const specimenId = Number(req.body?.specimenId);
+    const visitAddress = req.body?.visitAddress ? String(req.body.visitAddress).trim().slice(0, 300) : null;
 
     if (userId == null || Number.isInteger(specimenId) === false || specimenId < 1) {
       res.status(400).json({ message: "specimenId is required" });
@@ -69,7 +70,7 @@ export const fosterPlant = async (req: AuthRequest, res: Response): Promise<void
 
     const now = new Date();
     const loan = await prisma.tending.create({
-      data: { specimenId, userId, dueAt: addDays(now, FOSTER_CYCLE_DAYS), fostered: true },
+      data: { specimenId, userId, dueAt: addDays(now, FOSTER_CYCLE_DAYS), fostered: true, visitAddress },
     });
 
     const reserved = await adjustStock(specimenId, -1);
