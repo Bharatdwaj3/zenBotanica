@@ -1,6 +1,7 @@
 import tendingApi from './tendingApi';
 
 export const FOSTER_ROLES = ['apprentice', 'botanist'];
+export const FOSTER_FEE_RUPEES = 1500; // keep in step with tending/config/foster.config.ts
 
 export const CONDITIONS = [
   { id: 'healthy', label: 'Healthy' },
@@ -21,6 +22,8 @@ export const formatDate = (d) =>
 export const fosterPlant = (specimenId, visitAddress) =>
   tendingApi.post('/session/foster', { specimenId, visitAddress });
 export const getMyLoans = () => tendingApi.get('/session/mine');
+export const startFeePayment = (loanId) => tendingApi.post(`/session/${loanId}/fee/order`);
+export const verifyFeePayment = (data) => tendingApi.post('/session/fee/verify', data);
 export const returnLoan = (id) => tendingApi.put(`/session/${id}/return`);
 
 // Visits (retainer, curator, and the foster-master reading history)

@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Leaf, MapPin, CalendarClock, UserCheck, History } from 'lucide-react';
+import { Leaf, MapPin, CalendarClock, UserCheck, History, Wallet } from 'lucide-react';
+import { loadRazorpayScript } from '../util/razorpay';
 import {
-  getMyLoans, returnLoan, getVisits, getPlant,
+  getMyLoans, returnLoan, getVisits, getPlant, startFeePayment, verifyFeePayment,
   conditionLabel, errorText, formatDate,
 } from '../util/fosterApi';
 
@@ -39,6 +40,47 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
       onChanged();
     } catch (err) {
       setNote(errorText(err, 'Could not return the plant'));
+      setBusy(false);
+    }
+  };
+
+  const fee = loan.fee;
+  const handlePay = async () => {
+    setBusy(true);
+    setNote('');
+    try {
+      const loaded = await loadRazorpayScript();
+      if (loaded === false) {
+        setNote('Could not load the payment window - check your connection and try again.');
+        setBusy(false);
+        return;
+      }
+      const { data } = await startFeePayment(loan.id);
+      const rzp = new window.Razorpay({
+        key: data.keyId,
+        amount: data.order.amount,
+        currency: data.order.currency,
+        order_id: data.order.id,
+        name: 'Frith-garth',
+        description: 'Monthly plant fostering fee',
+        handler: async (response) => {
+          try {
+            await verifyFeePayment({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            onChanged();
+          } catch (err) {
+            setNote('Payment went through but could not be confirmed - please contact support.');
+            setBusy(false);
+          }
+        },
+        modal: { ondismiss: () => setBusy(false) },
+      });
+      rzp.open();
+    } catch (err) {
+      setNote(errorText(err, 'Could not start the payment'));
       setBusy(false);
     }
   };
@@ -79,10 +121,30 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
             {loan.visitAddress && (
               <p className="flex items-center gap-2"><MapPin size={14} />{loan.visitAddress}</p>
             )}
+            {fee && (
+              <div className={'mt-2 rounded-lg border p-3 ' + (fee.status === 'overdue' ? 'border-primary' : 'border-border')}>
+                <p className="flex items-center gap-2 font-semibold text-foreground">
+                  <Wallet size={14} /> Monthly fee Rs {fee.amount}
+                  {fee.status === 'ok' && ' - next due ' + formatDate(fee.dueAt)}
+                  {fee.status === 'due_soon' && ' - due ' + formatDate(fee.dueAt)}
+                  {fee.status === 'overdue' && ' - overdue'}
+                </p>
+                {fee.status === 'overdue' && (
+                  <p className="text-xs text-primary mt-1">
+                    Visits are paused. The plant is recalled on {formatDate(fee.graceEndsAt)} unless the fee is paid.
+                  </p>
+                )}
+                {fee.status !== 'ok' && (
+                  <button onClick={handlePay} disabled={busy} className="btn-primary mt-2 disabled:opacity-50">
+                    Pay Rs {fee.amount}
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <p className="mt-2 text-sm text-foreground/60">
-            {loan.endedReason === 'dead' ? 'This plant did not survive.' : 'Returned'} - {formatDate(loan.returnedAt)}
+            {loan.endedReason === 'dead' ? 'This plant did not survive.' : loan.endedReason === 'lapsed' ? 'Recalled - the fee was not paid.' : 'Returned'} - {formatDate(loan.returnedAt)}
           </p>
         )}
 

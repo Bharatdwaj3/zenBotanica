@@ -13,12 +13,14 @@ import {
   waiveCareSessionPenalty,
 } from "../controller/session.controller.ts";
 import { runCareReminderCheck } from "../jobs/care-reminder.job.ts";
-import { fosterPlant } from "../controller/foster.controller.ts";
+import { fosterPlant, createFeeOrder, verifyFee } from "../controller/foster.controller.ts";
 
 const router = Router();
 
 router.post("/", authUser, checkPermission("tendPlant"), tendPlant);
 router.post("/foster", authUser, checkPermission("fosterPlant"), fosterPlant);
+router.post("/fee/verify", authUser, checkPermission("payFee"), verifyFee);
+router.post("/:id/fee/order", authUser, checkPermission("payFee"), createFeeOrder);
 router.post("/issue", authUser, checkPermission("issueSession"), issueCareSessionForGardener);
 router.put("/:id/return", authUser, checkPermission("returnPlant"), returnPlant);
 router.get("/mine", authUser, checkPermission("viewSession"), listMyCareSessions);

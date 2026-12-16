@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Leaf } from 'lucide-react';
-import { FOSTER_ROLES, fosterPlant, errorText } from '../util/fosterApi';
+import { FOSTER_ROLES, FOSTER_FEE_RUPEES, fosterPlant, errorText } from '../util/fosterApi';
 
 // "Foster this plant" panel on a plant page. Only apprentices and botanists can foster.
 const FosterPlant = ({ specimen }) => {
@@ -51,7 +51,7 @@ const FosterPlant = ({ specimen }) => {
       </h2>
       <p className="text-sm text-foreground/70 mb-4">
         Keep it at home. A retainer visits every 3 days to look after it; you only do the basics in between.
-        You can foster up to 20 plants.
+        You can foster up to 20 plants. The first 30 days are included, then Rs {FOSTER_FEE_RUPEES} per plant per month.
       </p>
 
       {done ? (

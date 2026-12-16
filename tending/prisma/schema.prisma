@@ -63,3 +63,18 @@ model care_visit {
 
   @@index([careTaskId])
 }
+
+model foster_fee {
+  id                Int       @id @default(autoincrement())
+  tendingId         Int
+  userId            Int
+  amount            Int
+  status            String    @default("DUE")
+  periodEnd         DateTime
+  razorpayOrderId   String?   @unique
+  razorpayPaymentId String?
+  createdAt         DateTime  @default(now())
+  paidAt            DateTime?
+
+  @@unique([tendingId, periodEnd])
+}

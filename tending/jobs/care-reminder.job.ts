@@ -41,6 +41,7 @@ export const runCareReminderCheck = async (): Promise<void> => {
   const sessionsToRemind = await prisma.tending.findMany({
     where: {
       returnedAt: null,
+      fostered: false,
       dueAt: { lt: dueSoonThreshold },
     },
   });

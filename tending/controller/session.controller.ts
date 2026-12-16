@@ -3,6 +3,7 @@ import type { AuthRequest } from "../middleware/auth.middleware.ts";
 import { GROVE_SERVICE_URL, GARDENERS_SERVICE_URL, INTERNAL_SERVICE_SECRET } from "../config/env.config.ts";
 import type { Request, Response } from "express";
 import type { Response as ExpressResponse } from "express";
+import { feeInfo } from "./foster.controller.ts";
 
 const SESSION_PERIOD_DAYS = 14;
 const MAX_EXTENSIONS = 2;
@@ -202,7 +203,7 @@ const listMyCareSessions = async (req: AuthRequest, res: Response): Promise<void
       ? await prisma.care_task.findMany({ where: { tendingId: { in: fosteredIds } } })
       : [];
     const taskByLoan = new Map(tasks.map((t: any) => [t.tendingId, t]));
-    res.status(200).json(careSessions.map((c: any) => ({ ...withWiltingInfo(c), careTask: taskByLoan.get(c.id) ?? null })));
+    res.status(200).json(careSessions.map((c: any) => ({ ...withWiltingInfo(c), careTask: taskByLoan.get(c.id) ?? null, fee: feeInfo(c) })));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch careSessions";
     res.status(500).json({ message });

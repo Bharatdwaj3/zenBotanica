@@ -1,14 +1,18 @@
 import prisma from "../config/prisma-client.ts";
 import type { AuthRequest } from "../middleware/auth.middleware.ts";
 import type { Response } from "express";
-import { GROVE_SERVICE_URL, INTERNAL_SERVICE_SECRET } from "../config/env.config.ts";
+import crypto from "node:crypto";
+import Razorpay from "razorpay";
+import { GROVE_SERVICE_URL, INTERNAL_SERVICE_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } from "../config/env.config.ts";
+import { FOSTER_FEE_RUPEES, FOSTER_CYCLE_DAYS, FEE_WINDOW_DAYS, GRACE_DAYS } from "../config/foster.config.ts";
+
+const razorpay = new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET });
 
 // FOSTERING: a long-term plant loan. The city dweller (foster-master) keeps the plant and does
 // basic tasks; a retainer (caretaker) visits every VISIT_INTERVAL_DAYS and logs each visit.
 // A fostered loan has no 14-day due date and no late penalty; dueAt is just the monthly
 // renewal date (the monthly fee attaches there in a later slice).
 const MAX_FOSTERED = 20;
-const FOSTER_CYCLE_DAYS = 30;
 const VISIT_INTERVAL_DAYS = 3;
 const FOSTER_ROLES = ["apprentice", "botanist"];
 const CONDITIONS = ["healthy", "thirsty", "pests", "declining", "dead"];
@@ -191,6 +195,113 @@ export const listCareVisits = async (req: AuthRequest, res: Response): Promise<v
     res.status(200).json(visits);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch visits";
+    res.status(500).json({ message });
+  }
+};
+
+// What the foster-master owes for an open fostered loan right now, or null when no fee applies.
+export const feeInfo = (loan: any, now: Date = new Date()) => {
+  if (loan.fostered !== true || loan.returnedAt != null) return null;
+  const due = new Date(loan.dueAt);
+  const windowStart = addDays(due, -FEE_WINDOW_DAYS);
+  const status = now >= due ? "overdue" : now >= windowStart ? "due_soon" : "ok";
+  return { amount: FOSTER_FEE_RUPEES, dueAt: due, status, graceEndsAt: addDays(due, GRACE_DAYS) };
+};
+
+// Starts (or resumes) the payment for this cycle's fee. The amount always comes from the server.
+export const createFeeOrder = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const loanId = Number(req.params.id);
+    const userId = req.user?.id;
+    const loan = Number.isInteger(loanId) ? await prisma.tending.findUnique({ where: { id: loanId } }) : null;
+    if (loan == null || loan.userId !== userId) {
+      res.status(404).json({ message: "Plant not found" });
+      return;
+    }
+    const info = feeInfo(loan);
+    if (info == null) {
+      res.status(409).json({ message: "No fee is payable on this plant" });
+      return;
+    }
+    if (info.status === "ok") {
+      res.status(409).json({ message: "The next fee can be paid from " + addDays(info.dueAt, -FEE_WINDOW_DAYS).toDateString() });
+      return;
+    }
+
+    let fee = await prisma.foster_fee.upsert({
+      where: { tendingId_periodEnd: { tendingId: loan.id, periodEnd: loan.dueAt } },
+      update: {},
+      create: { tendingId: loan.id, userId: loan.userId, amount: FOSTER_FEE_RUPEES, periodEnd: loan.dueAt },
+    });
+    if (fee.razorpayOrderId == null) {
+      const order = await razorpay.orders.create({
+        amount: fee.amount * 100, // paise
+        currency: "INR",
+        receipt: `fosterfee_${fee.id}`,
+      });
+      fee = await prisma.foster_fee.update({ where: { id: fee.id }, data: { razorpayOrderId: order.id } });
+    }
+    res.status(200).json({
+      order: { id: fee.razorpayOrderId, amount: fee.amount * 100, currency: "INR" },
+      keyId: RAZORPAY_KEY_ID,
+      feeId: fee.id,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to start the payment";
+    res.status(500).json({ message });
+  }
+};
+
+// Checks Razorpay's signature, marks the fee paid, moves the due date forward and un-pauses visits.
+// Safe to call twice: the second call changes nothing.
+export const verifyFee = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const userId = req.user?.id;
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      res.status(400).json({ message: "Missing payment details" });
+      return;
+    }
+    const fee = await prisma.foster_fee.findFirst({ where: { razorpayOrderId: String(razorpay_order_id), userId } });
+    if (fee == null) {
+      res.status(404).json({ message: "Fee not found" });
+      return;
+    }
+    if (fee.status === "PAID") {
+      const same = await prisma.tending.findUnique({ where: { id: fee.tendingId } });
+      res.status(200).json({ fee, loan: same });
+      return;
+    }
+
+    const expected = crypto.createHmac("sha256", RAZORPAY_KEY_SECRET).update(`${razorpay_order_id}|${razorpay_payment_id}`).digest("hex");
+    const a = Buffer.from(expected);
+    const b = Buffer.from(String(razorpay_signature));
+    if (a.length !== b.length || crypto.timingSafeEqual(a, b) === false) {
+      res.status(400).json({ message: "Payment signature did not match" });
+      return;
+    }
+
+    const now = new Date();
+    await prisma.$transaction(async (tx) => {
+      const claimed = await tx.foster_fee.updateMany({
+        where: { id: fee.id, status: "DUE" },
+        data: { status: "PAID", razorpayPaymentId: String(razorpay_payment_id), paidAt: now },
+      });
+      if (claimed.count === 0) return;
+      const loan = await tx.tending.findUnique({ where: { id: fee.tendingId } });
+      if (loan == null || loan.returnedAt != null) return;
+      await tx.tending.update({ where: { id: loan.id }, data: { dueAt: addDays(loan.dueAt, FOSTER_CYCLE_DAYS) } });
+      await tx.care_task.updateMany({
+        where: { tendingId: loan.id, active: false },
+        data: { active: true, nextDueAt: addDays(now, VISIT_INTERVAL_DAYS) },
+      });
+    });
+
+    const done = await prisma.foster_fee.findUnique({ where: { id: fee.id } });
+    const loanNow = await prisma.tending.findUnique({ where: { id: fee.tendingId } });
+    res.status(200).json({ fee: done, loan: loanNow });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Payment verification failed";
     res.status(500).json({ message });
   }
 };
