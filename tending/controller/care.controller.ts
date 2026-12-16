@@ -9,8 +9,8 @@ export const getCareTasks = async (req: AuthRequest, res: Response): Promise<voi
     const userRole = req.user?.role;
 
     const whereClause = userRole === 'curator' || userRole === 'botanist' 
-      ? {} 
-      : { caretakerId: userId };
+      ? { active: true }
+      : { caretakerId: userId, active: true };
 
     const tasks = await prisma.care_task.findMany({
       where: whereClause,

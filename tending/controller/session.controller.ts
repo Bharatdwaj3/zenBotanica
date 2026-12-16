@@ -58,7 +58,7 @@ const attemptTend = async (userId: number, userRole: string, specimenId: number)
   }
 
   const activeCareSessionCount = await prisma.tending.count({
-    where: { userId, returnedAt: null },
+    where: { userId, returnedAt: null, fostered: false },
   });
   if (activeCareSessionCount >= maxActive) {
     return { status: 403, body: { message: `You have reached the maximum of ${maxActive} active careSessions` } };
@@ -168,7 +168,7 @@ const returnPlant = async (req: AuthRequest, res: Response): Promise<void> => {
     }
 
     const returnedAt = new Date();
-    const daysLate = Math.max(0, Math.ceil((returnedAt.getTime() - careSession.dueAt.getTime()) / (1000 * 60 * 60 * 24)));
+    const daysLate = careSession.fostered ? 0 : Math.max(0, Math.ceil((returnedAt.getTime() - careSession.dueAt.getTime()) / (1000 * 60 * 60 * 24)));
     const penaltyAmount = daysLate * PENALTY_PER_DAY;
 
     const updatedCareSession = await prisma.tending.update({
@@ -178,6 +178,10 @@ const returnPlant = async (req: AuthRequest, res: Response): Promise<void> => {
     const groveRes = await adjustSpecimenStock(careSession.specimenId, 1);
     if (!(groveRes as any).ok) {
       console.error(`CareSession ${tendingId} returned, but Flora stock count was not incremented. Needs manual fix.`);
+    }
+    if (careSession.fostered) {
+      await prisma.care_task.updateMany({ where: { tendingId }, data: { active: false } });
+      await prisma.tending.update({ where: { id: tendingId }, data: { endedReason: "returned" } });
     }
 
     res.status(200).json(updatedCareSession);

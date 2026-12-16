@@ -21,6 +21,8 @@ model tending {
   returnedAt DateTime?
   penaltyAmount Float     @default(0) @map("fineAmount")
   extensionCount    Int       @default(0) @map("renewalCount")
+  fostered          Boolean   @default(false)
+  endedReason       String?
   @@map("loan")
 }
 model penalty {
@@ -39,9 +41,24 @@ model penalty {
 model care_task {
   id              Int       @id @default(autoincrement())
   specimenId      Int
-  caretakerId     Int
+  caretakerId     Int?
   taskType        String
   intervalDays    Int
   nextDueAt       DateTime
   lastCompletedAt DateTime?
+  tendingId       Int?      @unique
+  active          Boolean   @default(true)
+  visits          care_visit[]
+}
+
+model care_visit {
+  id          Int       @id @default(autoincrement())
+  careTaskId  Int
+  caretakerId Int
+  visitedAt   DateTime  @default(now())
+  condition   String
+  note        String?
+  careTask    care_task @relation(fields: [careTaskId], references: [id], onDelete: Cascade)
+
+  @@index([careTaskId])
 }
