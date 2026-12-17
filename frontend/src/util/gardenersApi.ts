@@ -41,11 +41,11 @@ export const updateUserRole = (data) => gardenersApi.put('/auth/role', data);
 export const deleteUser = (id) => gardenersApi.delete(`/auth/user/${id}`);
 
 // Masters routes
-export const getMastersList = () => gardenersApi.get('/masters');
-export const addMasters = (data) => gardenersApi.post('/masters', data);
-export const getMastersById = (id) => gardenersApi.get(`/masters/${id}`);
-export const updateMastersProfile = (id, data) => gardenersApi.put(`/masters/profile/${id}`, data);
-export const deleteMasters = (id) => gardenersApi.delete(`/masters/${id}`);
+export const getMastersList = () => gardenersApi.get('/botanist');
+export const addMasters = (data) => gardenersApi.post('/botanist', data);
+export const getMastersById = (id) => gardenersApi.get(`/botanist/${id}`);
+export const updateMastersProfile = (id, data) => gardenersApi.put(`/botanist/${id}`, data);
+export const deleteMasters = (id) => gardenersApi.delete(`/botanist/${id}`);
 
 // Apprentice routes
 export const getApprenticeList = () => gardenersApi.get('/apprentice');
