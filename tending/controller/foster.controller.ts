@@ -4,6 +4,7 @@ import type { Response } from "express";
 import crypto from "node:crypto";
 import Razorpay from "razorpay";
 import { GROVE_SERVICE_URL, GARDENERS_SERVICE_URL, INTERNAL_SERVICE_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } from "../config/env.config.ts";
+import { notifyRetainer } from "../config/notification.config.ts";
 
 // Retainer for a newly fostered plant: the active caretaker with the fewest open
 // visit tasks (ties go to the lowest user id). Null means "leave it for a curator".
@@ -122,6 +123,7 @@ export const fosterPlant = async (req: AuthRequest, res: Response): Promise<void
           nextDueAt: addDays(now, VISIT_INTERVAL_DAYS),
         },
       });
+      void notifyRetainer(careTask.caretakerId, specimenId, loan.visitAddress ?? null, VISIT_INTERVAL_DAYS);
       res.status(201).json({ loan, careTask });
     } catch (inner) {
       await prisma.tending.delete({ where: { id: loan.id } });

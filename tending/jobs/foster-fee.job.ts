@@ -1,6 +1,7 @@
 import prisma from "../config/prisma-client.ts";
 import { GROVE_SERVICE_URL, INTERNAL_SERVICE_SECRET } from "../config/env.config.ts";
-import { GRACE_DAYS } from "../config/foster.config.ts";
+import { GRACE_DAYS, FEE_WINDOW_DAYS } from "../config/foster.config.ts";
+import { notifyFosterMaster } from "../config/notification.config.ts";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -13,6 +14,19 @@ export const runFosterFeeCheck = async (): Promise<void> => {
     where: { fostered: true, returnedAt: null, dueAt: { lt: now } },
   });
 
+  // Fee reminders: the day the fee window opens and the day before it falls due.
+  const upcoming = await prisma.tending.findMany({
+    where: { fostered: true, returnedAt: null, dueAt: { gte: now } },
+  });
+  let reminded = 0;
+  for (const loan of upcoming) {
+    const daysLeft = Math.ceil((loan.dueAt.getTime() - now.getTime()) / DAY_MS);
+    if (daysLeft === FEE_WINDOW_DAYS || daysLeft === 1) {
+      await notifyFosterMaster(loan.userId, loan.specimenId, "fee_soon", loan.dueAt);
+      reminded += 1;
+    }
+  }
+
   let paused = 0;
   let recalled = 0;
   for (const loan of overdue) {
@@ -23,7 +37,10 @@ export const runFosterFeeCheck = async (): Promise<void> => {
         where: { tendingId: loan.id, active: true },
         data: { active: false },
       });
-      if (r.count > 0) paused += 1;
+      if (r.count > 0) {
+        paused += 1;
+        await notifyFosterMaster(loan.userId, loan.specimenId, "paused", graceEnds);
+      }
       continue;
     }
 
@@ -47,6 +64,7 @@ export const runFosterFeeCheck = async (): Promise<void> => {
       console.error(`[foster-fee.job] Loan ${loan.id} recalled, but the stock call failed:`, error);
     }
     recalled += 1;
+    await notifyFosterMaster(loan.userId, loan.specimenId, "recalled", now);
   }
-  console.log(`[foster-fee.job] Done: ${paused} paused, ${recalled} recalled.`);
+  console.log(`[foster-fee.job] Done: ${reminded} reminded, ${paused} paused, ${recalled} recalled.`);
 };
