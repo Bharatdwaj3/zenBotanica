@@ -8,21 +8,22 @@
   /* Venetian Garden Theme — lagoon, verdigris, aged stone */
 
   /* Backgrounds & Text */
-  --color-background: #0d1a17;   /* Shaded garden at dusk, lagoon-teal cast */
-  --color-foreground: #e7e3d8;   /* Istrian stone */
+  --color-background: #421A05;   /* Old Study */
+  --color-foreground: #EBD48F;   /* Nectar Jackpot */
 
   /* Primary Accent */
-  --color-primary: #4f8a6f;      /* Verdigris — oxidized bronze/copper statuary */
+  --color-primary: #D59F3F;   /* Ripe Banana */
 
   /* Secondary Accent */
-  --color-secondary: #3c5f6e;    /* Canal / lagoon blue-grey */
+  --color-secondary: #8A7424;   /* Corn Harvest */
 
   /* Muted / Focus Accent */
-  --color-accent: #8f9a86;       /* Weathered stone, cypress-adjacent */
+  --color-accent: #CF6811;   /* Cinnamon */
 
   /* Cards & Surfaces */
-  --color-card: #15211d;         /* Aged patina panel */
-  --color-border: #2a3833;       /* Mossy hairline */
+  --color-card: #4B2D09;   /* Old Study lifted toward Mud Brown */
+  --color-border: #5C5011;   /* Mud Brown */
+  --color-ember: #A43108;     /* Muddy: the sun in the hero scene */
 
   /* Border radius */
   --radius: 0.75rem;
@@ -78,7 +79,7 @@
 
   /* Primary pill CTA button (Hero, etc.) */
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-primary text-white text-xs font-bold uppercase tracking-wide rounded-full px-6 py-3.5 transition-all hover:bg-primary/90;
+    @apply inline-flex items-center gap-2 bg-primary text-background text-xs font-bold uppercase tracking-wide rounded-full px-6 py-3.5 transition-all hover:bg-primary/90;
   }
 
   /* Outline pill secondary button */
@@ -98,7 +99,7 @@
 
   /* Compact pill CTA — same style as .btn-primary, smaller for inline/row contexts */
   .btn-primary-sm {
-    @apply inline-flex items-center gap-1.5 bg-primary text-white text-[11px] font-bold uppercase tracking-wide rounded-full px-4 py-2 transition-all hover:bg-primary/90;
+    @apply inline-flex items-center gap-1.5 bg-primary text-background text-[11px] font-bold uppercase tracking-wide rounded-full px-4 py-2 transition-all hover:bg-primary/90;
   }
 
   /* Compact outline pill — same style as .btn-outline, smaller for table row actions */

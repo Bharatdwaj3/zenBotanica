@@ -82,21 +82,21 @@ const Footer = () => {
             <Link
               to="/coming-soon"
               aria-label="Twitter"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-white transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-background transition-colors"
             >
               <Twitter size={16} strokeWidth={2} />
             </Link>
             <Link
               to="/coming-soon"
               aria-label="Instagram"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-white transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-background transition-colors"
             >
               <Instagram size={16} strokeWidth={2} />
             </Link>
             <Link
               to="/coming-soon"
               aria-label="GitHub"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-white transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-background transition-colors"
             >
               <Github size={16} strokeWidth={2} />
             </Link>

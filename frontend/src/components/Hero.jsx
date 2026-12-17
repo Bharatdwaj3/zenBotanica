@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Leaf, Users } from 'lucide-react';
+import { ZenScene } from './ZenScene.jsx';
 
 const STACK_CONFIG = [
   { rotate: -10, translateY: 28, z: 10, widthClass: 'w-28 sm:w-32', heightClass: 'h-80 sm:h-96', marginClass: '' },
@@ -114,6 +115,8 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
         <blockquote className="absolute bottom-12 right-16 max-w-xs text-foreground/15 font-serif italic text-sm text-right pointer-events-none select-none">
           “There is no friend as loyal as a specimen.”
         </blockquote>
+
+        <ZenScene dimmed={Boolean(spotlightSpecimen)} />
 
         {spotlightSpecimen && (
           <div className="relative flex items-end z-10">

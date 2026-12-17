@@ -21,7 +21,7 @@ const GardenerSearchFilter = ({ searchQuery, onSearchChange, roleFilter, onRoleF
           onClick={() => onRoleFilterChange(role)}
           className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all capitalize ${
             roleFilter === role
-              ? 'bg-primary text-white border-primary'
+              ? 'bg-primary text-background border-primary'
               : 'bg-foreground/5 border-border text-foreground/70'
           }`}
         >

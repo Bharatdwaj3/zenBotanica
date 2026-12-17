@@ -36,7 +36,7 @@ const Shop = () => {
       key={id}
       onClick={() => setCategory(id)}
       className={`px-4 py-2 rounded-full border text-sm font-semibold transition-colors ${
-        category === id ? 'bg-primary text-white border-primary' : 'bg-card border-border text-foreground/70 hover:text-foreground'
+        category === id ? 'bg-primary text-background border-primary' : 'bg-card border-border text-foreground/70 hover:text-foreground'
       }`}
     >
       {label}

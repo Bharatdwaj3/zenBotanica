@@ -99,7 +99,7 @@ const SpecimensSection = () => {
               onClick={() => resetToFirstPage(setStatusFilter)(status)}
               className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
                 statusFilter === status
-                  ? 'bg-primary text-white border-primary'
+                  ? 'bg-primary text-background border-primary'
                   : 'bg-foreground/5 border-border text-foreground/70'
               }`}
             >

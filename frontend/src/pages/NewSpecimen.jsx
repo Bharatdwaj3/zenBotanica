@@ -299,7 +299,7 @@ export default function NewSpecimen() {
                 type="file"
                 accept="application/pdf"
                 onChange={handlePdfChange}
-                className="w-full text-sm text-foreground/70 file:mr-3 file:px-4 file:py-2 file:rounded-xl file:border-0 file:bg-primary file:text-white file:text-sm file:font-semibold file:cursor-pointer cursor-pointer"
+                className="w-full text-sm text-foreground/70 file:mr-3 file:px-4 file:py-2 file:rounded-xl file:border-0 file:bg-primary file:text-background file:text-sm file:font-semibold file:cursor-pointer cursor-pointer"
               />
               {existingPdfUrl && !pdfFile && (
                 <p className="text-xs text-foreground/50 mt-1.5">Keeping the existing PDF unless you upload a new one.</p>
@@ -345,7 +345,7 @@ export default function NewSpecimen() {
                 type="file"
                 accept="image/*"
                 onChange={handleCoverChange}
-                className="w-full text-sm text-foreground/70 file:mr-3 file:px-4 file:py-2 file:rounded-xl file:border-0 file:bg-primary file:text-white file:text-sm file:font-semibold file:cursor-pointer cursor-pointer"
+                className="w-full text-sm text-foreground/70 file:mr-3 file:px-4 file:py-2 file:rounded-xl file:border-0 file:bg-primary file:text-background file:text-sm file:font-semibold file:cursor-pointer cursor-pointer"
               />
             </div>
 
@@ -359,7 +359,7 @@ export default function NewSpecimen() {
                     onClick={() => toggleKind(g)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                       form.kind.includes(g)
-                        ? 'bg-primary text-white border-primary'
+                        ? 'bg-primary text-background border-primary'
                         : 'bg-card border-border text-foreground/60 hover:border-primary'
                     }`}
                   >

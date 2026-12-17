@@ -92,7 +92,7 @@ export default function Profile() {
               <button
                 onClick={() => setSection('tendings')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${
-                  section === 'tendings' ? 'bg-primary text-white border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
+                  section === 'tendings' ? 'bg-primary text-background border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
                 }`}
               >
                 <Leaf size={16} /> System Tendings
@@ -100,7 +100,7 @@ export default function Profile() {
               <button
                 onClick={() => setSection('specimens')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${
-                  section === 'specimens' ? 'bg-primary text-white border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
+                  section === 'specimens' ? 'bg-primary text-background border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
                 }`}
               >
                 <Grove size={16} /> Plants

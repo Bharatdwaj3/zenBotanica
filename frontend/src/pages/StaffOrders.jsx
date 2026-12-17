@@ -113,7 +113,7 @@ const StaffOrders = () => {
           <button
             key={s}
             onClick={() => setFilter(s)}
-            className={'px-3 py-1.5 rounded-full text-sm border ' + (filter === s ? 'bg-primary text-white border-primary' : 'border-border text-foreground/70')}
+            className={'px-3 py-1.5 rounded-full text-sm border ' + (filter === s ? 'bg-primary text-background border-primary' : 'border-border text-foreground/70')}
           >
             {s === 'ALL' ? 'All' : STEP_LABEL[s]}
           </button>

@@ -47,7 +47,7 @@ const PenaltiesTable = ({ penalties, payingId, onPay }) => {
                     <button
                       onClick={() => onPay(penalty)}
                       disabled={payingId === penalty.id}
-                      className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary text-white hover:bg-primary/90 transition-all disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary text-background hover:bg-primary/90 transition-all disabled:opacity-50"
                     >
                       {payingId === penalty.id ? 'Processing...' : 'Pay'}
                     </button>
