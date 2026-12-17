@@ -87,3 +87,20 @@ export const getUsersByIds = async (req: Request, res: Response): Promise<void> 
     res.status(500).json({ message });
   }
 };
+
+// Internal-only: user ids of active caretakers. Tending uses it to pick the
+// retainer with the fewest open visit tasks. Returns ids only.
+export const listCaretakerIds = async (_req: Request, res: Response): Promise<void> => {
+  try {
+    const rows = await prisma.caretaker.findMany({
+      where: { deletedAt: null, userId: { not: null }, user: { isActive: true } },
+      select: { userId: true },
+      orderBy: { userId: 'asc' },
+    });
+    const ids = rows.map((r) => r.userId).filter((id): id is number => id !== null);
+    res.status(200).json({ ids });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Failed to list caretakers';
+    res.status(500).json({ message });
+  }
+};

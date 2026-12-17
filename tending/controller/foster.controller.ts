@@ -3,7 +3,34 @@ import type { AuthRequest } from "../middleware/auth.middleware.ts";
 import type { Response } from "express";
 import crypto from "node:crypto";
 import Razorpay from "razorpay";
-import { GROVE_SERVICE_URL, INTERNAL_SERVICE_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } from "../config/env.config.ts";
+import { GROVE_SERVICE_URL, GARDENERS_SERVICE_URL, INTERNAL_SERVICE_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } from "../config/env.config.ts";
+
+// Retainer for a newly fostered plant: the active caretaker with the fewest open
+// visit tasks (ties go to the lowest user id). Null means "leave it for a curator".
+const pickCaretaker = async (): Promise<number | null> => {
+  try {
+    const r = await fetch(`${GARDENERS_SERVICE_URL}/api/v1/internal/caretakers`, {
+      headers: { "x-internal-secret": INTERNAL_SERVICE_SECRET },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!r.ok) return null;
+    const body = (await r.json()) as { ids?: unknown };
+    const ids = (Array.isArray(body.ids) ? body.ids : []).filter((n): n is number => Number.isInteger(n)).sort((a, b) => a - b);
+    if (ids.length === 0) return null;
+    const rows = await prisma.care_task.groupBy({
+      by: ["caretakerId"],
+      where: { active: true, caretakerId: { in: ids } },
+      _count: { _all: true },
+    });
+    const load = new Map<number, number>();
+    for (const row of rows) if (row.caretakerId !== null) load.set(row.caretakerId, row._count._all);
+    let best = ids[0];
+    for (const id of ids) if ((load.get(id) ?? 0) < (load.get(best) ?? 0)) best = id;
+    return best;
+  } catch {
+    return null;
+  }
+};
 import { FOSTER_FEE_RUPEES, FOSTER_CYCLE_DAYS, FEE_WINDOW_DAYS, GRACE_DAYS } from "../config/foster.config.ts";
 
 const razorpay = new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET });
@@ -89,6 +116,7 @@ export const fosterPlant = async (req: AuthRequest, res: Response): Promise<void
         data: {
           specimenId,
           tendingId: loan.id,
+          caretakerId: await pickCaretaker(),
           taskType: "visit",
           intervalDays: VISIT_INTERVAL_DAYS,
           nextDueAt: addDays(now, VISIT_INTERVAL_DAYS),
