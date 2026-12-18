@@ -6,7 +6,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-card border-t border-border mt-auto overflow-hidden">
+    <footer className="bg-[#115566] border-t border-border mt-auto overflow-hidden">
       <div className="container mx-auto px-6 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
 
@@ -16,7 +16,7 @@ const Footer = () => {
                 Frith-garth
               </h3>
             </Link>
-            <p className="mt-4 text-foreground/50 text-sm max-w-xs">
+            <p className="mt-4 text-foreground/85 text-sm max-w-xs">
               Your digital and walk-in grove.<br />
               Tend, read, and extend — all in one place.
             </p>
@@ -26,7 +26,7 @@ const Footer = () => {
             <h4 className="footer-heading">
               Laer-lund
             </h4>
-            <ul className="space-y-3 text-foreground/50 text-sm">
+            <ul className="space-y-3 text-foreground/85 text-sm">
               <li><Link to="/explore" className="hover:text-primary transition-colors">Explore Plants</Link></li>
               <li><Link to="/profile" className="hover:text-primary transition-colors">My Tendings</Link></li>
             </ul>
@@ -36,7 +36,7 @@ const Footer = () => {
             <h4 className="footer-heading">
               Account
             </h4>
-            <ul className="space-y-3 text-foreground/50 text-sm">
+            <ul className="space-y-3 text-foreground/85 text-sm">
               <li><Link to="/login" className="hover:text-primary transition-colors">Log In</Link></li>
               <li><Link to="/signup" className="hover:text-primary transition-colors">Sign Up</Link></li>
               <li><Link to="/profile" className="hover:text-primary transition-colors">My Profile</Link></li>
@@ -47,7 +47,7 @@ const Footer = () => {
             <h4 className="footer-heading">
               Support
             </h4>
-            <ul className="space-y-3 text-foreground/50 text-sm">
+            <ul className="space-y-3 text-foreground/85 text-sm">
               <li><Link to="/coming-soon" className="hover:text-primary transition-colors">Help Center</Link></li>
               <li><Link to="/coming-soon" className="hover:text-primary transition-colors">Contact Us</Link></li>
               <li><Link to="/coming-soon" className="hover:text-primary transition-colors">Community</Link></li>
@@ -64,7 +64,7 @@ const Footer = () => {
             <h4 className="footer-heading">
               Contact
             </h4>
-            <ul className="space-y-3 text-foreground/50 text-sm">
+            <ul className="space-y-3 text-foreground/85 text-sm">
               <li>support@bonsai.app</li>
               <li>+1 555 010 0123</li>
               <li>0800-BOTANY</li>
@@ -73,7 +73,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="text-sm text-foreground/50">
+          <div className="text-sm text-foreground/85">
             <p>Frith-garth HQ, 42 Willow Garden Drive, Springfield</p>
             <p className="mt-1">© {currentYear} Frith-garth. All rights reserved.</p>
           </div>
