@@ -66,7 +66,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
         transition={{ duration: 1.2 }}
         className="w-full lg:w-[35%] lg:min-w-[380px] flex flex-col justify-center px-8 lg:px-16 xl:px-24 z-20 bg-card/50 backdrop-blur-md border-r border-border"
       >
-        <div className="inline-flex items-center gap-2 w-fit mb-8 px-4 py-1.5 rounded-full border border-border bg-background/60 text-xs font-semibold text-foreground/60">
+        <div className="inline-flex items-center gap-2 w-fit mb-8 px-4 py-1.5 rounded-full border border-border bg-[#FFD899] text-xs font-semibold text-foreground">
           <Leaf size={13} strokeWidth={2.5} className="text-primary" />
           Your garden grove, online and in bloom
         </div>

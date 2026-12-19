@@ -62,7 +62,7 @@ const ProductCard = ({ product, index = 0 }) => {
 
         <div className="mt-auto pt-3 border-t border-border">
           <div className="flex items-center justify-between text-sm mb-3">
-            <span className="font-bold text-foreground">₹{product.price}</span>
+            <span className="font-bold text-primary">₹{product.price}</span>
             <span className={outOfStock ? 'text-primary font-semibold' : 'text-secondary font-semibold'}>
               {outOfStock ? 'Out of stock' : `${product.stock} in stock`}
             </span>

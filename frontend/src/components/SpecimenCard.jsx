@@ -6,6 +6,17 @@ import { Leaf, Tag, Pencil, Trash2, Heart } from 'lucide-react';
 import { deleteSpecimen } from '../util/groveApi';
 import { addSpecimenToWishlist, removeSpecimenFromWishlist } from '../store/wishlistSlice';
 
+// Badge colour by kind (Mucha palette). Anything not listed keeps the plain look.
+const GREEN = 'bg-[#006955] text-[#F6F1E3]';
+const KIND_STYLE = {
+  FLORA: GREEN, HERB: GREEN, SEED: GREEN,
+  FAUNA: 'bg-[#1E5868] text-[#F6F1E3]',
+  FUNGUS: 'bg-[#880D00] text-[#F6F1E3]',
+  MINERAL: 'bg-[#776275] text-[#F6F1E3]',
+  UNKNOWN: 'bg-[#776275] text-[#F6F1E3]',
+  ARTIFACT: 'bg-[#CD6E03] text-[#46000B]',
+};
+
 const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -84,7 +95,7 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
 
         {specimen.kind?.[0] && (
           <div className="absolute top-3 left-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card/95 backdrop-blur-sm border border-border text-xs font-semibold text-foreground/70">
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-sm border border-black/10 text-xs font-semibold ${KIND_STYLE[specimen.kind[0]] || 'bg-card/95 text-foreground/70'}`}>
               <Tag size={11} />
               {specimen.kind[0].replace('_', ' ')}
             </span>

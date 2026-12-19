@@ -11,7 +11,7 @@ export default function SimilarSpecimensRow({ title, specimens, emptyMessage }) 
     return (
       <div className="mt-12">
         <h2 className="font-display text-lg tracking-wide text-foreground mb-4">{title}</h2>
-        <div className="rounded-2xl border border-border bg-card/50 px-6 py-8 text-center text-sm text-foreground/50">
+        <div className="rounded-2xl border-2 border-dashed border-border bg-card/50 px-6 py-8 text-center text-sm text-foreground/50">
           {emptyMessage}
         </div>
       </div>
