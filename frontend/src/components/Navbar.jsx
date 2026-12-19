@@ -65,7 +65,7 @@ const Navbar = () => {
 
   if (loading) {
     return (
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a3323]/80 backdrop-blur-md border-b border-border">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a3323]/80 backdrop-blur-md border-b border-border [--color-foreground:#EBD48F] [--color-primary:#D59F3F] [--color-background:#0a3323]">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-center">
           <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
@@ -74,7 +74,7 @@ const Navbar = () => {
   }
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a3323]/95 backdrop-blur-md border-b border-border shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a3323]/95 backdrop-blur-md border-b border-border shadow-sm [--color-foreground:#EBD48F] [--color-primary:#D59F3F] [--color-background:#0a3323]">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           <Link
@@ -163,7 +163,7 @@ const Navbar = () => {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="absolute right-0 mt-2 w-56 bg-card border border-border rounded-xl shadow-xl overflow-hidden z-50"
+                        className="absolute right-0 mt-2 w-56 bg-card border border-border rounded-xl shadow-xl overflow-hidden z-50 [--color-foreground:#2B1203] [--color-primary:#5A1F05] [--color-background:#BA7424]"
                       >
                         <div className="px-4 py-3 border-b border-border bg-foreground/[0.02]">
                           <p className="font-display text-base tracking-wide text-foreground">{getDisplayName(user)}</p>

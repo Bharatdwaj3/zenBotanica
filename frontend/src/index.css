@@ -8,20 +8,20 @@
   /* Venetian Garden Theme — lagoon, verdigris, aged stone */
 
   /* Backgrounds & Text */
-  --color-background: #421A05;   /* Old Study */
-  --color-foreground: #EBD48F;   /* Nectar Jackpot */
+  --color-background: #B5A642;   /* Marsh straw */
+  --color-foreground: #2B1203;   /* Dark roast */
 
   /* Primary Accent */
-  --color-primary: #D59F3F;   /* Ripe Banana */
+  --color-primary: #5A1F05;   /* Burnt rust */
 
   /* Secondary Accent */
-  --color-secondary: #8A7424;   /* Corn Harvest */
+  --color-secondary: #3A3008;   /* Deep moss */
 
   /* Muted / Focus Accent */
-  --color-accent: #CF6811;   /* Cinnamon */
+  --color-accent: #9A3A08;   /* Kiln */
 
   /* Cards & Surfaces */
-  --color-card: #4B2D09;   /* Old Study lifted toward Mud Brown */
+  --color-card: #BA7424;   /* Amber */
   --color-border: #5C5011;   /* Mud Brown */
   --color-ember: #A43108;     /* Muddy: the sun in the hero scene */
 
@@ -106,4 +106,9 @@
   .btn-outline-sm {
     @apply inline-flex items-center gap-1.5 border border-border text-foreground/70 text-[11px] font-bold uppercase tracking-wide rounded-full px-4 py-2 transition-all hover:border-primary hover:text-primary;
   }
+}
+
+/* Light theme: keep dim text readable. Added by nam-light.py */
+:is(.text-foreground\/40, .text-foreground\/45, .text-foreground\/50, .text-foreground\/55, .text-foreground\/60, .text-foreground\/70):not(:hover) {
+  color: color-mix(in srgb, var(--color-foreground) 88%, transparent);
 }
