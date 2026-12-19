@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Leaf, Users } from 'lucide-react';
-import { ZenScene } from './ZenScene.jsx';
+import { HeroCollage } from './HeroCollage.jsx';
 
 const STACK_CONFIG = [
   { rotate: -10, translateY: 28, z: 10, widthClass: 'w-28 sm:w-32', heightClass: 'h-80 sm:h-96', marginClass: '' },
@@ -48,7 +48,7 @@ const FloatingTitleCard = ({ specimen, position, delay }) => (
   </motion.div>
 );
 
-export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
+export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecimens = [] }) => {
   const [left, right] = floatingSpecimens;
   const stackSpecimens = [left, spotlightSpecimen, right];
 
@@ -107,16 +107,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
       <div className="hidden lg:flex flex-1 relative bg-background items-center justify-center px-12 xl:px-20 py-16 min-h-[36rem]">
         <div className="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[length:24px_24px] pointer-events-none" />
 
-        {/* Ambient Editorial Quotes */}
-        <blockquote className="absolute top-12 left-16 max-w-xs text-foreground/20 font-serif italic text-lg leading-snug pointer-events-none select-none">
-          “So we beat on, boats against the current, borne back ceaselessly into the past.”
-        </blockquote>
-
-        <blockquote className="absolute bottom-12 right-16 max-w-xs text-foreground/15 font-serif italic text-sm text-right pointer-events-none select-none">
-          “There is no friend as loyal as a specimen.”
-        </blockquote>
-
-        <ZenScene dimmed={Boolean(spotlightSpecimen)} />
+        <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />
 
         {spotlightSpecimen && (
           <div className="relative flex items-end z-10">

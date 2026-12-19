@@ -1,3 +1,4 @@
+// obsolete for nam-bonsai lane: the hero now uses HeroCollage; this file is kept, not deleted
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 

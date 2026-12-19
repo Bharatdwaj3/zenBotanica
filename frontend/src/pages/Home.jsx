@@ -16,10 +16,15 @@ export default function Home() {
     getNewArrivals(12).then((res) => setNewArrivals(res.data)).catch(() => setNewArrivals([]));
   }, []);
 
+  // up to 8 plants with photos, newest first, no repeats: the hero collage
+  const collage = [...newArrivals, ...trending, ...featured]
+    .filter((s, i, all) => s?.coverUrl && all.findIndex((x) => x.id === s.id) === i)
+    .slice(0, 8);
+
   return (
     <main className="bg-background text-foreground selection:bg-primary/20">
       <div className="pt-20">
-        <Hero spotlightSpecimen={featured[0]} floatingSpecimens={featured.slice(1, 4)} />
+        <Hero spotlightSpecimen={featured[0]} floatingSpecimens={featured.slice(1, 4)} collageSpecimens={collage} />
       </div>
       <section className="relative py-24 px-6 lg:px-24">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
