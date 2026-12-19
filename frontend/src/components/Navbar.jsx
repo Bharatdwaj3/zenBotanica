@@ -79,7 +79,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           <Link
             to="/"
-            className="font-display text-3xl tracking-wide text-foreground hover:text-primary transition-colors"
+            className="text-3xl tracking-wide text-foreground hover:text-primary transition-colors font-wordmark"
           >
             Frithgarth
           </Link>

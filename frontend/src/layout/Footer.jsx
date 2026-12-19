@@ -12,7 +12,7 @@ const Footer = () => {
 
           <div className="md:col-span-1">
             <Link to="/" className="inline-block">
-              <h3 className="font-display text-3xl tracking-wide text-foreground hover:text-primary transition-colors">
+              <h3 className="text-3xl tracking-wide text-foreground hover:text-primary transition-colors font-wordmark">
                 Frithgarth
               </h3>
             </Link>

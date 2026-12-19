@@ -71,7 +71,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
           Your garden grove, online and in bloom
         </div>
 
-        <h1 className="font-display text-6xl lg:text-7xl xl:text-8xl text-foreground mb-6 leading-none tracking-wide select-none">
+        <h1 className="text-foreground mb-6 leading-none tracking-wide select-none text-[clamp(2.5rem,3.6vw,5rem)] font-wordmark">
           Frithgarth
         </h1>
 

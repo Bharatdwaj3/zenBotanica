@@ -3,6 +3,11 @@
 @import "@fontsource/eb-garamond/700.css";
 @import "@fontsource/eb-garamond/400-italic.css";
 @import "@fontsource/public-sans";
+@import "@fontsource/uncial-antiqua";
+@import "@fontsource/dm-sans";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
 
 @theme {
   /* Venetian Garden Theme — lagoon, verdigris, aged stone */
@@ -31,6 +36,8 @@
   /* Display / accent fonts */
   --font-display: "EB Garamond", serif;
   --font-accent: "EB Garamond", serif;
+  --font-wordmark: "Uncial Antiqua", "EB Garamond", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer components {
