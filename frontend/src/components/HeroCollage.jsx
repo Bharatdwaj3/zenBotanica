@@ -34,7 +34,7 @@ export const HeroCollage = ({ specimens = [], dimmed = false }) => {
           >
             <Link
               to={`/content/${s.id}`}
-              className="group relative block h-full w-full overflow-hidden rounded-xl border border-border shadow-lg"
+              className="group relative block h-full w-full overflow-hidden rounded-xl border-2 border-[#F6F1E3] shadow-lg"
             >
               <img
                 src={s.coverUrl}

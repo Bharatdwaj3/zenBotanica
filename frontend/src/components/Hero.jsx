@@ -104,7 +104,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
         </div>
       </motion.div>
 
-      <div className="hidden lg:flex flex-1 relative bg-background items-center justify-center px-12 xl:px-20 py-16 min-h-[36rem]">
+      <div className="hidden lg:flex flex-1 relative bg-[#C6CC6B] items-center justify-center px-12 xl:px-20 py-16 min-h-[36rem]">
         <div className="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[length:24px_24px] pointer-events-none" />
 
         <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />

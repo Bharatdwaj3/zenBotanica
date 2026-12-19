@@ -8,22 +8,22 @@
   /* Venetian Garden Theme — lagoon, verdigris, aged stone */
 
   /* Backgrounds & Text */
-  --color-background: #B5A642;   /* Marsh straw */
-  --color-foreground: #2B1203;   /* Dark roast */
+  --color-background: #F6F1E3;   /* Warm ivory */
+  --color-foreground: #00281B;   /* Burnham */
 
   /* Primary Accent */
-  --color-primary: #5A1F05;   /* Burnt rust */
+  --color-primary: #46000B;   /* Temptress */
 
   /* Secondary Accent */
-  --color-secondary: #3A3008;   /* Deep moss */
+  --color-secondary: #006955;   /* Tropical rain forest */
 
   /* Muted / Focus Accent */
-  --color-accent: #9A3A08;   /* Kiln */
+  --color-accent: #CD6E03;   /* Indochine */
 
   /* Cards & Surfaces */
-  --color-card: #BA7424;   /* Amber */
-  --color-border: #5C5011;   /* Mud Brown */
-  --color-ember: #A43108;     /* Muddy: the sun in the hero scene */
+  --color-card: #FCF9EF;   /* Soft ivory */
+  --color-border: #BECAA3;   /* Coriander */
+  --color-ember: #D34504;   /* Grenadier: the sun */
 
   /* Border radius */
   --radius: 0.75rem;
@@ -84,7 +84,7 @@
 
   /* Outline pill secondary button */
   .btn-outline {
-    @apply inline-flex items-center gap-2 border border-border text-foreground/70 text-xs font-bold uppercase tracking-wide rounded-full px-6 py-3.5 transition-all hover:border-primary hover:text-primary;
+    @apply inline-flex items-center gap-2 border border-foreground/40 text-foreground/80 text-xs font-bold uppercase tracking-wide rounded-full px-6 py-3.5 transition-all hover:border-primary hover:text-primary;
   }
 
   /* Shared table header row (TendingsTable, GardenersTable) */
@@ -104,7 +104,7 @@
 
   /* Compact outline pill — same style as .btn-outline, smaller for table row actions */
   .btn-outline-sm {
-    @apply inline-flex items-center gap-1.5 border border-border text-foreground/70 text-[11px] font-bold uppercase tracking-wide rounded-full px-4 py-2 transition-all hover:border-primary hover:text-primary;
+    @apply inline-flex items-center gap-1.5 border border-foreground/40 text-foreground/80 text-[11px] font-bold uppercase tracking-wide rounded-full px-4 py-2 transition-all hover:border-primary hover:text-primary;
   }
 }
 
