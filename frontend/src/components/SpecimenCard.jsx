@@ -7,14 +7,14 @@ import { deleteSpecimen } from '../util/groveApi';
 import { addSpecimenToWishlist, removeSpecimenFromWishlist } from '../store/wishlistSlice';
 
 // Badge colour by kind (Mucha palette). Anything not listed keeps the plain look.
-const GREEN = 'bg-[#006955] text-[#F6F1E3]';
+const GREEN = 'bg-rainforest text-ivory';
 const KIND_STYLE = {
   FLORA: GREEN, HERB: GREEN, SEED: GREEN,
-  FAUNA: 'bg-[#1E5868] text-[#F6F1E3]',
-  FUNGUS: 'bg-[#880D00] text-[#F6F1E3]',
-  MINERAL: 'bg-[#776275] text-[#F6F1E3]',
-  UNKNOWN: 'bg-[#776275] text-[#F6F1E3]',
-  ARTIFACT: 'bg-[#CD6E03] text-[#46000B]',
+  FAUNA: 'bg-cello text-ivory',
+  FUNGUS: 'bg-berry text-ivory',
+  MINERAL: 'bg-lavender text-ivory',
+  UNKNOWN: 'bg-lavender text-ivory',
+  ARTIFACT: 'bg-indochine text-temptress',
 };
 
 const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted }) => {

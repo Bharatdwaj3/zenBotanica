@@ -1,0 +1,60 @@
+/* ==========================================================================
+   global.css : the ONE place for every colour, shadow and font variable.
+   Change a value here and the whole site follows. Components use the token
+   classes (bg-nav, text-primary, shadow-ink ...), never raw #hex.
+   "static" keeps every variable in the build even if only used via var().
+   ========================================================================== */
+@theme static {
+  /* ---- Palette (Mucha, "Printemps") ---- */
+  --color-willow: #C6CC6B;       /* Wild Willow */
+  --color-coriander: #BECAA3;    /* Coriander */
+  --color-peach: #FFD899;        /* Peach Orange */
+  --color-buckthorn: #F6AC36;    /* Sea Buckthorn */
+  --color-indochine: #CD6E03;    /* Indochine */
+  --color-grenadier: #D34504;    /* Grenadier */
+  --color-berry: #880D00;        /* Red Berry */
+  --color-temptress: #46000B;    /* Temptress */
+  --color-lavender: #776275;     /* Old Lavender */
+  --color-cello: #1E5868;        /* Cello */
+  --color-burnham: #00281B;      /* Burnham */
+  --color-rainforest: #006955;   /* Tropical Rain Forest */
+  --color-ivory: #F6F1E3;        /* warm ivory (not in the swatch) */
+  --color-bark: #0a3323;         /* navbar dark green */
+
+  /* ---- Meaning (what the site uses) ---- */
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-burnham);
+  --color-primary: var(--color-temptress);
+  --color-secondary: var(--color-rainforest);
+  --color-accent: var(--color-indochine);
+  --color-ember: var(--color-grenadier);
+  --color-card: var(--color-peach);
+  --color-border: var(--color-coriander);
+
+  /* ---- Navbar and footer (their own text/accents) ---- */
+  --color-nav: var(--color-bark);
+  --color-nav-text: var(--color-peach);
+  --color-nav-accent: var(--color-buckthorn);
+  --color-footer: var(--color-cello);
+  --color-footer-text: var(--color-ivory);
+  --color-footer-accent: var(--color-peach);
+
+  /* ---- Flat "ink print" shadows ---- */
+  --shadow-ink: 3px 3px 0 var(--color-burnham);
+  --shadow-ink-hover: 4px 4px 0 var(--color-burnham);
+
+  /* ---- Shape ---- */
+  --radius: 0.75rem;
+
+  /* ---- Fonts ---- */
+  --font-display: "EB Garamond", serif;
+  --font-accent: "EB Garamond", serif;
+  --font-wordmark: "Uncial Antiqua", "EB Garamond", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* Soft botanical wash behind the whole page */
+  --page-wash: linear-gradient(180deg, var(--color-coriander) 0%,
+               color-mix(in srgb, var(--color-willow) 45%, var(--color-coriander)) 100%);
+}

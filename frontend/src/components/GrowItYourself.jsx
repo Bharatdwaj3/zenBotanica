@@ -37,11 +37,12 @@ const GrowItYourself = ({ specimenId }) => {
 
   return (
     <section className="mt-12">
+      <div className="ornament-rule mb-6" aria-hidden="true" />
       <div className="flex items-end justify-between mb-4">
         <h2 className="font-display text-2xl tracking-wide">{linked ? 'Grow it yourself' : 'From the shop'}</h2>
         <Link to="/shop" className="text-sm text-primary font-semibold">Visit the shop</Link>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-4">
         {products.map((p, i) => (
           <ProductCard key={p.id} product={p} index={i} />
         ))}

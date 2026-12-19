@@ -45,10 +45,10 @@ const ProductCard = ({ product, index = 0 }) => {
           </div>
         )}
         {categoryLabel && (
-          <div className="absolute top-3 left-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card/95 border border-border text-xs font-semibold">
-              <Tag size={11} />
-              {categoryLabel}
+          <div className="absolute top-3 left-3 right-3">
+            <span className="inline-flex max-w-full items-center gap-1.5 px-2.5 py-1 rounded-full bg-card/95 border border-border text-xs font-semibold whitespace-nowrap">
+              <Tag size={11} className="shrink-0" />
+              <span className="truncate">{categoryLabel}</span>
             </span>
           </div>
         )}
@@ -61,7 +61,7 @@ const ProductCard = ({ product, index = 0 }) => {
         )}
 
         <div className="mt-auto pt-3 border-t border-border">
-          <div className="flex items-center justify-between text-sm mb-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm mb-3">
             <span className="font-bold text-primary">₹{product.price}</span>
             <span className={outOfStock ? 'text-primary font-semibold' : 'text-secondary font-semibold'}>
               {outOfStock ? 'Out of stock' : `${product.stock} in stock`}

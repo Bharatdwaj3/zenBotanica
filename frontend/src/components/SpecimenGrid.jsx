@@ -13,8 +13,8 @@ const SpecimenGrid = ({ specimens, loading, showAdminActions = false, onSpecimen
   // 2. Enhanced empty state matching the Frithgarth theme
   if (!specimens || specimens.length === 0) {
     return (
-      <div className="bg-[#12201b] border border-[#1a2e28] rounded-2xl p-12 text-center text-[#EBD48F]/60">
-        <Leaf size={32} className="mx-auto mb-3 text-[#D59F3F]/40" />
+      <div className="bg-card border border-border rounded-2xl p-12 text-center text-foreground/60">
+        <Leaf size={32} className="mx-auto mb-3 text-accent/40" />
         <p className="text-sm font-medium tracking-wide">No plants found in the grove.</p>
       </div>
     );

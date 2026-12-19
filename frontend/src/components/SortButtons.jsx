@@ -23,8 +23,8 @@ export default function SortButtons({ selected, onChange }) {
               onClick={() => onChange(sort.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all whitespace-nowrap ${
                 selected === sort.id
-                  ? 'bg-[#CD6E03] text-[#46000B] shadow-lg shadow-[#CD6E03]/20'
-                  : 'bg-card border border-border text-foreground/70 hover:border-[#CD6E03] hover:text-primary'
+                  ? 'bg-indochine text-temptress shadow-lg shadow-indochine/20'
+                  : 'bg-card border border-border text-foreground/70 hover:border-foreground hover:text-primary'
               }`}
             >
               <Icon size={14} />

@@ -5,7 +5,7 @@ export default function SpecimenGridSkeleton({ count = 6 }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="bg-[#12201b] border border-[#1a2e28] rounded-2xl p-4 flex flex-col gap-4">
+        <div key={i} className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-4">
           {/* Cover Image Skeleton */}
           <Skeleton width="w-full" height="h-48" rounded="rounded-xl" />
           
@@ -22,7 +22,7 @@ export default function SpecimenGridSkeleton({ count = 6 }) {
           </div>
 
           {/* Footer/Action Skeleton */}
-          <div className="mt-auto pt-4 border-t border-[#1a2e28] flex justify-between items-center">
+          <div className="mt-auto pt-4 border-t border-border flex justify-between items-center">
             <Skeleton width="w-24" height="h-4" rounded="rounded-md" />
             <Skeleton width="w-8" height="h-8" rounded="rounded-full" />
           </div>

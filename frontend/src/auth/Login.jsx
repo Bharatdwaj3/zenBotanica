@@ -41,34 +41,34 @@ export default function Login() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col md:flex-row w-full max-w-5xl min-h-[550px] rounded-3xl overflow-hidden shadow-2xl border border-[#1a2e28] bg-[#12201b]"
+        className="flex flex-col md:flex-row w-full max-w-5xl min-h-[550px] rounded-3xl overflow-hidden shadow-2xl border border-border bg-card"
       >
         {/* Left Panel - Branding */}
-        <div className="relative w-full md:w-[40%] bg-[#D59F3F] flex flex-col justify-center px-8 md:px-12 py-10 text-[#EBD48F] shrink-0">
+        <div className="relative w-full md:w-[40%] bg-accent flex flex-col justify-center px-8 md:px-12 py-10 text-foreground shrink-0">
           <div className="absolute top-8 left-8 flex items-center gap-2">
-            <Sprout className="text-[#EBD48F]" size={20} />
+            <Sprout className="text-foreground" size={20} />
             <span className="text-xs font-bold uppercase tracking-[0.2em]">Frithgarth</span>
           </div>
 
           <h1 className="text-5xl md:text-6xl font-black tracking-tighter mb-4 leading-none">
             Welcome<br />Back
           </h1>
-          <div className="w-12 h-1 bg-[#EBD48F] mb-6 rounded-full" />
+          <div className="w-12 h-1 bg-foreground mb-6 rounded-full" />
 
           <p className="text-sm font-light opacity-90 leading-relaxed max-w-[220px]">
             Return to your garden. Continue cultivating your knowledge and tending to your collection.
           </p>
 
-          <div className="hidden md:flex absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#D59F3F] border-[6px] border-[#12201b] rounded-full items-center justify-center z-10 shadow-xl">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#EBD48F]"><path d="m9 18 6-6-6-6"/></svg>
+          <div className="hidden md:flex absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-accent border-[6px] border-card rounded-full items-center justify-center z-10 shadow-xl">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-foreground"><path d="m9 18 6-6-6-6"/></svg>
           </div>
         </div>
 
         {/* Right Panel - Form */}
-        <div className="w-full md:w-[60%] p-8 md:p-12 flex flex-col relative bg-[#12201b]">
-          <div className="flex md:absolute md:top-8 md:right-8 mb-8 md:mb-0 self-end bg-[#421A05]/50 rounded-full p-1 border border-[#1a2e28]">
-            <Link to="/signup" className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest text-[#EBD48F]/50 hover:text-[#EBD48F] transition-colors">SIGN UP</Link>
-            <button className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest bg-[#D59F3F] text-[#EBD48F] shadow-md">LOGIN</button>  
+        <div className="w-full md:w-[60%] p-8 md:p-12 flex flex-col relative bg-card">
+          <div className="flex md:absolute md:top-8 md:right-8 mb-8 md:mb-0 self-end bg-[#421A05]/50 rounded-full p-1 border border-border">
+            <Link to="/signup" className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest text-foreground/50 hover:text-foreground transition-colors">SIGN UP</Link>
+            <button className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest bg-accent text-foreground shadow-md">LOGIN</button>  
           </div>
 
           <div className="flex-grow flex flex-col justify-center">
@@ -79,42 +79,42 @@ export default function Login() {
                 </div>
               )}
               {successMessage && (
-                <div className="p-3 bg-[#D59F3F]/10 border border-[#D59F3F]/20 rounded-xl text-[#D59F3F] text-xs font-medium">
+                <div className="p-3 bg-accent/10 border border-accent/20 rounded-xl text-accent text-xs font-medium">
                   {successMessage}
                 </div>
               )}    
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-[#D59F3F] tracking-widest uppercase">Email Address</label>
+                <label className="text-[10px] font-bold text-accent tracking-widest uppercase">Email Address</label>
                 <div className="relative group">
-                  <Mail className="absolute left-0 top-1/2 -translate-y-1/2 text-[#EBD48F]/30 group-focus-within:text-[#D59F3F] transition-colors" size={16} />
+                  <Mail className="absolute left-0 top-1/2 -translate-y-1/2 text-foreground/30 group-focus-within:text-accent transition-colors" size={16} />
                   <input
                     name="email"
                     type="email"
                     placeholder="gardener@zenbotanica.com"
                     onChange={handleChange}
-                    className="w-full bg-transparent border-b border-[#1a2e28] pl-8 py-3 text-[#EBD48F] focus:outline-none focus:border-[#D59F3F] transition-colors text-sm placeholder:text-[#EBD48F]/30"
+                    className="w-full bg-transparent border-b border-border pl-8 py-3 text-foreground focus:outline-none focus:border-accent transition-colors text-sm placeholder:text-foreground/30"
                     required
                   />
                 </div>
               </div>
 
               <div className="space-y-2 relative">
-                <label className="text-[10px] font-bold text-[#D59F3F] tracking-widest uppercase">Password</label>
+                <label className="text-[10px] font-bold text-accent tracking-widest uppercase">Password</label>
                 <div className="relative group">
-                  <Lock className="absolute left-0 top-1/2 -translate-y-1/2 text-[#EBD48F]/30 group-focus-within:text-[#D59F3F] transition-colors" size={16} />
+                  <Lock className="absolute left-0 top-1/2 -translate-y-1/2 text-foreground/30 group-focus-within:text-accent transition-colors" size={16} />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     name="password" autoComplete="current-password"
                     placeholder="••••••••"
                     onChange={handleChange}
-                    className="w-full bg-transparent border-b border-[#1a2e28] pl-8 py-3 text-[#EBD48F] focus:outline-none focus:border-[#D59F3F] transition-colors text-sm placeholder:text-[#EBD48F]/30"
+                    className="w-full bg-transparent border-b border-border pl-8 py-3 text-foreground focus:outline-none focus:border-accent transition-colors text-sm placeholder:text-foreground/30"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 text-[#EBD48F]/30 hover:text-[#D59F3F] transition-colors"      
+                    className="absolute right-0 top-1/2 -translate-y-1/2 text-foreground/30 hover:text-accent transition-colors"      
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -125,16 +125,16 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-[#D59F3F] hover:bg-[#3c7a5e] text-[#EBD48F] font-bold text-sm tracking-widest uppercase rounded-xl transition-all duration-300 shadow-lg shadow-[#D59F3F]/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-3.5 bg-accent hover:bg-[#3c7a5e] text-foreground font-bold text-sm tracking-widest uppercase rounded-xl transition-all duration-300 shadow-lg shadow-accent/20 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? 'Authenticating...' : 'Enter the Garden'}
                 </button>
               </div>
             </form>
 
-            <p className="mt-8 text-[10px] text-[#EBD48F]/40 tracking-widest uppercase text-center md:text-left">
+            <p className="mt-8 text-[10px] text-foreground/40 tracking-widest uppercase text-center md:text-left">
               New to the garden?{' '}
-              <Link to="/signup" className="text-[#EBD48F] border-b border-[#EBD48F]/30 hover:text-[#D59F3F] hover:border-[#D59F3F] transition-colors ml-1">
+              <Link to="/signup" className="text-foreground border-b border-foreground/30 hover:text-accent hover:border-accent transition-colors ml-1">
                 Plant your first seed
               </Link>
             </p>

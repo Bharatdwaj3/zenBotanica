@@ -33,7 +33,7 @@ export const ValueProp = () => (
           key={step.number}
           className="bg-card p-6 rounded-2xl border border-border space-y-2 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#CD6E03] bg-[#FFD899] text-xs font-black text-primary">{step.number}</span>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-indochine bg-peach text-xs font-black text-primary">{step.number}</span>
           <h4 className="font-display text-xl tracking-wide text-foreground">{step.title}</h4>
           <p className="text-sm text-foreground/50 leading-relaxed">{step.description}</p>
         </div>

@@ -21,8 +21,8 @@ export default function CategoryFilter({ selected, onChange }) {
           onClick={() => onChange(kind.id)}
           className={`px-4 py-2 rounded-lg font-semibold text-sm transition-all whitespace-nowrap border ${
             selected === kind.id
-              ? 'bg-[#D59F3F]/10 border-[#D59F3F] text-[#D59F3F]'
-              : 'bg-[#12201b] border-[#1a2e28] text-[#EBD48F]/70 hover:border-[#D59F3F] hover:text-[#D59F3F]'
+              ? 'bg-accent border-accent text-primary'
+              : 'bg-card border-border text-foreground/70 hover:border-foreground hover:text-primary'
           }`}
         >
           {kind.label}
