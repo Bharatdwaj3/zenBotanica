@@ -81,7 +81,7 @@ const Navbar = () => {
             to="/"
             className="font-display text-3xl tracking-wide text-foreground hover:text-primary transition-colors"
           >
-            Frith-garth
+            Frithgarth
           </Link>
           <Link
             to="/explore"

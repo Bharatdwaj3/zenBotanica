@@ -10,7 +10,7 @@ const SpecimenGrid = ({ specimens, loading, showAdminActions = false, onSpecimen
     return <SpecimenGridSkeleton count={8} />;
   }
 
-  // 2. Enhanced empty state matching the Frith-garth theme
+  // 2. Enhanced empty state matching the Frithgarth theme
   if (!specimens || specimens.length === 0) {
     return (
       <div className="bg-[#12201b] border border-[#1a2e28] rounded-2xl p-12 text-center text-[#EBD48F]/60">

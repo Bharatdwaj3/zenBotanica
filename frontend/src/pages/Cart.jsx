@@ -58,7 +58,7 @@ const Cart = () => {
         amount: data.order.amount,
         currency: data.order.currency,
         order_id: data.order.id,
-        name: 'Frith-garth Shop',
+        name: 'Frithgarth Shop',
         description: 'Garden supplies',
         handler: async (response) => {
           try {

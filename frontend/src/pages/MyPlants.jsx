@@ -61,7 +61,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
         amount: data.order.amount,
         currency: data.order.currency,
         order_id: data.order.id,
-        name: 'Frith-garth',
+        name: 'Frithgarth',
         description: 'Monthly plant fostering fee',
         handler: async (response) => {
           try {

@@ -72,7 +72,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
         </div>
 
         <h1 className="font-display text-6xl lg:text-7xl xl:text-8xl text-foreground mb-6 leading-none tracking-wide select-none">
-          Frith-garth
+          Frithgarth
         </h1>
 
         <p className="text-base lg:text-lg text-foreground/60 leading-relaxed mb-10 font-light">
@@ -86,7 +86,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [] }) => {
             to="/explore"
             className="btn-primary hover:scale-105"
           >
-            Explore the Laer-lund
+            Explore the Laerlund
           </Link>
 
           <Link

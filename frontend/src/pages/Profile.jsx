@@ -107,7 +107,7 @@ export default function Profile() {
               </button>
             </>
           ) : (
-            <h2 className="font-display text-lg tracking-wide">My Laer-lund Activity</h2>
+            <h2 className="font-display text-lg tracking-wide">My Laerlund Activity</h2>
           )}
         </div>
 

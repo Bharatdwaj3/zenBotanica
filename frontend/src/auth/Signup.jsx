@@ -60,7 +60,7 @@ export default function Signup() {
         <div className="relative w-full md:w-[40%] bg-[#8A7424] flex flex-col justify-center px-8 md:px-12 py-10 text-[#EBD48F] shrink-0">
           <div className="absolute top-8 left-8 flex items-center gap-2">
             <Sprout className="text-[#EBD48F]" size={20} />
-            <span className="text-xs font-bold uppercase tracking-[0.2em]">Frith-garth</span>
+            <span className="text-xs font-bold uppercase tracking-[0.2em]">Frithgarth</span>
           </div>
 
           <h1 className="text-5xl md:text-6xl font-black tracking-tighter mb-4 leading-none">
@@ -133,8 +133,8 @@ export default function Signup() {
                     onChange={handleChange}
                     className="w-full bg-transparent border-b border-[#1a2e28] pl-8 py-3 text-[#EBD48F] focus:outline-none focus:border-[#D59F3F] transition-colors text-sm appearance-none cursor-pointer"
                   >
-                    <option value="apprentice" className="bg-[#12201b]">Laer-swein (apprentice)</option>
-                    <option value="botanist" className="bg-[#12201b]">Wyrt-wita (botanist)</option>
+                    <option value="apprentice" className="bg-[#12201b]">Laerswein (apprentice)</option>
+                    <option value="botanist" className="bg-[#12201b]">Wyrtwita (botanist)</option>
                   </select>
                   <svg className="absolute right-0 top-1/2 -translate-y-1/2 text-[#EBD48F]/30 pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                 </div>

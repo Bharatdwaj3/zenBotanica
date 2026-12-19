@@ -13,7 +13,7 @@ const Footer = () => {
           <div className="md:col-span-1">
             <Link to="/" className="inline-block">
               <h3 className="font-display text-3xl tracking-wide text-foreground hover:text-primary transition-colors">
-                Frith-garth
+                Frithgarth
               </h3>
             </Link>
             <p className="mt-4 text-foreground/85 text-sm max-w-xs">
@@ -24,7 +24,7 @@ const Footer = () => {
 
           <div>
             <h4 className="footer-heading">
-              Laer-lund
+              Laerlund
             </h4>
             <ul className="space-y-3 text-foreground/85 text-sm">
               <li><Link to="/explore" className="hover:text-primary transition-colors">Explore Plants</Link></li>
@@ -74,8 +74,8 @@ const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="text-sm text-foreground/85">
-            <p>Frith-garth HQ, 42 Willow Garden Drive, Springfield</p>
-            <p className="mt-1">© {currentYear} Frith-garth. All rights reserved.</p>
+            <p>Frithgarth HQ, 42 Willow Garden Drive, Springfield</p>
+            <p className="mt-1">© {currentYear} Frithgarth. All rights reserved.</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -106,7 +106,7 @@ const Footer = () => {
 
       <div className="select-none pointer-events-none -mt-4 md:-mt-8">
         <p className="text-center font-black uppercase tracking-tighter text-foreground/5 leading-none text-[18vw] md:text-[14vw] whitespace-nowrap">
-          Frith-garth
+          Frithgarth
         </p>
       </div>
     </footer>
