@@ -19,11 +19,13 @@ const avatarSlice = createSlice({
     user: null,
     loading: false,
     error: null,
+    checked: false, // true once the server has answered "who is logged in" (yes or no)
   },
   reducers: {
     clearUser: (state) => {
       state.user = null;
       state.error = null;
+      state.checked = true;
     },
   },
   extraReducers: (builder) => {
@@ -31,10 +33,12 @@ const avatarSlice = createSlice({
       .addCase(fetchUser.pending, (state) => { state.loading = true; })
       .addCase(fetchUser.fulfilled, (state, action) => {
         state.loading = false;
+        state.checked = true;
         state.user = action.payload;
       })
       .addCase(fetchUser.rejected, (state, action) => {
         state.loading = false;
+        state.checked = true;
         state.error = action.payload;
         state.user = null;
       });
