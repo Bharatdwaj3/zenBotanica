@@ -45,16 +45,21 @@
   /* Card with subtle shadow */
   .content-card {
     background: var(--color-card);
-    border: 1.5px solid var(--color-accent);
+    background-image: var(--paper-grain);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-ink);
+    box-shadow: var(--shadow-soft);
     transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
 
   .content-card:hover {
-    border-color: var(--color-foreground);
-    box-shadow: var(--shadow-ink-hover);
-    transform: translate(-1px, -1px);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-soft-hover);
+    transform: translateY(-2px);
+  }
+
+  .paper {
+    background-image: var(--paper-grain);
   }
 
   /* Art Nouveau divider: thin Indochine rule with a diamond in the middle */
@@ -77,7 +82,7 @@
 
   /* Primary pill CTA button (Hero, etc.) */
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-primary text-background text-xs font-bold uppercase tracking-wide rounded-full px-6 py-3.5 transition-all hover:bg-primary/90;
+    @apply inline-flex items-center gap-2 bg-primary text-background text-xs font-bold uppercase tracking-wide rounded-full px-7 py-3.5 ring-1 ring-inset ring-peach/50 transition-all hover:bg-primary/90;
   }
 
   /* Outline pill secondary button */
@@ -113,8 +118,8 @@
 
 /* Page wash (Printemps meadow). Top-level wrapper stays transparent so the gradient shows. */
 body {
-  background: var(--page-wash);
-  background-attachment: fixed;
+  background: var(--paper-grain), var(--page-wash);
+  background-attachment: scroll, fixed;
   color: var(--color-foreground);
 }
 #root > .bg-background {

@@ -36,7 +36,7 @@ const ProductCard = ({ product, index = 0 }) => {
       transition={{ delay: index * 0.05 }}
       className="content-card flex flex-col h-full"
     >
-      <div className="relative aspect-square bg-foreground/5 overflow-hidden rounded-t-xl flex-shrink-0">
+      <div className="relative aspect-square bg-foreground/5 overflow-hidden rounded-t-[3rem] rounded-b-md flex-shrink-0">
         {product.imageUrl ? (
           <img src={product.imageUrl} className="w-full h-full object-cover" alt={product.name} />
         ) : (
@@ -45,7 +45,7 @@ const ProductCard = ({ product, index = 0 }) => {
           </div>
         )}
         {categoryLabel && (
-          <div className="absolute top-3 left-3 right-3">
+          <div className="absolute top-6 left-3 right-3">
             <span className="inline-flex max-w-full items-center gap-1.5 px-2.5 py-1 rounded-full bg-card/95 border border-border text-xs font-semibold whitespace-nowrap">
               <Tag size={11} className="shrink-0" />
               <span className="truncate">{categoryLabel}</span>

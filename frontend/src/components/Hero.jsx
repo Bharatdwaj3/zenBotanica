@@ -53,7 +53,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
   const stackSpecimens = [left, spotlightSpecimen, right];
 
   return (
-    <header className="relative min-h-screen w-full flex bg-background overflow-x-hidden">
+    <header className="relative min-h-screen w-full flex bg-background paper overflow-x-hidden">
 
       <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[60%] h-[70%] bg-secondary/10 blur-[120px] rounded-full animate-slow-drift" />
@@ -64,7 +64,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.2 }}
-        className="w-full lg:w-[35%] lg:min-w-[380px] flex flex-col justify-center px-8 lg:px-16 xl:px-24 z-20 bg-card/50 backdrop-blur-md border-r border-border"
+        className="w-full lg:w-[35%] lg:min-w-[380px] flex flex-col justify-center px-8 lg:px-16 xl:px-24 z-20 bg-card/50 paper backdrop-blur-md border-r border-border"
       >
         <div className="inline-flex items-center gap-2 w-fit mb-8 px-4 py-1.5 rounded-full border border-border bg-peach text-xs font-semibold text-foreground">
           <Leaf size={13} strokeWidth={2.5} className="text-primary" />
@@ -104,7 +104,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
         </div>
       </motion.div>
 
-      <div className="hidden lg:flex flex-1 relative bg-willow items-center justify-center px-12 xl:px-20 py-16 min-h-[36rem]">
+      <div className="hidden lg:flex flex-1 relative bg-willow paper items-center justify-center px-12 xl:px-20 py-16 min-h-[36rem]">
         <div className="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[length:24px_24px] pointer-events-none" />
 
         <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />

@@ -23,7 +23,7 @@ export const HeroCollage = ({ specimens = [], dimmed = false }) => {
 
   return (
     <div className={`absolute inset-0 p-8 xl:p-12 transition-opacity duration-500 ${dimmed ? 'opacity-25' : 'opacity-100'}`}>
-      <div className={mosaic ? 'grid h-full grid-cols-4 grid-rows-6 gap-3' : 'grid h-full grid-cols-3 auto-rows-fr gap-3'}>
+      <div className={mosaic ? 'grid h-full grid-cols-4 grid-rows-6 gap-3 rounded-[2rem] border border-accent/50 p-3' : 'grid h-full grid-cols-3 auto-rows-fr gap-3 rounded-[2rem] border border-accent/50 p-3'}>
         {photos.map((s, i) => (
           <motion.div
             key={s.id}
@@ -34,7 +34,7 @@ export const HeroCollage = ({ specimens = [], dimmed = false }) => {
           >
             <Link
               to={`/content/${s.id}`}
-              className="group relative block h-full w-full overflow-hidden rounded-xl border-2 border-accent shadow-lg"
+              className="group relative block h-full w-full overflow-hidden rounded-2xl border border-accent/70 shadow-md"
             >
               <img
                 src={s.coverUrl}

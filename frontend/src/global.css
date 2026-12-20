@@ -39,9 +39,9 @@
   --color-footer-text: var(--color-ivory);
   --color-footer-accent: var(--color-peach);
 
-  /* ---- Flat "ink print" shadows ---- */
-  --shadow-ink: 3px 3px 0 var(--color-burnham);
-  --shadow-ink-hover: 4px 4px 0 var(--color-burnham);
+  /* ---- Soft warm shadows (Temptress tint, never grey) ---- */
+  --shadow-soft: 0 8px 20px -10px rgb(70 0 11 / 0.35);
+  --shadow-soft-hover: 0 14px 28px -12px rgb(70 0 11 / 0.45);
 
   /* ---- Shape ---- */
   --radius: 0.75rem;
@@ -54,6 +54,9 @@
 }
 
 :root {
+  /* Paper grain: barely-there noise so flat colour feels printed. Raise opacity='.07' above to strengthen. */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+
   /* Soft botanical wash behind the whole page */
   --page-wash: linear-gradient(180deg, var(--color-coriander) 0%,
                color-mix(in srgb, var(--color-willow) 45%, var(--color-coriander)) 100%);

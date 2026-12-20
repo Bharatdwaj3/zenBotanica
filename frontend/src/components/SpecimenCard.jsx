@@ -51,7 +51,7 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
       className="content-card group cursor-pointer flex flex-col h-full"
       onClick={() => navigate(`/content/${specimen.id}`)}
     >
-      <div className="relative aspect-[3/4] bg-foreground/5 overflow-hidden rounded-t-xl flex-shrink-0">
+      <div className="relative aspect-[3/4] bg-foreground/5 overflow-hidden rounded-t-[4.5rem] rounded-b-md flex-shrink-0">
         {specimen.coverUrl ? (
           <img
             src={specimen.coverUrl}
@@ -65,7 +65,7 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
         )}
 
         {isAdmin && (
-          <div className="absolute top-3 right-3 flex gap-2 z-10">
+          <div className="absolute top-10 right-3 flex gap-2 z-10">
             <button
               onClick={(e) => { e.stopPropagation(); navigate(`/staff/new?edit=${specimen.id}`); }}
               className="p-2 rounded-full bg-card/90 border border-border text-foreground/60 hover:text-primary transition-all"
@@ -82,7 +82,7 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
         )}
 
         {isAdmin === false && user && (
-          <div className="absolute top-3 right-3 flex gap-2 z-10">
+          <div className="absolute top-10 right-3 flex gap-2 z-10">
             <button
               onClick={handleToggleWishlist}
               aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -94,7 +94,7 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
         )}
 
         {specimen.kind?.[0] && (
-          <div className="absolute top-3 left-3">
+          <div className="absolute top-10 left-3">
             <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-sm border border-black/10 text-xs font-semibold ${KIND_STYLE[specimen.kind[0]] || 'bg-card/95 text-foreground/70'}`}>
               <Tag size={11} />
               {specimen.kind[0].replace('_', ' ')}
