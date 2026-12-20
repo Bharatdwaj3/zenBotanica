@@ -77,12 +77,21 @@ export const deleteUser = async (req: Request, res: Response) => {
 export const completeProfile = async (req: any, res: Response) => {
   try {
     const { Fname, Lname, age, gender, Expertise, Subjects } = req.body;
+    const ageNum = Number(age);
+    if (!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
+      res.status(400).json({ message: "Age must be a whole number between 1 and 120" });
+      return;
+    }
     const user = await prisma.user.findUnique({ where: { id: req.user.id } });
     if (user?.role === 'botanist') {
-      await prisma.botanist.create({ data: { userId: Number(req.user.id), email: user.email, Fname, Lname, age, gender, Expertise: Expertise as any } as any });
+      await prisma.botanist.create({ data: { userId: Number(req.user.id), email: user.email, Fname, Lname, age: ageNum, gender, Expertise: Expertise as any } as any });
     } else if (user?.role === 'apprentice') {
-      await prisma.apprentice.create({ data: { userId: Number(req.user.id), email: user.email, Fname, Lname, age, gender, Subjects: Subjects as any } as any });
+      await prisma.apprentice.create({ data: { userId: Number(req.user.id), email: user.email, Fname, Lname, age: ageNum, gender, Subjects: Subjects as any } as any });
     }
     res.json({ message: "Profile completed" });
-  } catch (error) { res.status(500).json({ error: "Failed to complete profile" }); }
+  } catch (error) {
+    console.error("[auth] completeProfile failed:", error instanceof Error ? error.message.split("\n").slice(-3).join(" ") : error);
+    const duplicate = (error as { code?: string })?.code === "P2002";
+    res.status(duplicate ? 409 : 500).json({ message: duplicate ? "Profile already completed" : "Failed to complete profile" });
+  }
 };

@@ -3,12 +3,12 @@ import React from 'react';
 
 const Content = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-indigo-950 to-purple-950 text-white pt-32 pb-32 md:pb-64">
+    <div className="min-h-screen bg-gradient-to-b from-background via-card to-background text-foreground pt-32 pb-32 md:pb-64">
      
       <section className="max-w-7xl mx-auto text-center px-6">
         <h1 className="text-6xl md:text-8xl lg:text-9xl font-black leading-none tracking-tight">
           Vision<br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-indigo-400">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary">
             shared.
           </span><br />
           <span className="text-white/90">Clarity</span> found.
@@ -21,13 +21,13 @@ const Content = () => {
         <div className="mt-12 flex flex-col sm:flex-row gap-6 justify-center">
           <a
             href="/contents"
-            className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-teal-600 to-indigo-600 rounded-full font-bold text-xl hover:scale-105 hover:shadow-xl hover:shadow-teal-500/30 transition-all duration-300"
+            className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-accent to-ember rounded-full font-bold text-xl hover:scale-105 hover:shadow-xl hover:shadow-accent/30 transition-all duration-300"
           >
             Explore Contents
           </a>
           <a
             href="/register"
-            className="inline-flex items-center px-10 py-5 border-2 border-teal-500/50 text-teal-400 rounded-full font-bold text-xl hover:bg-teal-950/40 hover:border-teal-400 transition-all duration-300"
+            className="inline-flex items-center px-10 py-5 border-2 border-primary/50 text-primary rounded-full font-bold text-xl hover:bg-primary/10 hover:border-primary transition-all duration-300"
           >
             Start Creating →
           </a>
@@ -36,7 +36,7 @@ const Content = () => {
 
    
       <section className="max-w-7xl mx-auto mt-32 md:mt-48 px-6">
-        <h2 className="text-5xl md:text-7xl font-black text-center mb-20 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">
+        <h2 className="text-5xl md:text-7xl font-black text-center mb-20 text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">
           Discover Your Path
         </h2>
 
@@ -66,7 +66,7 @@ const Content = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
               <div className="absolute bottom-10 left-10 right-10">
-                <h3 className="text-4xl md:text-6xl font-black text-teal-300 drop-shadow-2xl mb-3">
+                <h3 className="text-4xl md:text-6xl font-black text-primary drop-shadow-2xl mb-3">
                   {item.name}
                 </h3>
                 <p className="text-lg md:text-xl text-slate-200 opacity-90">{item.desc}</p>
@@ -78,7 +78,7 @@ const Content = () => {
 
       
       <section className="max-w-7xl mx-auto mt-48 md:mt-64 px-6 text-center">
-        <h2 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400 mb-20">
+        <h2 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent mb-20">
           Why Creators & Readers Choose Augen
         </h2>
 
@@ -90,7 +90,7 @@ const Content = () => {
             { stat: "24/7", label: "Community Support" },
           ].map((item) => (
             <div key={item.label}>
-              <div className="text-6xl md:text-8xl font-black text-teal-400">{item.stat}</div>
+              <div className="text-6xl md:text-8xl font-black text-primary">{item.stat}</div>
               <p className="mt-4 text-xl md:text-2xl text-slate-300">{item.label}</p>
             </div>
           ))}
@@ -99,7 +99,7 @@ const Content = () => {
 
      
       <section className="max-w-7xl mx-auto mt-48 md:mt-64 px-6">
-        <h2 className="text-5xl md:text-7xl font-black text-center mb-20 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">
+        <h2 className="text-5xl md:text-7xl font-black text-center mb-20 text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">
           Fresh Visions This Week
         </h2>
 
@@ -123,7 +123,7 @@ const Content = () => {
                 <h3 className="text-4xl md:text-5xl font-black text-white drop-shadow-2xl">
                   {drop.title}
                 </h3>
-                <p className="text-xl md:text-2xl font-bold text-teal-300 mt-3">Discover →</p>
+                <p className="text-xl md:text-2xl font-bold text-primary mt-3">Discover →</p>
               </div>
             </div>
           ))}

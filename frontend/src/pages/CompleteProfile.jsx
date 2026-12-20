@@ -4,14 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { completeProfile } from '../util/gardenersApi';
 import { fetchUser } from '../store/avatarSlice';
 
-const SUBJECTS = ['Geography', 'Social_Studies', 'Computer_Science', 'Literature', 'History'];
+const SUBJECTS = ['Botany', 'Ecology', 'Horticulture', 'Mycology', 'Geology'];
 
 export default function CompleteProfile() {
   const { user } = useSelector((state) => state.avatar);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const isMasters = user?.role === 'masters';
+  const isBotanist = user?.role === 'botanist';
 
   const [form, setForm] = useState({
     email: user?.email || '',
@@ -39,10 +39,10 @@ export default function CompleteProfile() {
         email: form.email,
         Fname: form.Fname,
         Lname: form.Lname,
-        age: form.age,
+        age: Number(form.age),
         gender: form.gender,
-        Expertise: isMasters ? form.Expertise : undepenaltyd,
-        Subjects: !isMasters ? form.Subjects : undepenaltyd,
+        Expertise: isBotanist ? form.Expertise : undefined,
+        Subjects: !isBotanist ? form.Subjects : undefined,
       });
 
       await dispatch(fetchUser());
@@ -123,11 +123,11 @@ export default function CompleteProfile() {
 
           <div>
             <label className="block text-sm font-medium text-foreground/70 mb-1">
-              {isMasters ? 'Area of Expertise' : 'Subjects'}
+              {isBotanist ? 'Area of Expertise' : 'Subjects'}
             </label>
             <select
-              name={isMasters ? 'Expertise' : 'Subjects'}
-              value={isMasters ? form.Expertise : form.Subjects}
+              name={isBotanist ? 'Expertise' : 'Subjects'}
+              value={isBotanist ? form.Expertise : form.Subjects}
               onChange={handleChange}
               className="w-full px-4 py-2.5 bg-foreground/5 border border-border rounded-xl text-foreground focus:outline-none focus:border-primary transition-colors"
             >
