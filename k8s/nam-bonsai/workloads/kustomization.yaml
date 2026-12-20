@@ -37,24 +37,24 @@ resources:
 images:
   - name: grove
     newName: ghcr.io/bharatdwaj3/botany-grove
-    newTag: "6cab97a"
+    newTag: "b1e2c4d"
   - name: tending
     newName: ghcr.io/bharatdwaj3/botany-tending
-    newTag: "6cab97a"
+    newTag: "b1e2c4d"
   - name: gardeners
     newName: ghcr.io/bharatdwaj3/botany-gardeners
-    newTag: "6cab97a"
+    newTag: "b1e2c4d"
   - name: firebase
     newName: ghcr.io/bharatdwaj3/firebase
     newTag: v3
   - name: ghcr.io/bharatdwaj3/frontend
     newName: ghcr.io/bharatdwaj3/botany-frontend
-    newTag: "6cab97a"
+    newTag: "b1e2c4d"
   - name: marketplace
     newName: ghcr.io/bharatdwaj3/botany-marketplace
-    newTag: "6cab97a"
+    newTag: "b1e2c4d"
   - name: visitor-services
     newName: ghcr.io/bharatdwaj3/botany-visitor-services
-    newTag: "6cab97a"
+    newTag: "b1e2c4d"
   - name: mailhog/mailhog
     digest: sha256:8d76a3d4ffa32a3661311944007a415332c4bb855657f4f6c57996405c009bea
