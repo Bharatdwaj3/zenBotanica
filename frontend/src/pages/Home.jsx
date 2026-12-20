@@ -11,9 +11,16 @@ export default function Home() {
   const [newArrivals, setNewArrivals] = useState([]);
 
   useEffect(() => {
-    getTrending(12, 30).then((res) => setTrending(res.data)).catch(() => setTrending([]));
+    Promise.all([getTrending(12, 30), getNewArrivals(20)])
+      .then(([t, a]) => {
+        const real = t.data.slice(0, 6);
+        const taken = new Set(real.map((s) => s.id));
+        const topUp = a.data.slice(6).filter((s) => !taken.has(s.id));
+        setTrending([...real, ...topUp].slice(0, 6));
+      })
+      .catch(() => setTrending([]));
     getFeatured().then((res) => setFeatured(res.data)).catch(() => setFeatured([]));
-    getNewArrivals(12).then((res) => setNewArrivals(res.data)).catch(() => setNewArrivals([]));
+    getNewArrivals(6).then((res) => setNewArrivals(res.data)).catch(() => setNewArrivals([]));
   }, []);
 
   // up to 8 plants with photos, newest first, no repeats: the hero collage
