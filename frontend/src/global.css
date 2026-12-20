@@ -1,4 +1,19 @@
 /* ==========================================================================
+   FONTS: the only place that loads or names a font.
+   Files come from @fontsource packages (self-hosted, no Google request).
+   To swap a font: change the import here and the --font-* line below.
+   ========================================================================== */
+@import "@fontsource/eb-garamond";
+@import "@fontsource/eb-garamond/700.css";
+@import "@fontsource/eb-garamond/400-italic.css";
+@import "@fontsource/public-sans";
+@import "@fontsource/uncial-antiqua";
+@import "@fontsource/dm-sans";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+
+/* ==========================================================================
    global.css : the ONE place for every colour, shadow and font variable.
    Change a value here and the whole site follows. Components use the token
    classes (bg-nav, text-primary, shadow-ink ...), never raw #hex.

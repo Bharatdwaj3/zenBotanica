@@ -1,14 +1,5 @@
 @import "tailwindcss";
 @import "./global.css";
-@import "@fontsource/eb-garamond";
-@import "@fontsource/eb-garamond/700.css";
-@import "@fontsource/eb-garamond/400-italic.css";
-@import "@fontsource/public-sans";
-@import "@fontsource/uncial-antiqua";
-@import "@fontsource/dm-sans";
-@import "@fontsource/dm-sans/500.css";
-@import "@fontsource/dm-sans/600.css";
-@import "@fontsource/dm-sans/700.css";
 
 
 @layer components {
