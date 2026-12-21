@@ -36,7 +36,8 @@ export const buyTicket = async (req: AuthRequest, res: Response): Promise<void> 
 
 export const listTickets = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const tickets = await prisma.ticket.findMany({ orderBy: { purchasedAt: 'desc' } });
+    const where = req.user?.role === 'tourist' ? { touristId: Number(req.user.id) } : {};
+    const tickets = await prisma.ticket.findMany({ where, orderBy: { purchasedAt: 'desc' } });
     res.status(200).json(tickets);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch tickets";

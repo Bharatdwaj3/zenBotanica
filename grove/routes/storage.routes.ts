@@ -27,7 +27,7 @@ router.post('/upload', authUser, upload.single('file'), uploadFile);
 router.get('/file/:fileName', getFileUrl);
 
 // List all files (public)
-router.get('/files', listFiles);
+router.get('/files', authUser, checkPermission('addSpecimen'), listFiles);
 
 // Delete file (protected)
 router.delete('/file/:fileName', authUser, deleteFile);
