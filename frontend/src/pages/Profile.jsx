@@ -8,7 +8,7 @@ import StatCard from '../components/StatCard';
 import TendingsSection from '../features/TendingsSection';
 import SpecimensSection from '../features/SpecimensSection';
 
-const getProfile = (user) => user?.masters || user?.apprentice || null;
+const getProfile = (user) => user?.botanist || user?.masters || user?.apprentice || null;
 const getDisplayName = (user) => {
   const profile = getProfile(user);
   if (profile) return `${profile.Fname} ${profile.Lname}`;
@@ -37,7 +37,7 @@ export default function Profile() {
   }
 
   const profile = getProfile(user);
-  const isMasters = Boolean(user.masters);
+  const isMasters = Boolean(user.botanist || user.masters);
   const activeTendingCount = tendingsState.tendings.filter((tending) => !tending.returnedAt).length;
   const wiltingCount = tendingsState.tendings.filter(tendingsState.isWilting).length;
 
@@ -73,7 +73,7 @@ export default function Profile() {
             {profile && (
               <div className="flex items-center gap-2">
                 {isMasters ? <GraduationCap size={16} className="text-foreground/40" /> : <Leaf size={16} className="text-foreground/40" />}
-                {(isMasters ? profile.Expertise : profile.Subjects)?.replace(/_/g, ' ')}
+                {(isMasters ? profile?.Expertise : profile?.Subjects)?.replace(/_/g, ' ')}
               </div>
             )}
           </div>
