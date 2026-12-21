@@ -33,15 +33,9 @@ export default function Signup() {
         role: form.role,
       });
 
-      await loginUser({
-        email: form.email,
-        password: form.password,
-      });
-
-      await dispatch(fetchUser());
-      navigate('/complete-profile');
+      navigate('/login', { state: { message: 'Account created. Please log in to finish your profile.' } });
     } catch (err) {
-      const msg = err.response?.data?.message || 'Registration failed. Please try again.';
+      const msg = err.response?.data?.message || err.response?.data?.error || 'Registration failed. Please try again.';
       setError(msg);
     } finally {
       setLoading(false);

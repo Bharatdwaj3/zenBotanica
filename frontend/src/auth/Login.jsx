@@ -26,9 +26,9 @@ export default function Login() {
     try {
       await loginUser(formData);
       const userData = await dispatch(fetchUser()).unwrap();
-      // Route based on the updated bonsai theme roles
-      const route = userData.accountType === 'apprentice' ? '/apprentice' : userData.accountType === 'botanist' ? '/botanist' : '/';
-      navigate(route);
+      // New apprentices and botanists finish their profile first; everyone else goes home.
+      const needsProfile = (userData.role === 'apprentice' && !userData.apprentice) || (userData.role === 'botanist' && !userData.botanist);
+      navigate(needsProfile ? '/complete-profile' : '/');
     } catch (err) {
       setError('Invalid credentials. Please try again.');
       setLoading(false);
