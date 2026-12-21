@@ -6,7 +6,7 @@ import { setAccessToken, setRefreshToken, clearAuthCookies } from "../middleware
 // never send the password hash or stored refresh token to a client
 export const toSafeUser = <T extends { password?: unknown; refreshToken?: unknown }>(user: T) => {
   const { password, refreshToken, ...safe } = user;
-  return safe;
+  return { ...safe, accountType: (safe as { role?: unknown }).role }; // computed, same as role
 };
 
 export const hashPassword = (password: string) => {
@@ -25,11 +25,17 @@ export const register = async (req: Request, res: Response) => {
   try {
     const { email, username, password, role } = req.body;
     if (!SIGNUP_ROLES.includes(role)) return res.status(400).json({ error: "Invalid role" });
+    if (username !== undefined && username !== null && username !== "" && !/^[A-Za-z0-9_.-]{3,30}$/.test(String(username))) {
+      return res.status(400).json({ error: "Username must be 3 to 30 letters, numbers, dots, dashes or underscores" });
+    }
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) return res.status(400).json({ error: "User already exists" });
     const user = await prisma.user.create({ data: { email, username, password: hashPassword(password), role } });
     res.status(201).json({ message: "User registered", user: toSafeUser(user) });
-  } catch (error) { res.status(500).json({ error: "Registration failed" }); }
+  } catch (error) {
+    if ((error as { code?: string })?.code === "P2002") return res.status(400).json({ error: "That username is already taken" });
+    res.status(500).json({ error: "Registration failed" });
+  }
 };
 
 export const login = async (req: Request, res: Response) => {

@@ -13,6 +13,7 @@ export default function Signup() {
   const [error, setError] = useState('');
   const [form, setForm] = useState({
     email: '',
+    username: '',
     password: '',
     role: 'apprentice',
   });
@@ -29,6 +30,7 @@ export default function Signup() {
     try {
       await registerUser({
         email: form.email,
+        username: form.username.trim(),
         password: form.password,
         role: form.role,
       });
@@ -85,6 +87,21 @@ export default function Signup() {
                   {error}
                 </div>
               )}
+
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-accent tracking-widest uppercase">Username</label>
+                <div className="relative group">
+                  <User className="absolute left-0 top-1/2 -translate-y-1/2 text-foreground/30 group-focus-within:text-accent transition-colors" size={16} />
+                  <input
+                    name="username" minLength={3} maxLength={30} autoComplete="username"
+                    type="text"
+                    placeholder="your_garden_name"
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-border pl-8 py-3 text-foreground focus:outline-none focus:border-accent transition-colors text-sm placeholder:text-foreground/30"
+                    required
+                  />
+                </div>
+              </div>
 
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-accent tracking-widest uppercase">Email Address</label>
