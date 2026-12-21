@@ -15,7 +15,7 @@ export const PgSql_Host = process.env.PgSql_Host || 'visitor-db';
 export const PgSql_Port = process.env.PgSql_Port || '5432';
 const EPword = encodeURIComponent(PgSql_Password);
 export const DEFAULT_USER_PASSWORD = process.env.DEFAULT_USER_PASSWORD as string;
-export const DATABASE_URL = `postgresql://${PgSql_User}:${EPword}@${PgSql_Host}:${PgSql_Port}/${PgSql_Database}?schema=public`;
+export const DATABASE_URL = process.env.DATABASE_URL || `postgresql://${PgSql_User}:${EPword}@${PgSql_Host}:${PgSql_Port}/${PgSql_Database}?schema=public`;
 if (!JWT_ACC_SECRECT) throw new Error('JWT_ACC_SECRECT is missing from .env');
 if (!JWT_REF_SECRECT) throw new Error('JWT_REF_SECRECT is missing from .env');
 if (!DATABASE_URL) throw new Error('DATABASE_URL is missing from .env');

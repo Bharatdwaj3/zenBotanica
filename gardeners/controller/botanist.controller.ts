@@ -65,6 +65,7 @@ export const deleteBotanist = async (req: Request, res: Response) => {
     await prisma.user.delete({ where: { id: Number(id) } });
     res.json({ message: "Botanist deleted successfully" });
   } catch (error) {
+    if ((error as { code?: string }).code === 'P2025') { res.status(404).json({ message: "Botanist not found" }); return; }
     res.status(500).json({ error: "Failed to delete botanist" });
   }
 };
