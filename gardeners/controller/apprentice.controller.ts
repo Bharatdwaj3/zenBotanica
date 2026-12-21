@@ -19,6 +19,9 @@ const getApprentice= async (req:Request<{id:string}>, res:Response<studentModel 
         id: Number(req.params.id),
       },
     });
+    if (!Apprentice) { res.status(404).json({ message: "Apprentice not found" } as any); return; }
+    const me = (req as any).user as { id: number; role: string } | undefined;
+    if (me?.role !== 'curator' && Apprentice.userId !== me?.id) { res.status(403).json({ message: "You can only view your own profile" } as any); return; }
     res.status(200).json(Apprentice);
   } catch (error) {
     res.status(500).json({ message: error.message } as any);

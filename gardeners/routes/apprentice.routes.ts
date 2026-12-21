@@ -14,7 +14,7 @@ import {
 
 router.get('/',
     authUser,
-    requireRole(['curator', 'apprentice']),
+    requireRole(['curator']),
     listApprentice);
 
 router.get('/profile/:id',
