@@ -74,10 +74,14 @@ export const updateUserRole = async (req: Request, res: Response) => {
 
 export const deleteUser = async (req: Request, res: Response) => {
   try {
-    const { userId } = req.params;
-    await prisma.user.delete({ where: { id: Number(userId) } });
+    const userId = Number(req.params.id ?? req.params.userId);
+    if (!Number.isInteger(userId)) { res.status(400).json({ message: "Invalid user id" }); return; }
+    await prisma.user.delete({ where: { id: userId } });
     res.json({ message: "User deleted" });
-  } catch (error) { res.status(500).json({ error: "Failed to delete user" }); }
+  } catch (error) {
+    if ((error as { code?: string }).code === 'P2025') { res.status(404).json({ message: "User not found" }); return; }
+    res.status(500).json({ error: "Failed to delete user" });
+  }
 };
 
 export const completeProfile = async (req: any, res: Response) => {
