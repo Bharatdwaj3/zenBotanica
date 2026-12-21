@@ -6,7 +6,7 @@ export const fetchUser = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const res = await getProfile();
-      return res.data.user;
+      return res.data.user ?? res.data; // the profile route returns the user itself; older shape was { user }
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || 'Failed to load user');
     }
