@@ -56,15 +56,15 @@ export default function Signup() {
         <div className="relative w-full md:w-[40%] bg-cello flex flex-col justify-center px-8 md:px-12 py-10 text-peach shrink-0">
           <div className="absolute top-8 left-8 flex items-center gap-2">
             <Sprout className="text-peach" size={20} />
-            <span className="text-xs font-bold uppercase tracking-[0.2em]">Frithgarth</span>
+            <span className="text-sm font-[family-name:var(--font-wordmark)] tracking-[0.18em]">Frithgarth</span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-black tracking-tighter mb-4 leading-none">
+          <h1 className="font-display text-5xl md:text-6xl font-bold tracking-tight mb-4 leading-none">
             Begin Your<br />Journey
           </h1>
           <div className="w-12 h-1 bg-buckthorn mb-6 rounded-full" />
 
-          <p className="text-sm font-light opacity-90 leading-relaxed max-w-[220px]">
+          <p className="font-[family-name:var(--font-accent)] italic text-base opacity-90 leading-relaxed max-w-[240px]">
             Join our community of cultivators. Start tending to your knowledge and growing your collection today.
           </p>
 
@@ -74,7 +74,7 @@ export default function Signup() {
         </div>
 
         {/* Right Panel - Form */}
-        <div className="w-full md:w-[60%] p-8 md:p-12 flex flex-col relative bg-card">
+        <div className="w-full md:w-[60%] p-8 md:p-12 flex flex-col relative bg-card font-sans">
           <div className="flex md:absolute md:top-8 md:right-8 mb-8 md:mb-0 self-end bg-burnham/10 rounded-full p-1 border border-border">
             <button className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest bg-burnham text-peach shadow-sm">SIGN UP</button>
             <Link to="/login" className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest text-foreground/50 hover:text-foreground transition-colors">LOGIN</Link>  
