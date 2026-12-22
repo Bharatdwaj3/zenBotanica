@@ -76,3 +76,20 @@
   --page-wash: linear-gradient(180deg, var(--color-coriander) 0%,
                color-mix(in srgb, var(--color-willow) 45%, var(--color-coriander)) 100%);
 }
+
+/* nam font base layer: one place decides which font token each HTML tag uses.
+   Utility classes in components still win. Body text is DM Sans via Tailwind's default (--font-sans). */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  blockquote, figcaption, cite, q {
+    font-family: var(--font-accent);
+    font-style: italic;
+  }
+  table, input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+}
