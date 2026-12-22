@@ -36,56 +36,56 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-[#421A05] p-4 md:p-6 overflow-y-auto">
+    <div className="min-h-screen w-full flex items-center justify-center bg-coriander p-4 md:p-6 overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col md:flex-row w-full max-w-5xl min-h-[550px] rounded-3xl overflow-hidden shadow-2xl border border-border bg-card"
+        className="flex flex-col md:flex-row w-full max-w-5xl min-h-[550px] rounded-[2.5rem_2.5rem_1.25rem_1.25rem] overflow-hidden shadow-xl border border-indochine/40 bg-card"
       >
         {/* Left Panel - Branding */}
-        <div className="relative w-full md:w-[40%] bg-accent flex flex-col justify-center px-8 md:px-12 py-10 text-foreground shrink-0">
+        <div className="relative w-full md:w-[40%] bg-cello flex flex-col justify-center px-8 md:px-12 py-10 text-peach shrink-0">
           <div className="absolute top-8 left-8 flex items-center gap-2">
-            <Sprout className="text-foreground" size={20} />
+            <Sprout className="text-peach" size={20} />
             <span className="text-xs font-bold uppercase tracking-[0.2em]">Frithgarth</span>
           </div>
 
           <h1 className="text-5xl md:text-6xl font-black tracking-tighter mb-4 leading-none">
             Welcome<br />Back
           </h1>
-          <div className="w-12 h-1 bg-foreground mb-6 rounded-full" />
+          <div className="w-12 h-1 bg-buckthorn mb-6 rounded-full" />
 
           <p className="text-sm font-light opacity-90 leading-relaxed max-w-[220px]">
             Return to your garden. Continue cultivating your knowledge and tending to your collection.
           </p>
 
-          <div className="hidden md:flex absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-accent border-[6px] border-card rounded-full items-center justify-center z-10 shadow-xl">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-foreground"><path d="m9 18 6-6-6-6"/></svg>
+          <div className="hidden md:flex absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-cello border-[6px] border-card rounded-full items-center justify-center z-10 shadow-xl">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-peach"><path d="m9 18 6-6-6-6"/></svg>
           </div>
         </div>
 
         {/* Right Panel - Form */}
         <div className="w-full md:w-[60%] p-8 md:p-12 flex flex-col relative bg-card">
-          <div className="flex md:absolute md:top-8 md:right-8 mb-8 md:mb-0 self-end bg-[#421A05]/50 rounded-full p-1 border border-border">
+          <div className="flex md:absolute md:top-8 md:right-8 mb-8 md:mb-0 self-end bg-burnham/10 rounded-full p-1 border border-border">
             <Link to="/signup" className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest text-foreground/50 hover:text-foreground transition-colors">SIGN UP</Link>
-            <button className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest bg-accent text-foreground shadow-md">LOGIN</button>  
+            <button className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest bg-burnham text-peach shadow-sm">LOGIN</button>  
           </div>
 
           <div className="flex-grow flex flex-col justify-center">
             <form onSubmit={handleSubmit} className="space-y-6 max-w-sm w-full mx-auto md:mx-0">
               {error && (
-                <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-xs font-medium">
+                <div className="p-3 bg-berry/10 border border-berry/30 rounded-xl text-berry text-xs font-medium">
                   {error}
                 </div>
               )}
               {successMessage && (
-                <div className="p-3 bg-accent/10 border border-accent/20 rounded-xl text-accent text-xs font-medium">
+                <div className="p-3 bg-rainforest/10 border border-rainforest/30 rounded-xl text-rainforest text-xs font-medium">
                   {successMessage}
                 </div>
               )}    
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-accent tracking-widest uppercase">Email Address</label>
+                <label className="text-[10px] font-bold text-temptress tracking-widest uppercase">Email Address</label>
                 <div className="relative group">
                   <Mail className="absolute left-0 top-1/2 -translate-y-1/2 text-foreground/30 group-focus-within:text-accent transition-colors" size={16} />
                   <input
@@ -100,7 +100,7 @@ export default function Login() {
               </div>
 
               <div className="space-y-2 relative">
-                <label className="text-[10px] font-bold text-accent tracking-widest uppercase">Password</label>
+                <label className="text-[10px] font-bold text-temptress tracking-widest uppercase">Password</label>
                 <div className="relative group">
                   <Lock className="absolute left-0 top-1/2 -translate-y-1/2 text-foreground/30 group-focus-within:text-accent transition-colors" size={16} />
                   <input
@@ -125,7 +125,7 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-accent hover:bg-[#3c7a5e] text-foreground font-bold text-sm tracking-widest uppercase rounded-xl transition-all duration-300 shadow-lg shadow-accent/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-3.5 bg-temptress hover:bg-berry text-peach font-bold text-sm tracking-widest uppercase rounded-xl transition-all duration-300 shadow-md shadow-temptress/25 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? 'Authenticating...' : 'Enter the Garden'}
                 </button>
