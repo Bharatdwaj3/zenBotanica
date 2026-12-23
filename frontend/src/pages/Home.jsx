@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Footer } from "../layout/index";
 import { Hero } from "../components/Hero";
 import { ValueProp } from "../components/ValueProp";
+import Vine from "../components/Vine";
 import SimilarSpecimensRow from "../components/SimilarSpecimensRow";
 import { getTrending, getFeatured, getNewArrivals } from "../util/groveApi";
 
@@ -42,7 +43,7 @@ export default function Home() {
         <ValueProp />
       </section>
 
-      <div className="ornament-divider my-12" aria-hidden="true" />
+      <Vine name="break" className="mx-auto my-12 w-[min(100%,28rem)] text-indochine" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-12 pb-24 space-y-4">
         <SimilarSpecimensRow title="Trending This Week" specimens={trending} emptyMessage="No trending specimens yet — check back once a few tendings come in." />
