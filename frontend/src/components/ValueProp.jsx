@@ -18,16 +18,16 @@ const STEPS = [
 
 export const ValueProp = () => (
   <section className="py-24 text-center container mx-auto px-6">
-    <h2 className="font-display text-5xl tracking-wide mb-4">How It Works</h2>
-    <h3 className="font-accent italic text-primary text-2xl font-semibold mb-6">
+    <h2 className="font-display text-5xl tracking-wide mb-4 text-peach">How It Works</h2>
+    <h3 className="font-accent italic text-buckthorn text-2xl font-semibold mb-6">
       &ldquo;One grove card, every format.&rdquo;
     </h3>
-    <p className="max-w-2xl mx-auto text-lg text-foreground/60 mb-16">
+    <p className="max-w-2xl mx-auto text-lg text-peach/80 mb-16">
       Tend physical specimens from the grove, or read digital care guides straight in your browser.
       We&apos;ll even remind you before something&apos;s due.
     </p>
 
-    <div className="ornament-rule max-w-xs mx-auto mb-12" aria-hidden="true" />
+    <div className="ornament-rule max-w-xs mx-auto mb-12 [--color-background:var(--color-cello)]" aria-hidden="true" />
 
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
       {STEPS.map((step) => (
@@ -37,7 +37,7 @@ export const ValueProp = () => (
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-indochine bg-peach text-xs font-black text-primary">{step.number}</span>
           <h4 className="font-display text-xl tracking-wide text-foreground">{step.title}</h4>
-          <p className="text-sm text-foreground/50 leading-relaxed">{step.description}</p>
+          <p className="text-sm text-foreground/70 leading-relaxed">{step.description}</p>
         </div>
       ))}
     </div>

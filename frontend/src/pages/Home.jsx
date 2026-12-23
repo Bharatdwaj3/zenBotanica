@@ -33,10 +33,12 @@ export default function Home() {
       <div className="pt-20">
         <Hero spotlightSpecimen={featured[0]} floatingSpecimens={featured.slice(1, 4)} collageSpecimens={collage} />
       </div>
-      <section className="relative py-24 px-6 lg:px-24">
+      <section className="relative py-24 px-6 lg:px-24 bg-cello">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
         <ValueProp />
       </section>
+
+      <div className="ornament-divider my-12" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-12 pb-24 space-y-4">
         <SimilarSpecimensRow title="Trending This Week" specimens={trending} emptyMessage="No trending specimens yet — check back once a few tendings come in." />
