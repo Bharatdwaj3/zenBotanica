@@ -3,6 +3,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Heart, Leaf, X } from 'lucide-react';
 import { fetchWishlist, removeSpecimenFromWishlist } from '../store/wishlistSlice';
+import MemberFolio from '../components/MemberFolio';
+import EmptyPlate from '../components/EmptyPlate';
 
 const Wishlist = () => {
   const dispatch = useDispatch();
@@ -24,23 +26,17 @@ const Wishlist = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-28 pb-20 px-6">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="font-display text-3xl tracking-wide mb-8 flex items-center gap-3">
-          <Heart size={28} /> My Wishlist
-        </h1>
+    <MemberFolio title="My Wishlist" subtitle="Plants you are keeping an eye on.">
+      <div>
 
         {error && <p className="text-sm text-red-500 mb-6">{error}</p>}
 
         {items.length === 0 ? (
-          <div className="bg-card rounded-2xl border border-border p-12 text-center text-foreground/60">
-            <Heart size={32} className="mx-auto mb-3 text-foreground/20" />
-            Your wishlist is empty.
-          </div>
+          <EmptyPlate message="No plants pressed in your wishlist yet." cta={{ to: '/explore', label: 'Explore the grove' }} />
         ) : (
           <div className="space-y-4">
             {items.map((item) => (
-              <div key={item.id} className="bg-card rounded-2xl border border-border p-4 flex gap-4 items-center">
+              <div key={item.id} className="bg-card rounded-2xl border border-indochine/40 p-4 flex gap-4 items-center">
                 <div
                   className="w-14 h-20 rounded-lg bg-foreground/5 overflow-hidden flex-shrink-0 cursor-pointer"
                   onClick={() => navigate(`/content/${item.specimenId}`)}
@@ -68,7 +64,7 @@ const Wishlist = () => {
           </div>
         )}
       </div>
-    </div>
+    </MemberFolio>
   );
 };
 

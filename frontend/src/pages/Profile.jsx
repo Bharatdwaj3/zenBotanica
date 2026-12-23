@@ -7,6 +7,7 @@ import { useTendings } from '../hooks/useTendings';
 import StatCard from '../components/StatCard';
 import TendingsSection from '../features/TendingsSection';
 import SpecimensSection from '../features/SpecimensSection';
+import MemberFolio from '../components/MemberFolio';
 
 const getProfile = (user) => user?.botanist || user?.masters || user?.apprentice || null;
 const getDisplayName = (user) => {
@@ -41,80 +42,34 @@ export default function Profile() {
   const activeTendingCount = tendingsState.tendings.filter((tending) => !tending.returnedAt).length;
   const wiltingCount = tendingsState.tendings.filter(tendingsState.isWilting).length;
 
+  const btn = (on) =>
+    `flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-colors ${
+      on ? 'bg-temptress text-peach border border-temptress' : 'border border-indochine/50 text-foreground/70 hover:border-temptress'
+    }`;
+
   return (
-    <div className="min-h-screen bg-background text-foreground pt-28 pb-20 px-6">
-      <div className="max-w-3xl mx-auto">
-        <div className="bg-card rounded-2xl border border-border shadow-lg p-8 mb-6">
-          <div className="flex items-center gap-6 mb-6">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center ring-4 ring-background font-bold text-2xl text-primary flex-shrink-0">
-              {user.avatar ? (
-                <img src={user.avatar} alt={getDisplayName(user)} className="w-full h-full rounded-full object-cover" />
-              ) : (
-                getDisplayName(user)[0]?.toUpperCase()
-              )}
-            </div>
-            <div>
-              <h1 className="font-display text-2xl tracking-wide">{getDisplayName(user)}</h1>
-              <span className="inline-block mt-1 px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-xs font-bold rounded-full capitalize">
-                {roleLabel(user.role)}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-4 border-t border-border pt-4 text-sm text-foreground/70">
-            <div className="flex items-center gap-2">
-              <Mail size={16} className="text-foreground/40" />
-              {user.email}
-            </div>
-            <div className="flex items-center gap-2">
-              <Calendar size={16} className="text-foreground/40" />
-              Joined {new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-            </div>
-            {profile && (
-              <div className="flex items-center gap-2">
-                {isMasters ? <GraduationCap size={16} className="text-foreground/40" /> : <Leaf size={16} className="text-foreground/40" />}
-                {(isMasters ? profile?.Expertise : profile?.Subjects)?.replace(/_/g, ' ')}
-              </div>
-            )}
-          </div>
-
-          {!isAdmin && !tendingsState.loading && (
-            <div className="grid grid-cols-2 gap-3 border-t border-border pt-4 mt-4">
-              <StatCard label="Active Tendings" value={activeTendingCount} />
-              <StatCard label="Wilting" value={wiltingCount} danger={wiltingCount > 0} />
-            </div>
-          )}
-        </div>
-
+    <MemberFolio
+      title={isAdmin ? 'System Ledger' : 'Tendings & Activity'}
+      subtitle={isAdmin ? 'Everything tended across the grove.' : 'Your active tendings, history and dues.'}
+      stats={!isAdmin && !tendingsState.loading ? [
+        { label: 'Active Tendings', value: activeTendingCount },
+        { label: 'Wilting', value: wiltingCount, danger: wiltingCount > 0 },
+      ] : null}
+    >
+      {isAdmin && (
         <div className="flex gap-2 mb-6">
-          {isAdmin ? (
-            <>
-              <button
-                onClick={() => setSection('tendings')}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${
-                  section === 'tendings' ? 'bg-primary text-background border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
-                }`}
-              >
-                <Leaf size={16} /> System Tendings
-              </button>
-              <button
-                onClick={() => setSection('specimens')}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${
-                  section === 'specimens' ? 'bg-primary text-background border border-primary' : 'bg-card border border-border text-foreground/60 hover:border-primary'
-                }`}
-              >
-                <Grove size={16} /> Plants
-              </button>
-            </>
-          ) : (
-            <h2 className="font-display text-lg tracking-wide">My Laerlund Activity</h2>
-          )}
+          <button onClick={() => setSection('tendings')} className={btn(section === 'tendings')}>
+            <Leaf size={16} /> System Tendings
+          </button>
+          <button onClick={() => setSection('specimens')} className={btn(section === 'specimens')}>
+            <Leaf size={16} /> Plants
+          </button>
         </div>
+      )}
 
-        {section === 'tendings' && <TendingsSection isAdmin={isAdmin} {...tendingsState} />}
+      {section === 'tendings' && <TendingsSection isAdmin={isAdmin} {...tendingsState} />}
 
-        {section === 'specimens' && isAdmin && <SpecimensSection />}
-      </div>
-    </div>
+      {section === 'specimens' && isAdmin && <SpecimensSection />}
+    </MemberFolio>
   );
 }

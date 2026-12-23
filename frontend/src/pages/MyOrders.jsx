@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Package, MapPin } from 'lucide-react';
 import { getMyOrders } from '../util/shopApi';
+import MemberFolio from '../components/MemberFolio';
+import EmptyPlate from '../components/EmptyPlate';
 
 const STEPS = ['NEW', 'PACKED', 'SHIPPED', 'DELIVERED'];
 const STEP_LABEL = { NEW: 'Order received', PACKED: 'Packed', SHIPPED: 'Shipped', DELIVERED: 'Delivered' };
@@ -29,16 +31,12 @@ const MyOrders = () => {
   }, []);
 
   return (
-    <main className="max-w-3xl mx-auto px-4 pt-28 pb-20">
-      <h1 className="font-display text-3xl tracking-wide mb-1">My orders</h1>
-      <p className="text-sm text-foreground/60 mb-8">Garden shop orders and where they are.</p>
+    <MemberFolio title="My Orders" subtitle="Garden shop orders and where they are.">
 
       {error && <p className="text-sm text-red-500 mb-4">{error}</p>}
       {orders === null && <p className="text-foreground/50">Loading...</p>}
       {orders && orders.length === 0 && (
-        <div className="content-card p-6 text-sm">
-          No orders yet. <Link to="/shop" className="text-primary font-semibold">Browse the garden shop</Link>
-        </div>
+        <EmptyPlate message="No orders in your ledger yet." cta={{ to: '/shop', label: 'Browse the garden shop' }} />
       )}
 
       <div className="space-y-4">
@@ -60,7 +58,7 @@ const MyOrders = () => {
                 </div>
                 <div className="text-right">
                   <p className="font-bold">Rs {o.amount}</p>
-                  <p className={'text-sm font-semibold ' + (paid ? 'text-secondary' : 'text-foreground/50')}>{statusText(o)}</p>
+                  <p className={'inline-block rounded-full border border-indochine/60 px-3 py-0.5 text-xs font-semibold ' + (paid ? 'text-secondary' : 'text-foreground/60')}>{statusText(o)}</p>
                 </div>
               </div>
 
@@ -88,7 +86,7 @@ const MyOrders = () => {
           );
         })}
       </div>
-    </main>
+    </MemberFolio>
   );
 };
 
