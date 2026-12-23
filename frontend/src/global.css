@@ -146,3 +146,11 @@
     transform: rotate(180deg);
   }
 }
+
+/* nam footer placard: vellum sheet with a double hairline, floating inside the Temptress frame */
+.footer-placard {
+  background-color: color-mix(in srgb, var(--color-peach) 86%, var(--color-ivory));
+  border: 1px solid color-mix(in srgb, var(--color-indochine) 55%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--color-temptress) 25%, transparent);
+  outline-offset: -8px;
+}

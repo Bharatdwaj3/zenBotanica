@@ -1,113 +1,93 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Instagram, Twitter } from 'lucide-react';
+import Vine from '../components/Vine';
+
+// Exhibition placard footer: a vellum placard floats inside the Temptress frame.
+const LINKS = [
+  { to: '/explore', label: 'Explore Plants' },
+  { to: '/shop', label: 'Garden Shop' },
+  { to: '/profile', label: 'My Profile' },
+  { to: '/wishlist', label: 'Wishlist' },
+  { to: '/my-plants', label: 'My Plants' },
+];
+
+const SOCIAL = [
+  { label: 'Twitter', Icon: Twitter },
+  { label: 'Instagram', Icon: Instagram },
+  { label: 'GitHub', Icon: Github },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-footer border-t border-border mt-auto overflow-hidden [--color-foreground:var(--color-footer-text)] [--color-primary:var(--color-footer-accent)] [--color-background:var(--color-footer)]">
-      <div className="container mx-auto px-6 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
+    <footer className="paper relative mt-auto overflow-hidden bg-footer px-4 py-10 sm:px-6 md:py-16">
+      <Vine name="side" className="pointer-events-none absolute bottom-6 left-3 hidden h-[26rem] w-auto text-burnham opacity-60 xl:block" />
+      <Vine name="side" className="pointer-events-none absolute bottom-6 right-3 hidden h-[26rem] w-auto scale-x-[-1] text-burnham opacity-60 xl:block" />
 
-          <div className="md:col-span-1">
-            <Link to="/" className="inline-block">
-              <h3 className="text-3xl tracking-wide text-foreground hover:text-primary transition-colors font-wordmark">
-                Frithgarth
-              </h3>
-            </Link>
-            <p className="mt-4 text-foreground/85 text-sm max-w-xs">
-              Your digital and walk-in grove.<br />
-              Tend, read, and extend — all in one place.
+      <div className="footer-placard relative z-10 mx-auto max-w-5xl p-8 text-burnham md:p-14">
+        <div className="text-center">
+          <Link to="/" className="inline-block">
+            <h2 className="font-wordmark text-[clamp(2.4rem,6vw,4.25rem)] font-normal leading-[1.05] tracking-[0.04em] text-indochine transition-colors hover:text-berry">
+              Frithgarth
+            </h2>
+          </Link>
+          <p className="mx-auto mt-3 max-w-md font-accent text-lg italic text-burnham/80">
+            Your digital and walk-in grove. Tend, read, and extend — all in one place.
+          </p>
+        </div>
+
+        <Vine name="break" className="mx-auto my-8 w-[min(100%,34rem)] text-cello" />
+
+        <div className="grid grid-cols-1 items-end gap-8 sm:grid-cols-[auto_1fr]">
+          <div className="flex items-center gap-4">
+            <div
+              className="folio-seal flex h-24 w-20 shrink-0 items-center justify-center rounded-b-2xl rounded-t-full bg-temptress font-wordmark text-3xl text-peach"
+              aria-hidden="true"
+            >
+              F
+            </div>
+            <p className="max-w-[9rem] font-accent text-sm italic text-indochine">
+              Trusted by apprentices &amp; masters in the garden
             </p>
           </div>
 
-          <div>
-            <h4 className="footer-heading">
-              Laerlund
-            </h4>
-            <ul className="space-y-3 text-foreground/85 text-sm">
-              <li><Link to="/explore" className="hover:text-primary transition-colors">Explore Plants</Link></li>
-              <li><Link to="/profile" className="hover:text-primary transition-colors">My Tendings</Link></li>
+          <div className="text-left tabular-nums sm:text-right">
+            <ul className="mb-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-semibold uppercase tracking-[0.14em] sm:justify-end">
+              {LINKS.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="text-burnham transition-colors hover:text-berry">{l.label}</Link>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          <div>
-            <h4 className="footer-heading">
-              Account
-            </h4>
-            <ul className="space-y-3 text-foreground/85 text-sm">
-              <li><Link to="/login" className="hover:text-primary transition-colors">Log In</Link></li>
-              <li><Link to="/signup" className="hover:text-primary transition-colors">Sign Up</Link></li>
-              <li><Link to="/profile" className="hover:text-primary transition-colors">My Profile</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="footer-heading">
-              Support
-            </h4>
-            <ul className="space-y-3 text-foreground/85 text-sm">
-              <li><Link to="/coming-soon" className="hover:text-primary transition-colors">Help Center</Link></li>
-              <li><Link to="/coming-soon" className="hover:text-primary transition-colors">Contact Us</Link></li>
-              <li><Link to="/coming-soon" className="hover:text-primary transition-colors">Community</Link></li>
-              <li className="pt-2">
-                <Link to="/coming-soon" className="hover:text-primary transition-colors">Terms of Service</Link>
-              </li>
-              <li>
-                <Link to="/coming-soon" className="hover:text-primary transition-colors">Privacy Policy</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="footer-heading">
-              Contact
-            </h4>
-            <ul className="space-y-3 text-foreground/85 text-sm">
-              <li>support@bonsai.app</li>
-              <li>+1 555 010 0123</li>
-              <li>0800-BOTANY</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="text-sm text-foreground/85">
-            <p>Frithgarth HQ, 42 Willow Garden Drive, Springfield</p>
-            <p className="mt-1">© {currentYear} Frithgarth. All rights reserved.</p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link
-              to="/coming-soon"
-              aria-label="Twitter"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-background transition-colors"
-            >
-              <Twitter size={16} strokeWidth={2} />
-            </Link>
-            <Link
-              to="/coming-soon"
-              aria-label="Instagram"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-background transition-colors"
-            >
-              <Instagram size={16} strokeWidth={2} />
-            </Link>
-            <Link
-              to="/coming-soon"
-              aria-label="GitHub"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-foreground/10 text-foreground/70 hover:bg-primary hover:text-background transition-colors"
-            >
-              <Github size={16} strokeWidth={2} />
-            </Link>
+            <div className="font-accent text-sm leading-relaxed text-burnham/80">
+              <p>support@bonsai.app</p>
+              <p>+1 555 010 0123 · 0800-BOTANY</p>
+              <p>Frithgarth HQ, 42 Willow Garden Drive, Springfield</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="select-none pointer-events-none -mt-4 md:-mt-8">
-        <p className="text-center font-black uppercase tracking-tighter text-foreground/5 leading-none text-[18vw] md:text-[14vw] whitespace-nowrap">
-          Frithgarth
-        </p>
+      <div className="relative z-10 mx-auto mt-6 flex max-w-5xl flex-col items-center justify-between gap-4 text-xs text-peach/80 md:flex-row">
+        <p>© {currentYear} Frithgarth. All rights reserved.</p>
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+          <Link to="/coming-soon" className="transition-colors hover:text-buckthorn">Terms of Service</Link>
+          <Link to="/coming-soon" className="transition-colors hover:text-buckthorn">Privacy Policy</Link>
+          <div className="flex items-center gap-2">
+            {SOCIAL.map(({ label, Icon }) => (
+              <Link
+                key={label}
+                to="/coming-soon"
+                aria-label={label}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-peach/40 text-peach/80 transition-colors hover:border-buckthorn hover:text-buckthorn"
+              >
+                <Icon size={15} strokeWidth={2} />
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   );
