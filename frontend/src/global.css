@@ -93,3 +93,16 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* nam ornament divider: original floral divider, recoloured by token through a mask.
+   Use: <div className="ornament-divider" aria-hidden="true" /> */
+.ornament-divider {
+  display: block;
+  width: min(100%, 22rem);
+  height: 2rem;
+  margin-inline: auto;
+  background-color: var(--color-indochine);
+  opacity: 0.8;
+  -webkit-mask: url("./assets/ornaments/floral-divider.svg") center / contain no-repeat;
+  mask: url("./assets/ornaments/floral-divider.svg") center / contain no-repeat;
+}
