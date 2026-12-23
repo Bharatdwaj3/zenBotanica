@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Leaf, Users } from 'lucide-react';
 import { HeroCollage } from './HeroCollage.jsx';
+import Vine from './Vine';
 
 const STACK_CONFIG = [
   { rotate: -10, translateY: 28, z: 10, widthClass: 'w-28 sm:w-32', heightClass: 'h-80 sm:h-96', marginClass: '' },
@@ -53,72 +54,78 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
   const stackSpecimens = [left, spotlightSpecimen, right];
 
   return (
-    <header className="relative min-h-screen w-full flex bg-background paper overflow-x-hidden">
-
-      <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
-        <div className="absolute top-[-10%] right-[-5%] w-[60%] h-[70%] bg-secondary/10 blur-[120px] rounded-full animate-slow-drift" />
-        <div className="absolute bottom-[-10%] left-[20%] w-[50%] h-[60%] bg-primary/8 blur-[100px] rounded-full animate-slow-drift animation-delay-500" />
-      </div>
-
+    <header className="paper relative grid min-h-[calc(100vh-5rem)] w-full grid-cols-1 overflow-x-hidden lg:grid-cols-[minmax(11rem,24%)_1fr]">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.2 }}
-        className="w-full lg:w-[35%] lg:min-w-[380px] flex flex-col justify-center px-8 lg:px-16 xl:px-24 z-20 bg-card/50 paper backdrop-blur-md border-r border-border"
+        className="hero-spine relative z-20 flex items-center justify-between gap-6 px-6 py-5 lg:flex-col lg:px-3 lg:py-8"
       >
-        <div className="inline-flex items-center gap-2 w-fit mb-8 px-4 py-1.5 rounded-full border border-border bg-peach text-xs font-semibold text-foreground">
-          <Leaf size={13} strokeWidth={2.5} className="text-primary" />
-          Your garden grove, online and in bloom
+        <div className="flex items-center gap-1" aria-hidden="true">
+          <span className="block h-3 w-3 bg-indochine" />
+          <span className="block h-3 w-3 bg-berry" />
+          <span className="block h-3 w-3 bg-burnham" />
         </div>
-
-        <h1 className="text-foreground mb-6 leading-none tracking-wide select-none text-[clamp(2.5rem,3.6vw,5rem)] font-wordmark">
-          Frithgarth
-        </h1>
-
-        <p className="text-base lg:text-lg text-foreground/60 leading-relaxed mb-10 font-light">
-          Your digital and walk-in grove, in one place. Tend physical specimens,
-          read digital care guides instantly, and
-          <span className="font-accent italic text-xl text-primary font-bold ml-1">never lose track of a due date again</span>.
-        </p>
-
-        <div className="flex flex-wrap items-center gap-4 mb-10">
-          <Link
-            to="/explore"
-            className="btn-primary hover:scale-105"
-          >
-            Explore the Laerlund
-          </Link>
-
-          <Link
-            to="/profile"
-            className="btn-outline"
-          >
-            <Leaf size={14} strokeWidth={2.5} />
-            View My Tendings
-          </Link>
-        </div>
-
-        <div className="flex items-center gap-2.5 text-xs font-medium text-foreground/40">
-          <Users size={15} strokeWidth={2} />
-          Trusted by apprentices & masters in the garden
-        </div>
+        <h1 className="hero-wordmark select-none font-wordmark uppercase text-temptress">Frithgarth</h1>
+        <div className="hidden h-3 lg:block" aria-hidden="true" />
       </motion.div>
 
-      <div className="hidden lg:flex flex-1 relative bg-willow paper items-center justify-center px-12 xl:px-20 py-16 min-h-[36rem]">
-        <div className="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[length:24px_24px] pointer-events-none" />
+      <div className="hero-stage relative flex flex-col px-6 py-12 text-peach lg:flex-row lg:items-center lg:px-12 xl:px-16">
+        <div className="pointer-events-none absolute inset-4 z-0 border border-indochine/50" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-6 z-0 border border-indochine/25" aria-hidden="true" />
 
-        <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />
+        <Vine name="side" className="pointer-events-none absolute bottom-8 left-0 z-30 hidden h-[32rem] w-auto -translate-x-1/2 text-indochine lg:block" />
 
-        {spotlightSpecimen && (
-          <div className="relative flex items-end z-10">
-            {stackSpecimens.map((specimen, i) =>
-              specimen ? <SpineCover key={specimen?.id || i} specimen={specimen} config={STACK_CONFIG[i]} /> : null
-            )}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="relative z-20 max-w-md lg:w-[40%] lg:max-w-none lg:pr-10"
+        >
+          <p className="mb-5 font-accent text-xl italic text-peach">One grove card, every format.</p>
 
-            {left && <FloatingTitleCard specimen={left} position="top-6 -left-24" delay={0.9} />}
-            {right && <FloatingTitleCard specimen={right} position="top-16 -right-24" delay={1.05} />}
+          <p className="mb-10 text-base font-light leading-relaxed text-peach/80 lg:text-lg">
+            Your digital and walk-in grove, in one place. Tend physical specimens,
+            read digital care guides instantly, and
+            <span className="ml-1 font-accent text-xl font-bold italic text-buckthorn">never lose track of a due date again</span>.
+          </p>
+
+          <div className="mb-10 flex flex-wrap items-center gap-4">
+            <Link
+              to="/explore"
+              className="border border-buckthorn px-6 py-2.5 text-sm font-semibold tracking-wide text-buckthorn transition-colors hover:bg-buckthorn hover:text-burnham"
+            >
+              Explore the Laerlund
+            </Link>
+            <Link
+              to="/profile"
+              className="inline-flex items-center gap-2 px-2 py-2.5 text-sm font-semibold text-peach/85 underline-offset-4 transition-colors hover:text-buckthorn hover:underline"
+            >
+              <Leaf size={14} strokeWidth={2.5} />
+              View My Tendings
+            </Link>
           </div>
-        )}
+
+          <div className="flex items-center gap-2.5 text-xs font-medium text-peach/60">
+            <Users size={15} strokeWidth={2} />
+            Trusted by apprentices & masters in the garden
+          </div>
+        </motion.div>
+
+        <div className="relative z-10 hidden min-h-[34rem] flex-1 items-center justify-center lg:flex">
+          <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />
+
+          {spotlightSpecimen && (
+            <div className="relative z-10 flex items-end">
+              {stackSpecimens.map((specimen, i) =>
+                specimen ? <SpineCover key={specimen?.id || i} specimen={specimen} config={STACK_CONFIG[i]} /> : null
+              )}
+
+              {left && <FloatingTitleCard specimen={left} position="top-6 -left-24" delay={0.9} />}
+              {right && <FloatingTitleCard specimen={right} position="top-16 -right-24" delay={1.05} />}
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

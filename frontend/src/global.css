@@ -124,3 +124,25 @@
   outline: 1px solid color-mix(in srgb, var(--color-indochine) 60%, transparent);
   outline-offset: 3px;
 }
+
+/* nam hero: peach spine with vertical wordmark, burnham stage (poster layout) */
+.hero-spine {
+  background-color: color-mix(in srgb, var(--color-peach) 82%, var(--color-ivory));
+  border-bottom: 1px solid color-mix(in srgb, var(--color-indochine) 45%, transparent);
+}
+.hero-wordmark {
+  font-size: clamp(2.25rem, 9vw, 3.25rem);
+  line-height: 0.9;
+  letter-spacing: 0.08em;
+}
+.hero-stage {
+  background: radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--color-rainforest) 28%, var(--color-burnham)), var(--color-burnham) 72%);
+}
+@media (min-width: 1024px) {
+  .hero-spine { border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--color-indochine) 45%, transparent); }
+  .hero-wordmark {
+    font-size: clamp(2.6rem, min(6.5vw, 9vh), 5.5rem);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
