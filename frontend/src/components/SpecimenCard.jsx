@@ -51,11 +51,11 @@ const SpecimenCard = ({ specimen, index = 0, showAdminActions = false, onDeleted
       className="content-card group cursor-pointer flex flex-col h-full"
       onClick={() => navigate(`/content/${specimen.id}`)}
     >
-      <div className="relative aspect-[3/4] bg-foreground/5 overflow-hidden rounded-t-[4.5rem] rounded-b-md flex-shrink-0">
+      <div className="relative aspect-[3/4] bg-peach/60 overflow-hidden rounded-t-[4.5rem] rounded-b-md flex-shrink-0">
         {specimen.coverUrl ? (
           <img
             src={specimen.coverUrl}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
             alt={specimen.title}
           />
         ) : (

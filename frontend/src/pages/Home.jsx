@@ -20,8 +20,12 @@ export default function Home() {
       })
       .catch(() => setTrending([]));
     getFeatured().then((res) => setFeatured(res.data)).catch(() => setFeatured([]));
-    getNewArrivals(6).then((res) => setNewArrivals(res.data)).catch(() => setNewArrivals([]));
+    getNewArrivals(12).then((res) => setNewArrivals(res.data)).catch(() => setNewArrivals([]));
   }, []);
+
+  // New Arrivals never repeats a plant already shown in Trending
+  const trendingIds = new Set(trending.map((s) => s.id));
+  const freshArrivals = newArrivals.filter((s) => !trendingIds.has(s.id)).slice(0, 6);
 
   // up to 8 plants with photos, newest first, no repeats: the hero collage
   const collage = [...newArrivals, ...trending, ...featured]
@@ -43,7 +47,7 @@ export default function Home() {
       <div className="mx-auto max-w-7xl px-6 lg:px-12 pb-24 space-y-4">
         <SimilarSpecimensRow title="Trending This Week" specimens={trending} emptyMessage="No trending specimens yet — check back once a few tendings come in." />
         <SimilarSpecimensRow title="Featured" specimens={featured} />
-        <SimilarSpecimensRow title="New Arrivals" specimens={newArrivals} />
+        {freshArrivals.length >= 3 && <SimilarSpecimensRow title="New Arrivals" specimens={freshArrivals} />}
       </div>
 
       <Footer />

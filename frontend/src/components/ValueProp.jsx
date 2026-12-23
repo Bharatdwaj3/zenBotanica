@@ -27,15 +27,15 @@ export const ValueProp = () => (
       We&apos;ll even remind you before something&apos;s due.
     </p>
 
-    <div className="ornament-rule max-w-xs mx-auto mb-12 [--color-background:var(--color-cello)]" aria-hidden="true" />
+    <div className="ornament-divider mb-12" style={{ backgroundColor: 'var(--color-buckthorn)' }} aria-hidden="true" />
 
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
       {STEPS.map((step) => (
         <div
           key={step.number}
-          className="bg-card p-8 rounded-[1.75rem] border border-accent/40 space-y-3 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
+          className="hiw-card p-8 rounded-[1.75rem] border border-accent/55 space-y-3 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-indochine bg-peach text-xs font-black text-primary">{step.number}</span>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-indochine bg-peach text-xs font-black tabular-nums text-primary">{step.number}</span>
           <h4 className="font-display text-xl tracking-wide text-foreground">{step.title}</h4>
           <p className="text-sm text-foreground/70 leading-relaxed">{step.description}</p>
         </div>

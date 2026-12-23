@@ -106,3 +106,8 @@
   -webkit-mask: url("./assets/ornaments/floral-divider.svg") center / contain no-repeat;
   mask: url("./assets/ornaments/floral-divider.svg") center / contain no-repeat;
 }
+
+/* nam hiw card: How It Works cards, peach softened toward lavender so they sit printed on the Cello band */
+.hiw-card {
+  background-color: color-mix(in srgb, var(--color-peach) 82%, var(--color-lavender) 18%);
+}

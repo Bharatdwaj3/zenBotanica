@@ -23,7 +23,7 @@ export const HeroCollage = ({ specimens = [], dimmed = false }) => {
 
   return (
     <div className={`absolute inset-0 p-8 xl:p-12 transition-opacity duration-500 ${dimmed ? 'opacity-25' : 'opacity-100'}`}>
-      <div className={mosaic ? 'grid h-full grid-cols-4 grid-rows-6 gap-3 rounded-[2rem] border border-accent/50 p-3' : 'grid h-full grid-cols-3 auto-rows-fr gap-3 rounded-[2rem] border border-accent/50 p-3'}>
+      <div className={mosaic ? 'grid h-full grid-cols-4 grid-rows-6 gap-3 rounded-[2rem] border border-accent/50 outline outline-1 -outline-offset-4 outline-cello/35 p-3' : 'grid h-full grid-cols-3 auto-rows-fr gap-3 rounded-[2rem] border border-accent/50 outline outline-1 -outline-offset-4 outline-cello/35 p-3'}>
         {photos.map((s, i) => (
           <motion.div
             key={s.id}
@@ -34,13 +34,13 @@ export const HeroCollage = ({ specimens = [], dimmed = false }) => {
           >
             <Link
               to={`/content/${s.id}`}
-              className="group relative block h-full w-full overflow-hidden rounded-2xl border border-accent/70 shadow-md"
+              className={`group relative block h-full w-full overflow-hidden bg-peach/60 ${mosaic && i === 2 ? 'rounded-t-full rounded-b-xl' : 'rounded-2xl'} border border-accent/70 shadow-md`}
             >
               <img
                 src={s.coverUrl}
                 alt={s.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-8 text-xs font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 {s.title}
