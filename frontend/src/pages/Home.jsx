@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Footer } from "../layout/index";
 import { Hero } from "../components/Hero";
 import { ValueProp } from "../components/ValueProp";
-import Vine from "../components/Vine";
 import Flourish from "../components/Flourish";
 import SimilarSpecimensRow from "../components/SimilarSpecimensRow";
 import { getTrending, getFeatured, getNewArrivals } from "../util/groveApi";
@@ -46,7 +45,7 @@ export default function Home() {
         <ValueProp />
       </section>
 
-      <Vine name="break" className="mx-auto my-12 w-[min(100%,28rem)] text-indochine" />
+      <Flourish name="garland" className="pointer-events-none mx-auto my-10 w-[min(80%,22rem)] text-indochine" opacity={0.85} />
 
       <div className="relative isolate mx-auto max-w-7xl px-6 lg:px-12 pb-24 space-y-4">
         <Flourish name="curve" className="pointer-events-none absolute left-0 top-0 -z-10 hidden w-40 text-indochine xl:block" opacity={0.14} />

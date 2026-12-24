@@ -1,3 +1,5 @@
+import Flourish from './Flourish';
+
 const STEPS = [
   {
     number: '01',
@@ -27,7 +29,7 @@ export const ValueProp = () => (
       We&apos;ll even remind you before something&apos;s due.
     </p>
 
-    <div className="ornament-divider mb-12" style={{ backgroundColor: 'var(--color-buckthorn)' }} aria-hidden="true" />
+    <Flourish name="garland" flipX className="pointer-events-none mx-auto mb-10 w-[min(70%,18rem)] text-buckthorn" opacity={0.9} />
 
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
       {STEPS.map((step) => (
