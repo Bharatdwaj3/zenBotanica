@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Leaf, Users } from 'lucide-react';
 import { HeroCollage } from './HeroCollage.jsx';
 import Vine from './Vine';
+import Flourish from './Flourish';
 
 const STACK_CONFIG = [
   { rotate: -10, translateY: 28, z: 10, widthClass: 'w-28 sm:w-32', heightClass: 'h-80 sm:h-96', marginClass: '' },
@@ -74,7 +75,8 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
         <div className="pointer-events-none absolute inset-4 z-0 border border-indochine/50" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-6 z-0 border border-indochine/25" aria-hidden="true" />
 
-        <Vine name="side" className="pointer-events-none absolute bottom-8 left-0 z-30 hidden h-[32rem] w-auto -translate-x-1/2 text-indochine lg:block" />
+        <Flourish name="vine" className="pointer-events-none absolute left-0 top-0 z-30 hidden w-64 -translate-x-1/4 text-indochine lg:block" opacity={0.9} />
+        <Flourish name="corner" flipX className="pointer-events-none absolute right-6 top-6 z-0 hidden w-36 text-indochine lg:block" opacity={0.35} />
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

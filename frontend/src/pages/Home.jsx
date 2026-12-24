@@ -3,6 +3,7 @@ import { Footer } from "../layout/index";
 import { Hero } from "../components/Hero";
 import { ValueProp } from "../components/ValueProp";
 import Vine from "../components/Vine";
+import Flourish from "../components/Flourish";
 import SimilarSpecimensRow from "../components/SimilarSpecimensRow";
 import { getTrending, getFeatured, getNewArrivals } from "../util/groveApi";
 
@@ -38,14 +39,18 @@ export default function Home() {
       <div className="pt-20">
         <Hero spotlightSpecimen={featured[0]} floatingSpecimens={featured.slice(1, 4)} collageSpecimens={collage} />
       </div>
-      <section className="relative py-24 px-6 lg:px-24 bg-cello">
+      <section className="relative overflow-hidden py-24 px-6 lg:px-24 bg-cello">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+        <Flourish name="corner" className="pointer-events-none absolute left-4 top-4 hidden w-32 text-peach md:block" opacity={0.22} />
+        <Flourish name="corner" flipX flipY className="pointer-events-none absolute bottom-4 right-4 hidden w-32 text-peach md:block" opacity={0.22} />
         <ValueProp />
       </section>
 
       <Vine name="break" className="mx-auto my-12 w-[min(100%,28rem)] text-indochine" />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-12 pb-24 space-y-4">
+      <div className="relative isolate mx-auto max-w-7xl px-6 lg:px-12 pb-24 space-y-4">
+        <Flourish name="curve" className="pointer-events-none absolute left-0 top-0 -z-10 hidden w-40 text-indochine xl:block" opacity={0.14} />
+        <Flourish name="curve" flipX className="pointer-events-none absolute right-0 top-0 -z-10 hidden w-40 text-indochine xl:block" opacity={0.14} />
         <SimilarSpecimensRow title="Trending This Week" specimens={trending} emptyMessage="No trending specimens yet — check back once a few tendings come in." />
         <SimilarSpecimensRow title="Featured" specimens={featured} />
         {freshArrivals.length >= 3 && <SimilarSpecimensRow title="New Arrivals" specimens={freshArrivals} />}

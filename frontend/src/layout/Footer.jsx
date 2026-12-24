@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Instagram, Twitter } from 'lucide-react';
 import Vine from '../components/Vine';
+import Flourish from '../components/Flourish';
 
 // Exhibition placard footer: a vellum placard floats inside the Temptress frame.
 const LINKS = [
@@ -23,10 +24,12 @@ const Footer = () => {
 
   return (
     <footer className="paper relative mt-auto overflow-hidden bg-footer px-4 py-10 sm:px-6 md:py-16">
-      <Vine name="side" className="pointer-events-none absolute bottom-6 left-3 hidden h-[26rem] w-auto text-burnham opacity-60 xl:block" />
-      <Vine name="side" className="pointer-events-none absolute bottom-6 right-3 hidden h-[26rem] w-auto scale-x-[-1] text-burnham opacity-60 xl:block" />
+      <Flourish name="vine" className="pointer-events-none absolute left-3 top-0 hidden w-44 text-burnham xl:block" opacity={0.5} />
+      <Flourish name="vine" flipX className="pointer-events-none absolute right-3 top-0 hidden w-44 text-burnham xl:block" opacity={0.5} />
 
       <div className="footer-placard relative z-10 mx-auto max-w-5xl p-8 text-burnham md:p-14">
+        <Flourish name="corner" className="pointer-events-none absolute left-2 top-2 hidden w-20 text-indochine md:block" opacity={0.4} />
+        <Flourish name="corner" flipX className="pointer-events-none absolute right-2 top-2 hidden w-20 text-indochine md:block" opacity={0.4} />
         <div className="text-center">
           <Link to="/" className="inline-block">
             <h2 className="font-wordmark text-[clamp(2.4rem,6vw,4.25rem)] font-normal leading-[1.05] tracking-[0.04em] text-indochine transition-colors hover:text-berry">
