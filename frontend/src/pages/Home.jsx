@@ -3,6 +3,7 @@ import { Footer } from "../layout/index";
 import { Hero } from "../components/Hero";
 import { ValueProp } from "../components/ValueProp";
 import Flourish from "../components/Flourish";
+import Seam from "../components/Seam";
 import SimilarSpecimensRow from "../components/SimilarSpecimensRow";
 import { getTrending, getFeatured, getNewArrivals } from "../util/groveApi";
 
@@ -45,9 +46,9 @@ export default function Home() {
         <ValueProp />
       </section>
 
-      <Flourish name="garland" className="pointer-events-none mx-auto my-10 w-[min(80%,22rem)] text-indochine" opacity={0.85} />
+      <Seam from="cello" to="background" />
 
-      <div className="relative isolate mx-auto max-w-7xl px-6 lg:px-12 pb-24 space-y-4">
+      <div className="relative isolate mx-auto max-w-7xl px-6 lg:px-12 pt-16 pb-24 space-y-4">
         <Flourish name="curve" className="pointer-events-none absolute left-0 top-0 -z-10 hidden w-40 text-indochine xl:block" opacity={0.14} />
         <Flourish name="curve" flipX className="pointer-events-none absolute right-0 top-0 -z-10 hidden w-40 text-indochine xl:block" opacity={0.14} />
         <SimilarSpecimensRow title="Trending This Week" specimens={trending} emptyMessage="No trending specimens yet — check back once a few tendings come in." />

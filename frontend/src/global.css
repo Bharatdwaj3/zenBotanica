@@ -204,3 +204,13 @@
   backdrop-filter: blur(5px);
   border: 1px solid color-mix(in srgb, var(--color-peach) 22%, transparent);
 }
+
+/* nam seam: two-colour feather that straddles a band boundary (the mix of both colours at the join, easing to transparent either side) */
+.seam {
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    color-mix(in srgb, var(--seam-a) 50%, var(--seam-b)) 50%,
+    transparent 100%
+  );
+}
