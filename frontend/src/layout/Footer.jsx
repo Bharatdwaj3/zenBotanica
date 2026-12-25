@@ -29,6 +29,8 @@ const Footer = () => {
             <ul className="space-y-3 text-foreground/85 text-sm">
               <li><Link to="/explore" className="hover:text-primary transition-colors">Explore Plants</Link></li>
               <li><Link to="/profile" className="hover:text-primary transition-colors">My Tendings</Link></li>
+              <li><Link to="/shop" className="hover:text-primary transition-colors">Garden Shop</Link></li>
+              <li><Link to="/my-plants" className="hover:text-primary transition-colors">My Plants</Link></li>
             </ul>
           </div>
 
@@ -40,6 +42,7 @@ const Footer = () => {
               <li><Link to="/login" className="hover:text-primary transition-colors">Log In</Link></li>
               <li><Link to="/signup" className="hover:text-primary transition-colors">Sign Up</Link></li>
               <li><Link to="/profile" className="hover:text-primary transition-colors">My Profile</Link></li>
+              <li><Link to="/wishlist" className="hover:text-primary transition-colors">Wishlist</Link></li>
             </ul>
           </div>
 
@@ -72,7 +75,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div className="mt-12 pt-8 border-t border-peach/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="text-sm text-foreground/85">
             <p>Frithgarth HQ, 42 Willow Garden Drive, Springfield</p>
             <p className="mt-1">© {currentYear} Frithgarth. All rights reserved.</p>
