@@ -154,3 +154,15 @@
   outline: 1px solid color-mix(in srgb, var(--color-temptress) 25%, transparent);
   outline-offset: -8px;
 }
+
+/* nam footer bark: ivory fade (matches the page above) -> bark texture -> reddish wash at the end */
+.footer-bark {
+  background-color: var(--color-temptress);
+  background-image:
+    linear-gradient(to bottom, var(--color-ivory) 0, color-mix(in srgb, var(--color-ivory) 70%, transparent) 3.5rem, transparent 8rem),
+    linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--color-temptress) 55%, transparent) 68%, color-mix(in srgb, var(--color-berry) 66%, transparent) 100%),
+    url('./assets/textures/bark-footer.jpg');
+  background-size: auto, auto, cover;
+  background-position: center, center, center top;
+  background-repeat: no-repeat;
+}

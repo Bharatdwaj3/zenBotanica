@@ -6,8 +6,8 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-footer border-t border-border mt-auto overflow-hidden [--color-foreground:var(--color-footer-text)] [--color-primary:var(--color-footer-accent)] [--color-background:var(--color-footer)]">
-      <div className="container mx-auto px-6 py-12 md:py-16">
+    <footer className="footer-bark mt-auto overflow-hidden [--color-foreground:var(--color-footer-text)] [--color-primary:var(--color-footer-accent)] [--color-background:var(--color-footer)]">
+      <div className="container mx-auto px-6 pt-32 pb-12 md:pt-40 md:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
 
           <div className="md:col-span-1">
