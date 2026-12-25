@@ -1,13 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Instagram, Twitter } from 'lucide-react';
+import Flourish from '../components/Flourish';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="footer-bark mt-auto overflow-hidden [--color-foreground:var(--color-footer-text)] [--color-primary:var(--color-footer-accent)] [--color-background:var(--color-footer)]">
-      <div className="container mx-auto px-6 pt-32 pb-12 md:pt-40 md:pb-16">
+      <Flourish name="garland" className="pointer-events-none absolute left-1/2 top-4 w-40 -translate-x-1/2 text-indochine" opacity={0.9} />
+      <div className="container mx-auto px-6 pt-28 pb-12 md:pt-32 md:pb-16">
         <div className="footer-plate grid grid-cols-1 md:grid-cols-5 gap-10 p-6 md:p-10">
 
           <div className="md:col-span-1">

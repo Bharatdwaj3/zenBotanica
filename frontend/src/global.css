@@ -184,14 +184,17 @@
     radial-gradient(ellipse 46% 62% at 0% 0%, #000 0, transparent 100%),
     radial-gradient(ellipse 46% 62% at 100% 100%, #000 0, transparent 100%);
 }
+/* footer-seam: crisp double Indochine hairline across the top edge (replaces the pale ivory fade) */
 .footer-bark::after {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 8rem;
+  height: 6px;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, var(--color-ivory) 0, color-mix(in srgb, var(--color-ivory) 70%, transparent) 3.5rem, transparent 100%);
+  background:
+    linear-gradient(var(--color-indochine), var(--color-indochine)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--color-indochine), var(--color-indochine)) 0 5px / 100% 1px no-repeat;
 }
 
 /* nam footer plate: translucent backing behind the link columns so the copy never sits straight on the ridges */
