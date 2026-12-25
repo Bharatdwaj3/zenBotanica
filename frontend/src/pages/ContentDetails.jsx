@@ -9,6 +9,7 @@ import { getSpecimen, getSimilarSpecimens } from '../util/groveApi';
 import { tendSpecimen as tendSpecimenRequest } from '../util/tendingApi';
 import { addSpecimenToWishlist, removeSpecimenFromWishlist, fetchWishlist } from '../store/wishlistSlice';
 import SimilarSpecimensRow from '../components/SimilarSpecimensRow';
+import Plate from '../components/Plate';
 
 const ContentDetails = () => {
   const { id } = useParams();
@@ -95,78 +96,99 @@ const ContentDetails = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-28 pb-20 px-6">
-      <div className="max-w-4xl mx-auto">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-foreground/60 hover:text-foreground mb-8 transition-colors">
+      <div className="mx-auto max-w-6xl">
+        <button onClick={() => navigate(-1)} className="mb-6 flex items-center gap-2 text-foreground/60 transition-colors hover:text-foreground">
           <ArrowLeft size={20} /> Back to the Flora
         </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-          <div className="md:col-span-4">
-            <div className="aspect-[2/3] rounded-2xl overflow-hidden border border-border shadow-2xl bg-card">
-              {specimen.coverUrl ? (
-                <img src={specimen.coverUrl} alt={specimen.title} className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <Leaf size={64} className="text-foreground/10" />
+        <header className="mb-8 flex flex-col gap-4 border-b border-indochine/40 pb-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-foreground/55">Specimen plate</p>
+            <h1 className="mt-1 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl">{specimen.title}</h1>
+          </div>
+          <div className="flex items-start gap-4 md:max-w-xs md:text-right">
+            <p className="font-accent text-lg italic leading-snug text-foreground/70">
+              {specimen.cultivator}
+              <span className="mt-1 flex items-center gap-2 text-base md:justify-end">
+                <Building2 size={16} />
+                {specimen.nursery}
+              </span>
+            </p>
+            <button onClick={handleToggleWishlist} aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'} className="shrink-0 rounded-xl border border-indochine/40 p-2 transition-all hover:bg-foreground/5">
+              <Heart size={22} className={inWishlist ? 'fill-primary text-primary' : 'text-foreground/60'} />
+            </button>
+          </div>
+        </header>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="space-y-6 md:col-span-5 lg:col-span-4">
+            <Plate className="p-3">
+              <div className="relative aspect-[2/3] overflow-hidden rounded-b-md rounded-t-[7rem] bg-peach/60">
+                {specimen.coverUrl ? (
+                  <img src={specimen.coverUrl} alt={specimen.title} className="h-full w-full object-cover mix-blend-multiply" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <Leaf size={64} className="text-foreground/15" />
+                  </div>
+                )}
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-temptress/90 px-4 py-2 font-display text-[0.7rem] font-bold uppercase tracking-[0.2em] text-ivory">
+                  <span className="inline-flex items-center gap-1"><Hash size={12} />{specimen.accessionNumber}</span>
+                  <span>Accession</span>
                 </div>
-              )}
-            </div>
+              </div>
+            </Plate>
+
+            <Plate className="p-5">
+              <p className="mb-4 flex items-center gap-2 text-sm text-foreground/70">
+                <Copy size={16} />
+                {specimen.availableStock} of {specimen.totalStock} copies available
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {isAdmin ? (
+                  <button onClick={() => navigate(`/staff/new?edit=${id}`)} className="btn-primary">
+                    Edit Plant
+                  </button>
+                ) : (
+                  <button onClick={handleTend} disabled={tending || specimen.availableStock === 0} className="btn-primary disabled:opacity-50">
+                    {tending ? 'Tending...' : 'Tend Plant'}
+                  </button>
+                )}
+
+                {specimen.pdfUrl && (
+                  <button onClick={() => navigate(`/read/${id}`)} className="btn-outline">
+                    <FileText size={20} /> Read Now
+                  </button>
+                )}
+              </div>
+              {tendMessage && <p className={`mt-4 text-sm font-medium ${tendMessage.includes('success') ? 'text-rainforest' : 'text-berry'}`}>{tendMessage}</p>}
+            </Plate>
           </div>
 
-          <div className="md:col-span-8 flex flex-col">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <h1 className="text-4xl font-black tracking-tight">{specimen.title}</h1>
-              <button onClick={handleToggleWishlist} aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'} className="shrink-0 p-2 rounded-xl border border-border hover:bg-foreground/5 transition-all">
-                <Heart size={22} className={inWishlist ? 'fill-primary text-primary' : 'text-foreground/60'} />
-              </button>
-            </div>
-            <p className="text-xl text-foreground/60 mb-6 font-medium">{specimen.cultivator}</p>
-
-            <div className="grid grid-cols-2 gap-6 mb-8">
-              <div className="space-y-4 text-foreground/70">
-                <div className="flex items-center gap-3"><Building2 size={18} /><span>{specimen.nursery}</span></div>
-                <div className="flex items-center gap-3"><Hash size={18} /><span>Accession #: {specimen.accessionNumber}</span></div>
-              </div>
-              <div className="space-y-4 text-foreground/70">
-                <div className="flex items-center gap-3"><Tag size={18} />
-                  <div className="flex flex-wrap gap-1">
-                    {specimen.kind.map(g => <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{g.replace('_', ' ')}</span>)}
+          <div className="space-y-6 md:col-span-7 lg:col-span-8">
+            {(specimen.description || (specimen.kind || []).length > 0) && (
+              <Plate className="p-6 md:p-8">
+                {(specimen.kind || []).length > 0 && (
+                  <div className="mb-4 flex flex-wrap items-center gap-2">
+                    <Tag size={16} className="text-foreground/55" />
+                    {specimen.kind.map((g) => (
+                      <span key={g} className="rounded-full bg-temptress px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">{g.replace('_', ' ')}</span>
+                    ))}
                   </div>
-                </div>
-                <div className="flex items-center gap-3"><Copy size={18} /><span>{specimen.availableStock} of {specimen.totalStock} copies available</span></div>
-              </div>
-            </div>
-
-            {specimen.description && (
-              <p className="text-foreground/70 leading-relaxed mb-8">{specimen.description}</p>
+                )}
+                {specimen.description && <p className="leading-relaxed text-foreground/75">{specimen.description}</p>}
+              </Plate>
             )}
-
-            <BotanicalFacts specimenId={specimen.id} />
-            <GrowItYourself specimenId={specimen.id} />
-            <FosterPlant specimen={specimen} />
-
-            <div className="flex flex-wrap gap-4 mt-auto pt-8 border-t border-border">
-              {isAdmin ? (
-                <button onClick={() => navigate(`/staff/new?edit=${id}`)} className="btn-primary">
-                  Edit Plant
-                </button>
-              ) : (
-                <button onClick={handleTend} disabled={tending || specimen.availableStock === 0} className="btn-primary disabled:opacity-50">
-                  {tending ? 'Tending...' : 'Tend Plant'}
-                </button>
-              )}
-
-              {specimen.pdfUrl && (
-                <button onClick={() => navigate(`/read/${id}`)} className="btn-outline">
-                  <FileText size={20} /> Read Now
-                </button>
-              )}
-            </div>
-            {tendMessage && <p className={`mt-4 text-sm font-medium ${tendMessage.includes('success') ? 'text-green-500' : 'text-red-500'}`}>{tendMessage}</p>}
+            <Plate className="p-6 md:p-8"><BotanicalFacts specimenId={specimen.id} /></Plate>
+            <Plate className="p-6 md:p-8"><GrowItYourself specimenId={specimen.id} /></Plate>
           </div>
         </div>
-        <SimilarSpecimensRow title="More from this cultivator" specimens={similarByCultivator} />
-        <SimilarSpecimensRow title="More in this category" specimens={similarByKind} />
+
+        <Plate ledger className="mt-6 p-6 md:p-8"><FosterPlant specimen={specimen} /></Plate>
+
+        <div className="mt-10 space-y-2">
+          <SimilarSpecimensRow title="More from this cultivator" specimens={similarByCultivator} />
+          <SimilarSpecimensRow title="More in this category" specimens={similarByKind} />
+        </div>
       </div>
     </div>
   );

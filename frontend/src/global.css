@@ -214,3 +214,18 @@
     transparent 100%
   );
 }
+
+/* nam plates: vellum tiles for the folio-style detail pages */
+.plate {
+  background-color: color-mix(in srgb, var(--color-peach) 30%, var(--color-ivory));
+  border: 1px solid color-mix(in srgb, var(--color-indochine) 45%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--color-indochine) 16%, transparent);
+  outline-offset: -6px;
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--color-burnham) 45%, transparent);
+}
+.plate:empty { display: none; }
+.plate-ledger {
+  background-color: color-mix(in srgb, var(--color-peach) 52%, var(--color-ivory));
+  box-shadow: inset 0 2px 8px -3px color-mix(in srgb, var(--color-burnham) 38%, transparent);
+}
