@@ -48,6 +48,9 @@ const getBotanyFacts = async (req: Request<{ id: string }>, res: Response): Prom
       family: matched ? gbif.family ?? null : null,
       genus: matched ? gbif.genus ?? null : null,
       order: matched ? gbif.order ?? null : null,
+      kingdom: matched ? gbif.kingdom ?? null : null,
+      phylum: matched ? gbif.phylum ?? null : null,
+      class: matched ? gbif.class ?? null : null,
       description: wiki ? wiki.extract : null,
       sources,
     };

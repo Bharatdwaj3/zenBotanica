@@ -18,28 +18,35 @@ const BotanicalFacts = ({ specimenId }) => {
 
   if (!facts || !facts.available) return null;
 
-  const rows = [
+  // taxonomic descent, widest to narrowest; the last step is the plant's own name (its rank decides the label)
+  const rank = facts.rank ? facts.rank.toLowerCase() : 'name';
+  const steps = [
+    ['Kingdom', facts.kingdom],
+    ['Phylum', facts.phylum],
+    ['Class', facts.class],
+    ['Order', facts.order],
     ['Family', facts.family],
     ['Genus', facts.genus],
-    ['Order', facts.order],
-    ['Rank', facts.rank && facts.rank.toLowerCase()],
-  ].filter(([, value]) => value);
+    [rank, facts.scientificName],
+  ].filter(([, value], i, all) => value && (i === 0 || value !== all[i - 1][1]));
 
   return (
     <section className="mb-8 rounded-2xl border border-border bg-card p-5">
       <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
         <Leaf size={16} /> Botanical facts
       </h2>
-      {facts.scientificName && <p className="italic text-lg mb-3">{facts.scientificName}</p>}
-      {rows.length > 0 && (
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-foreground/70 mb-3">
-          {rows.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-foreground/50">{label}</dt>
-              <dd className="font-medium capitalize">{value}</dd>
-            </div>
+      {steps.length > 0 && (
+        <ol className="mb-4 flex flex-wrap items-end gap-y-4">
+          {steps.map(([label, value], i) => (
+            <li key={label} className="flex items-end">
+              {i > 0 && <span aria-hidden="true" className="mx-3 pb-0.5 text-indochine/70">&rsaquo;</span>}
+              <span>
+                <span className="block font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50">{label}</span>
+                <span className={i === steps.length - 1 ? 'block font-accent text-lg italic' : 'block font-medium capitalize'}>{value}</span>
+              </span>
+            </li>
           ))}
-        </dl>
+        </ol>
       )}
       {facts.description && <p className="text-foreground/70 leading-relaxed mb-3">{facts.description}</p>}
       {facts.sources && facts.sources.length > 0 && (
