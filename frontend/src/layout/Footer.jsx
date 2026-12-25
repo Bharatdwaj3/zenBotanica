@@ -8,7 +8,7 @@ const Footer = () => {
   return (
     <footer className="footer-bark mt-auto overflow-hidden [--color-foreground:var(--color-footer-text)] [--color-primary:var(--color-footer-accent)] [--color-background:var(--color-footer)]">
       <div className="container mx-auto px-6 pt-32 pb-12 md:pt-40 md:pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
+        <div className="footer-plate grid grid-cols-1 md:grid-cols-5 gap-10 p-6 md:p-10">
 
           <div className="md:col-span-1">
             <Link to="/" className="inline-block">
@@ -104,11 +104,6 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="select-none pointer-events-none -mt-4 md:-mt-8">
-        <p className="text-center font-black uppercase tracking-tighter text-foreground/5 leading-none text-[18vw] md:text-[14vw] whitespace-nowrap">
-          Frithgarth
-        </p>
-      </div>
     </footer>
   );
 };

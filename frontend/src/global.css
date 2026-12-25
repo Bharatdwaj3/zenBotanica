@@ -155,14 +155,24 @@
   outline-offset: -8px;
 }
 
-/* nam footer bark: ivory fade (matches the page above) -> bark texture -> reddish wash at the end */
+/* nam footer bark: ivory fade (matches the page above) -> dark scrim over the bark (multiply, grain returns toward the bottom edge) -> reddish wash */
 .footer-bark {
   background-color: var(--color-temptress);
   background-image:
     linear-gradient(to bottom, var(--color-ivory) 0, color-mix(in srgb, var(--color-ivory) 70%, transparent) 3.5rem, transparent 8rem),
-    linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--color-temptress) 55%, transparent) 68%, color-mix(in srgb, var(--color-berry) 66%, transparent) 100%),
+    linear-gradient(to bottom, transparent 40%, color-mix(in srgb, var(--color-berry) 40%, transparent) 100%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-burnham) 72%, transparent) 0, color-mix(in srgb, var(--color-temptress) 78%, transparent) 55%, color-mix(in srgb, var(--color-temptress) 34%, transparent) 100%),
     url('./assets/textures/bark-footer.jpg');
-  background-size: auto, auto, cover;
-  background-position: center, center, center top;
+  background-size: auto, auto, auto, cover;
+  background-position: center, center, center, center top;
   background-repeat: no-repeat;
+  background-blend-mode: normal, normal, normal, multiply;
+}
+
+/* nam footer plate: translucent backing behind the link columns so the copy never sits straight on the ridges */
+.footer-plate {
+  background-color: color-mix(in srgb, var(--color-temptress) 58%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  border: 1px solid color-mix(in srgb, var(--color-peach) 22%, transparent);
 }
