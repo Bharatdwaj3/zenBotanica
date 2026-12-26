@@ -10,6 +10,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import {Login, Signup} from "./auth/index";
 import {Navbar} from "./components/index";
 import ContentDetails from "./pages/ContentDetails";
+import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Shop from "./pages/Shop";
 import StaffShop from "./pages/StaffShop";
@@ -38,6 +39,7 @@ function App() {
               <Route path="/content/:id" element={<ContentDetails/>}/>
               <Route path="/explore" element={<Explore />} />
               <Route path="/shop" element={<Shop/>}/>
+              <Route path="/shop/:id" element={<ProductDetail/>}/>
               <Route path="/staff/shop" element={<ProtectedRoute path="/staff/shop"><StaffShop/></ProtectedRoute>}/>
               <Route path="/cart" element={<ProtectedRoute path="/cart"><Cart/></ProtectedRoute>}/>
               <Route path="/wishlist" element={<ProtectedRoute path="/wishlist"><Wishlist/></ProtectedRoute>}/>

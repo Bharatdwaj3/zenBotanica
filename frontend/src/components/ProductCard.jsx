@@ -36,7 +36,7 @@ const ProductCard = ({ product, index = 0 }) => {
       transition={{ delay: index * 0.05 }}
       className="content-card flex flex-col h-full"
     >
-      <div className="relative aspect-square bg-foreground/5 overflow-hidden rounded-t-[3rem] rounded-b-md flex-shrink-0">
+      <Link to={`/shop/${product.id}`} aria-label={`Details for ${product.name}`} className="relative block aspect-square bg-foreground/5 overflow-hidden rounded-t-[3rem] rounded-b-md flex-shrink-0">
         {product.imageUrl ? (
           <img src={product.imageUrl} className="w-full h-full object-cover" alt={product.name} />
         ) : (
@@ -52,10 +52,12 @@ const ProductCard = ({ product, index = 0 }) => {
             </span>
           </div>
         )}
-      </div>
+      </Link>
 
       <div className="p-5 flex flex-col flex-grow">
-        <h3 className="text-lg font-bold leading-snug text-foreground mb-1.5 line-clamp-2">{product.name}</h3>
+        <h3 className="text-lg font-bold leading-snug text-foreground mb-1.5 line-clamp-2">
+          <Link to={`/shop/${product.id}`} className="transition-colors hover:text-primary">{product.name}</Link>
+        </h3>
         {product.description && (
           <p className="text-sm text-foreground/60 mb-3 line-clamp-2">{product.description}</p>
         )}
