@@ -19,7 +19,7 @@ const comparePassword = (password: string, hashedPassword: string) => {
 };
 
 // roles a visitor may pick at signup; privileged roles are assigned server-side only
-const SIGNUP_ROLES = ["apprentice", "botanist"];
+const SIGNUP_ROLES = ["apprentice", "botanist", "apprentice_botanist"];
 
 export const register = async (req: Request, res: Response) => {
   try {
@@ -95,7 +95,7 @@ export const completeProfile = async (req: any, res: Response) => {
     const user = await prisma.user.findUnique({ where: { id: req.user.id } });
     if (user?.role === 'botanist') {
       await prisma.botanist.create({ data: { userId: Number(req.user.id), email: user.email, Fname, Lname, age: ageNum, gender, Expertise: Expertise as any } as any });
-    } else if (user?.role === 'apprentice') {
+    } else if (user?.role === 'apprentice' || user?.role === 'apprentice_botanist') {
       await prisma.apprentice.create({ data: { userId: Number(req.user.id), email: user.email, Fname, Lname, age: ageNum, gender, Subjects: Subjects as any } as any });
     }
     res.json({ message: "Profile completed" });

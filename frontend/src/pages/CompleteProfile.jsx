@@ -61,7 +61,7 @@ export default function CompleteProfile() {
       <div className="max-w-md w-full bg-card rounded-2xl border border-border shadow-lg p-8">
         <h1 className="font-display text-2xl tracking-wide text-foreground text-center mb-2">Complete Your Profile</h1>
         <p className="text-foreground/60 text-sm text-center mb-6">
-          Just a few more details as a {user?.role || 'gardener'}
+          Just a few more details as a {user?.role === 'apprentice_botanist' ? 'apprentice-botanist' : user?.role || 'gardener'}
         </p>
 
         {error && (

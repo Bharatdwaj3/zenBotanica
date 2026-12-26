@@ -146,6 +146,7 @@ export default function Signup() {
                   >
                     <option value="apprentice" className="bg-card">Laerswein (apprentice)</option>
                     <option value="botanist" className="bg-card">Wyrtwita (botanist)</option>
+                    <option value="apprentice_botanist" className="bg-card">Apprentice-Botanist</option>
                   </select>
                   <svg className="absolute right-0 top-1/2 -translate-y-1/2 text-foreground/30 pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                 </div>

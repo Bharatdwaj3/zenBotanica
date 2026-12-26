@@ -19,7 +19,7 @@ router.get('/',
 
 router.get('/profile/:id',
     authUser,
-    requireRole(['curator', 'apprentice']),
+    requireRole(['curator', 'apprentice', 'apprentice_botanist']),
     getApprentice);
 
 router.post('/',

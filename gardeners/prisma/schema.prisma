@@ -20,6 +20,7 @@ enum Role {
   tourist
   farmer
   merchant
+  apprentice_botanist
 }
 
 enum Subject {

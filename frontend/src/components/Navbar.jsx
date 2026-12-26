@@ -199,7 +199,7 @@ const Navbar = () => {
                               Manage shop
                             </Link>
                           )}
-                          {(user.role === 'apprentice' || user.role === 'botanist') && (
+                          {(user.role === 'apprentice' || user.role === 'apprentice_botanist' || user.role === 'botanist') && (
                             <Link
                               to="/my-plants"
                               onClick={() => setIsMenuOpen(false)}
@@ -219,7 +219,7 @@ const Navbar = () => {
                               Plant visits
                             </Link>
                           )}
-                          {(user.role === 'apprentice' || user.role === 'botanist' || user.role === 'caretaker' || user.role === 'curator' || user.role === 'admin') && (
+                          {(user.role === 'apprentice' || user.role === 'apprentice_botanist' || user.role === 'botanist' || user.role === 'caretaker' || user.role === 'curator' || user.role === 'admin') && (
                             <Link
                               to="/orders"
                               onClick={() => setIsMenuOpen(false)}

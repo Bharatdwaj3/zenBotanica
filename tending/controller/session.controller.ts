@@ -12,6 +12,7 @@ const MAX_UNPAID_PENALTIES = 1000;
 const MAX_ACTIVE_SESSIONS: Record<string, number> = {
   apprentice: 3,
   botanist: 5,
+  apprentice_botanist: 5,
   admin: 0,
 };
 

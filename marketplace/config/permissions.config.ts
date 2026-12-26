@@ -6,6 +6,7 @@ const PERMISSIONS: Record<string, string[]> = {
   tourist: ['listProducts', 'viewProduct'],
   apprentice: ['shopBuy'],
   botanist: ['shopBuy'],
+  apprentice_botanist: ['shopBuy'],
   caretaker: ['shopBuy'],
 };
 export default PERMISSIONS;

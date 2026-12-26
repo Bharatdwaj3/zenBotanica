@@ -1,6 +1,6 @@
 import tendingApi from './tendingApi';
 
-export const FOSTER_ROLES = ['apprentice', 'botanist'];
+export const FOSTER_ROLES = ['apprentice', 'botanist', 'apprentice_botanist'];
 export const FOSTER_FEE_RUPEES = 1500; // keep in step with tending/config/foster.config.ts
 
 export const CONDITIONS = [

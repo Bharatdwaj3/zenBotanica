@@ -27,7 +27,7 @@ export default function Login() {
       await loginUser(formData);
       const userData = await dispatch(fetchUser()).unwrap();
       // New apprentices and botanists finish their profile first; everyone else goes home.
-      const needsProfile = (userData.role === 'apprentice' && !userData.apprentice) || (userData.role === 'botanist' && !userData.botanist);
+      const needsProfile = ((userData.role === 'apprentice' || userData.role === 'apprentice_botanist') && !userData.apprentice) || (userData.role === 'botanist' && !userData.botanist);
       navigate(needsProfile ? '/complete-profile' : '/');
     } catch (err) {
       setError('Invalid credentials. Please try again.');
