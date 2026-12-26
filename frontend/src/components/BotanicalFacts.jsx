@@ -33,7 +33,7 @@ const BotanicalFacts = ({ specimenId }) => {
   return (
     <section className="mb-8 rounded-2xl border border-border bg-card p-5">
       <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
-        <Leaf size={16} /> Botanical facts
+        <Leaf size={16} /> {facts.subject === 'specimen' ? 'Field notes' : 'Botanical facts'}
       </h2>
       {steps.length > 0 && (
         <ol className="mb-4 flex flex-wrap items-end gap-y-4">
@@ -48,7 +48,20 @@ const BotanicalFacts = ({ specimenId }) => {
           ))}
         </ol>
       )}
-      {facts.description && <p className="text-foreground/70 leading-relaxed mb-3">{facts.description}</p>}
+      {facts.description && (
+        <div className="mb-3 flex gap-4">
+          {facts.thumbnail && (
+            <img
+              src={facts.thumbnail}
+              alt={facts.wikiTitle || ''}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="h-28 w-28 shrink-0 rounded-b-md rounded-t-[3rem] bg-peach/60 object-cover mix-blend-multiply"
+            />
+          )}
+          <p className="text-foreground/70 leading-relaxed">{facts.description}</p>
+        </div>
+      )}
       {facts.sources && facts.sources.length > 0 && (
         <p className="text-xs text-foreground/50">
           Sources:{' '}

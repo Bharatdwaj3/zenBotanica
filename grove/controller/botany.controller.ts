@@ -26,23 +26,31 @@ const getBotanyFacts = async (req: Request<{ id: string }>, res: Response): Prom
       res.status(404).json({ message: "Specimen not found" });
       return;
     }
-    const name = ((specimen as { scientificName?: string | null }).scientificName || "").trim();
+    const scientific = ((specimen as { scientificName?: string | null }).scientificName || "").trim();
+    const title = String((specimen as { title?: string | null }).title || "").trim();
+    // plants use their scientific name; minerals, antiques and the like fall back to their title on Wikipedia only
+    const name = scientific || title;
     if (!name) {
       res.status(200).json({ available: false });
       return;
     }
+    const wikiUrl = (n: string) => `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(n.replace(/ /g, "_"))}`;
+    const standard = (w: any) => (w && w.type === "standard" && w.extract ? w : null);
     const [gbif, wikiRaw] = await Promise.all([
-      getJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(name)}`).catch(() => null),
-      getJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replace(/ /g, "_"))}`).catch(() => null),
+      scientific ? getJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(scientific)}`).catch(() => null) : Promise.resolve(null),
+      getJson(wikiUrl(name)).catch(() => null),
     ]);
     const matched = Boolean(gbif && gbif.usageKey && gbif.matchType !== "NONE");
-    const wiki = wikiRaw && wikiRaw.type === "standard" && wikiRaw.extract ? wikiRaw : null;
+    let wiki = standard(wikiRaw);
+    // no page for the species: fall back to its genus page
+    if (!wiki && scientific.includes(" ")) wiki = standard(await getJson(wikiUrl(scientific.split(" ")[0])).catch(() => null));
     const sources: { name: string; url: string; note?: string }[] = [];
     if (matched) sources.push({ name: "GBIF Backbone Taxonomy", url: `https://www.gbif.org/species/${gbif.usageKey}` });
-    if (wiki) sources.push({ name: "Wikipedia", url: wiki.content_urls?.desktop?.page ?? "https://en.wikipedia.org", note: "text under CC BY-SA 4.0" });
+    if (wiki) sources.push({ name: "Wikipedia", url: wiki.content_urls?.desktop?.page ?? "https://en.wikipedia.org", note: "text under CC BY-SA 4.0; image credit is on the article page" });
     const data = {
       available: matched || Boolean(wiki),
-      scientificName: matched ? gbif.scientificName : name,
+      scientificName: matched ? gbif.scientificName : scientific || null,
+      subject: scientific ? "plant" : "specimen",
       rank: matched ? gbif.rank ?? null : null,
       status: matched ? gbif.status ?? null : null,
       family: matched ? gbif.family ?? null : null,
@@ -52,6 +60,8 @@ const getBotanyFacts = async (req: Request<{ id: string }>, res: Response): Prom
       phylum: matched ? gbif.phylum ?? null : null,
       class: matched ? gbif.class ?? null : null,
       description: wiki ? wiki.extract : null,
+      thumbnail: wiki?.thumbnail?.source ?? null,
+      wikiTitle: wiki?.title ?? null,
       sources,
     };
     if (data.available) {
