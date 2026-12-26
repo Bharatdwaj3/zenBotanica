@@ -3,13 +3,8 @@ import React from 'react';
 const KINDS = [
   { id: 'all', label: 'All Plants' },
   { id: 'FLORA', label: 'Flora' },
-  { id: 'FAUNA', label: 'Fauna' },
-  { id: 'FUNGUS', label: 'Fungi' },
-  { id: 'MINERAL', label: 'Minerals' },
-  { id: 'ARTIFACT', label: 'Artifacts' },
   { id: 'HERB', label: 'Herbs' },
   { id: 'SEED', label: 'Seeds' },
-  { id: 'UNKNOWN', label: 'Unknown' },
 ];
 
 export default function CategoryFilter({ selected, onChange }) {

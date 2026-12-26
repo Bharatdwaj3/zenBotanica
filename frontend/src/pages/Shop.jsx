@@ -2,12 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { Package } from 'lucide-react';
 import { getProducts, SHOP_CATEGORIES } from '../util/shopApi';
 import ProductCard from '../components/ProductCard';
+import SpecimenGrid from '../components/SpecimenGrid';
+import { getSpecimens } from '../util/groveApi';
+import { isPlant } from '../util/kinds';
 
 const Shop = () => {
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [curios, setCurios] = useState([]);
+  const [curiosLoading, setCuriosLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
@@ -31,6 +36,22 @@ const Shop = () => {
     };
   }, [category]);
 
+  // Curios: every grove specimen that is not a plant (Explore shows the plants)
+  useEffect(() => {
+    let alive = true;
+    getSpecimens()
+      .then((res) => {
+        if (alive) setCurios((Array.isArray(res.data) ? res.data : []).filter((s) => !isPlant(s)));
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (alive) setCuriosLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const chip = (id, label) => (
     <button
       key={id}
@@ -51,6 +72,15 @@ const Shop = () => {
         </h1>
         <p className="text-foreground/60 mb-8">Seeds, soil, tools and everything else to grow it yourself.</p>
 
+        {(curiosLoading || curios.length > 0) && (
+          <section className="mb-12">
+            <h2 className="font-display text-2xl tracking-wide mb-1">Curios</h2>
+            <p className="text-foreground/60 mb-6">Animals, fungi, minerals and artifacts from the grove: to look at and tend, not to buy.</p>
+            <SpecimenGrid specimens={curios} loading={curiosLoading} />
+          </section>
+        )}
+
+        <h2 className="font-display text-2xl tracking-wide mb-4">Supplies</h2>
         <div className="flex flex-wrap gap-2 mb-8">
           {chip('all', 'All')}
           {SHOP_CATEGORIES.map((c) => chip(c.id, c.label))}

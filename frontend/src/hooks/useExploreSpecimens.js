@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 import { fetchSpecimens, setKind, setSortBy, setSearchQuery } from '../store/contentSlice';
+import { isPlant } from '../util/kinds';
 
 export function useExploreSpecimens() {
   const dispatch = useDispatch();
@@ -27,6 +28,7 @@ export function useExploreSpecimens() {
   }, [dispatch, sortBy, isFiltering]);
 
   const filteredSpecimens = specimens.filter((specimen) => {
+    if (!isPlant(specimen)) return false; // Explore is plants only; the rest live on the Shop page as Curios
     const matchesKind = selectedKind === 'all' || specimen.kind?.includes(selectedKind);
     const q = searchQuery.toLowerCase();
     const matchesSearch = !q || specimen.title?.toLowerCase().includes(q) || specimen.cultivator?.toLowerCase().includes(q);
