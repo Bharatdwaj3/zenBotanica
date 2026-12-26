@@ -165,7 +165,15 @@ const ContentDetails = () => {
           </div>
 
           <div className="space-y-6 md:col-span-7 lg:col-span-8">
-            {(specimen.description || (specimen.kind || []).length > 0) && (
+            {(specimen.kind || []).length > 0 && !specimen.description && (
+              <div className="flex flex-wrap items-center gap-2 px-1">
+                <Tag size={16} className="text-foreground/55" />
+                {specimen.kind.map((g) => (
+                  <span key={g} className="rounded-full bg-temptress px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">{g.replace('_', ' ')}</span>
+                ))}
+              </div>
+            )}
+            {specimen.description && (
               <Plate className="p-6 md:p-8">
                 {(specimen.kind || []).length > 0 && (
                   <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -175,7 +183,7 @@ const ContentDetails = () => {
                     ))}
                   </div>
                 )}
-                {specimen.description && <p className="leading-relaxed text-foreground/75">{specimen.description}</p>}
+                <p className="leading-relaxed text-foreground/75">{specimen.description}</p>
               </Plate>
             )}
             <Plate className="p-6 md:p-8"><BotanicalFacts specimenId={specimen.id} /></Plate>

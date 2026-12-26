@@ -39,11 +39,11 @@ const BotanicalFacts = ({ specimenId }) => {
         <ol className="mb-4 flex flex-wrap items-end gap-y-4">
           {steps.map(([label, value], i) => (
             <li key={label} className="flex items-end">
-              {i > 0 && <span aria-hidden="true" className="mx-3 pb-0.5 text-indochine/70">&rsaquo;</span>}
               <span>
                 <span className="block font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50">{label}</span>
                 <span className={i === steps.length - 1 ? 'block font-accent text-lg italic' : 'block font-medium capitalize'}>{value}</span>
               </span>
+              {i < steps.length - 1 && <span aria-hidden="true" className="mx-3 pb-0.5 text-indochine/70">&rsaquo;</span>}
             </li>
           ))}
         </ol>
