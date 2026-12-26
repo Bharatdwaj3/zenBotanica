@@ -3,8 +3,9 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { completeProfile } from '../util/gardenersApi';
 import { fetchUser } from '../store/avatarSlice';
+import { SUBJECT_VALUES, subjectLabel } from '../util/subjectLabel';
 
-const SUBJECTS = ['Botany', 'Ecology', 'Horticulture', 'Mycology', 'Geology'];
+const SUBJECTS = SUBJECT_VALUES; // stored values; shown as research-area labels
 
 export default function CompleteProfile() {
   const { user } = useSelector((state) => state.avatar);
@@ -123,7 +124,7 @@ export default function CompleteProfile() {
 
           <div>
             <label className="block text-sm font-medium text-foreground/70 mb-1">
-              {isBotanist ? 'Area of Expertise' : 'Subjects'}
+              Research focus
             </label>
             <select
               name={isBotanist ? 'Expertise' : 'Subjects'}
@@ -133,7 +134,7 @@ export default function CompleteProfile() {
             >
               {SUBJECTS.map((subject) => (
                 <option key={subject} value={subject}>
-                  {subject.replace('_', ' ')}
+                  {subjectLabel(subject)}
                 </option>
               ))}
             </select>

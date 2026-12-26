@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Mail, Calendar, Leaf, Heart, Package } from 'lucide-react';
 import { roleLabel } from '../util/roleLabel';
+import { subjectLabel } from '../util/subjectLabel';
 
 // Member folio: one dark spine (identity + index) beside one framed vellum plate.
 // Pages keep their own data and logic and render inside the plate as children.
@@ -42,7 +43,7 @@ export default function MemberFolio({ title, subtitle, stats, children }) {
   const name = displayName(user);
   const p = getProfile(user);
   const isMasters = Boolean(user?.botanist || user?.masters);
-  const focus = (isMasters ? p?.Expertise : p?.Subjects)?.replace(/_/g, ' ');
+  const focus = subjectLabel(isMasters ? p?.Expertise : p?.Subjects);
   const joined = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     : null;
