@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { Package, ShoppingCart, Tag } from 'lucide-react';
+import { ShoppingCart, Tag } from 'lucide-react';
+import ProductPlaceholder from './ProductPlaceholder';
 import { addProductToBasket } from '../store/cartSlice';
 import { SHOP_CATEGORIES } from '../util/shopApi';
 
@@ -40,9 +41,7 @@ const ProductCard = ({ product, index = 0 }) => {
         {product.imageUrl ? (
           <img src={product.imageUrl} className="w-full h-full object-cover" alt={product.name} />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-secondary/10 to-accent/10">
-            <Package size={48} className="text-foreground/20" strokeWidth={1.5} />
-          </div>
+          <ProductPlaceholder product={product} />
         )}
         {categoryLabel && (
           <div className="absolute top-6 left-3 right-3">

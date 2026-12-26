@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { ArrowLeft, BadgeCheck, Package, ShoppingCart, Tag } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, ShoppingCart, Tag } from 'lucide-react';
 import Plate from '../components/Plate';
 import ProductCard from '../components/ProductCard';
+import ProductPlaceholder from '../components/ProductPlaceholder';
 import { getProducts, SHOP_CATEGORIES } from '../util/shopApi';
 import { getSpecimen } from '../util/groveApi';
 import { addProductToBasket } from '../store/cartSlice';
@@ -113,9 +114,7 @@ const ProductDetail = () => {
                 {product.imageUrl ? (
                   <img src={product.imageUrl} alt={product.name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center">
-                    <Package size={64} className="text-foreground/20" strokeWidth={1.5} />
-                  </div>
+                  <ProductPlaceholder product={product} large />
                 )}
               </div>
             </Plate>
