@@ -34,21 +34,42 @@ const getBotanyFacts = async (req: Request<{ id: string }>, res: Response): Prom
       res.status(200).json({ available: false });
       return;
     }
-    const wikiUrl = (n: string) => `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(n.replace(/ /g, "_"))}`;
+    const WIKI = "https://en.wikipedia.org";
+    const wikiUrl = (n: string) => `${WIKI}/api/rest_v1/page/summary/${encodeURIComponent(n.replace(/ /g, "_"))}`;
     const standard = (w: any) => (w && w.type === "standard" && w.extract ? w : null);
+    const words = (t: string) => t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    // search fallback: accept a hit only when every word of its title is in the specimen's name ("Compass" fits "Antique Brass Compass")
+    const searchHit = async (q: string) => {
+      const r = await getJson(`${WIKI}/w/rest.php/v1/search/title?q=${encodeURIComponent(q)}&limit=3`).catch(() => null);
+      const have = new Set(words(q));
+      for (const p of r?.pages ?? []) {
+        const tw = words(String(p.title || ""));
+        if (tw.length > 0 && tw.every((w) => have.has(w))) return standard(await getJson(wikiUrl(String(p.title))).catch(() => null));
+      }
+      return null;
+    };
+    // last resort: Wikidata's one-line description (CC0)
+    const wikidataLine = async (q: string) => {
+      const r = await getJson(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&limit=1&format=json`).catch(() => null);
+      const e = r?.search?.[0];
+      return e && e.description ? { label: String(e.label || q), description: String(e.description), url: String(e.concepturi || e.url || "https://www.wikidata.org") } : null;
+    };
     const [gbif, wikiRaw] = await Promise.all([
       scientific ? getJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(scientific)}`).catch(() => null) : Promise.resolve(null),
       getJson(wikiUrl(name)).catch(() => null),
     ]);
     const matched = Boolean(gbif && gbif.usageKey && gbif.matchType !== "NONE");
     let wiki = standard(wikiRaw);
-    // no page for the species: fall back to its genus page
+    // no page under the exact name: genus page, then a careful search, then Wikidata's one-liner
     if (!wiki && scientific.includes(" ")) wiki = standard(await getJson(wikiUrl(scientific.split(" ")[0])).catch(() => null));
+    if (!wiki) wiki = await searchHit(name);
+    const wd = wiki ? null : await wikidataLine(name);
     const sources: { name: string; url: string; note?: string }[] = [];
     if (matched) sources.push({ name: "GBIF Backbone Taxonomy", url: `https://www.gbif.org/species/${gbif.usageKey}` });
     if (wiki) sources.push({ name: "Wikipedia", url: wiki.content_urls?.desktop?.page ?? "https://en.wikipedia.org", note: "text under CC BY-SA 4.0; image credit is on the article page" });
+    if (wd) sources.push({ name: "Wikidata", url: wd.url, note: "CC0" });
     const data = {
-      available: matched || Boolean(wiki),
+      available: matched || Boolean(wiki) || Boolean(wd),
       scientificName: matched ? gbif.scientificName : scientific || null,
       subject: scientific ? "plant" : "specimen",
       rank: matched ? gbif.rank ?? null : null,
@@ -59,7 +80,7 @@ const getBotanyFacts = async (req: Request<{ id: string }>, res: Response): Prom
       kingdom: matched ? gbif.kingdom ?? null : null,
       phylum: matched ? gbif.phylum ?? null : null,
       class: matched ? gbif.class ?? null : null,
-      description: wiki ? wiki.extract : null,
+      description: wiki ? wiki.extract : wd ? `${wd.label}: ${wd.description}` : null,
       thumbnail: wiki?.thumbnail?.source ?? null,
       wikiTitle: wiki?.title ?? null,
       sources,
