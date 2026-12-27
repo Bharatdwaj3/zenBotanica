@@ -10,6 +10,7 @@ import { tendSpecimen as tendSpecimenRequest } from '../util/tendingApi';
 import { addSpecimenToWishlist, removeSpecimenFromWishlist, fetchWishlist } from '../store/wishlistSlice';
 import SimilarSpecimensRow from '../components/SimilarSpecimensRow';
 import Plate from '../components/Plate';
+import Stewardship from '../components/Stewardship';
 
 const ContentDetails = () => {
   const { id } = useParams();
@@ -186,6 +187,7 @@ const ContentDetails = () => {
                 <p className="leading-relaxed text-foreground/75">{specimen.description}</p>
               </Plate>
             )}
+            <Plate className="p-6 md:p-8"><Stewardship specimen={specimen} /></Plate>
             <Plate className="p-6 md:p-8"><BotanicalFacts specimenId={specimen.id} /></Plate>
             <Plate className="p-6 md:p-8"><GrowItYourself specimenId={specimen.id} /></Plate>
           </div>

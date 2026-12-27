@@ -40,6 +40,12 @@ model specimen {
   description     String?
   scientificName   String?
   addedByUserId   Int?
+  botanistUserId  Int?
+  botanistName    String?
+  farmerUserId    Int?
+  farmerName      String?
+  merchantUserId  Int?
+  merchantName    String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   featured        Boolean   @default(false)
