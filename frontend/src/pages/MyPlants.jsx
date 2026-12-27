@@ -110,7 +110,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
           <div className="mt-2 space-y-1 text-sm text-foreground/70">
             <p className="flex items-center gap-2">
               <UserCheck size={14} />
-              {task?.caretakerId ? 'A retainer is assigned' : 'Waiting for a caretaker to be assigned'}
+              {task?.caretakerId ? 'A caretaker is assigned' : 'Waiting for a caretaker to be assigned'}
             </p>
             {task && task.caretakerId && (
               <p className={'flex items-center gap-2 ' + (overdue ? 'text-primary font-semibold' : '')}>
@@ -209,7 +209,7 @@ const MyPlants = () => {
     <main className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="font-display text-3xl tracking-wide mb-1">My plant family</h1>
       <p className="text-sm text-foreground/60 mb-8">
-        Plants you are fostering. A retainer visits every 3 days; you do the basic care in between.
+        Plants you are fostering. A caretaker checks in every 3 days; you do the basic care in between.
       </p>
 
       {error && <p className="text-sm text-red-500 mb-4">{error}</p>}

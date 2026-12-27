@@ -56,7 +56,7 @@ const FosterPlant = ({ specimen }) => {
 
       {done ? (
         <p className="text-sm text-secondary font-semibold">
-          Done. Find it under <Link to="/my-plants" className="underline">My plants</Link>. A retainer will be
+          Done. Find it under <Link to="/my-plants" className="underline">My plants</Link>. A caretaker will be
           assigned soon.
         </p>
       ) : available ? (

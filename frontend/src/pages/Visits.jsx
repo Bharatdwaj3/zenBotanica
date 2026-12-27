@@ -107,7 +107,7 @@ const TaskCard = ({ task, plant, isCurator, caretakers, onChanged, index }) => {
           </p>
         )}
         {!assigned && <p className="text-foreground/60">No caretaker assigned yet.</p>}
-        {assigned && isCurator && <p className="text-foreground/50">Retainer user id {task.caretakerId}</p>}
+        {assigned && isCurator && <p className="text-foreground/50">Caretaker user id {task.caretakerId}</p>}
       </div>
 
       {assigned && <VisitForm task={task} onDone={onChanged} />}
