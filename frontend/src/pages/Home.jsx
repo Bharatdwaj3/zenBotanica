@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Footer } from "../layout/index";
 import { Hero } from "../components/Hero";
 import { ValueProp } from "../components/ValueProp";
 import Flourish from "../components/Flourish";
@@ -56,7 +55,6 @@ export default function Home() {
         {freshArrivals.length >= 3 && <SimilarSpecimensRow title="New Arrivals" specimens={freshArrivals} />}
       </div>
 
-      <Footer />
     </main>
   );
 }

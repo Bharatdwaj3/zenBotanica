@@ -9,6 +9,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ErrorBoundary from "./components/ErrorBoundary";
 import {Login, Signup} from "./auth/index";
 import {Navbar} from "./components/index";
+import {Footer} from "./layout/index";
 import ContentDetails from "./pages/ContentDetails";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
@@ -57,6 +58,7 @@ function App() {
               
             
           </Routes>
+          <Footer/>
         </Router>
       </ErrorBoundary>
     </>
