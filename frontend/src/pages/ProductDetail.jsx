@@ -5,6 +5,7 @@ import { ArrowLeft, BadgeCheck, ShoppingCart, Tag } from 'lucide-react';
 import Plate from '../components/Plate';
 import ProductCard from '../components/ProductCard';
 import ProductPlaceholder from '../components/ProductPlaceholder';
+import ProductReference from '../components/ProductReference';
 import { getProducts, SHOP_CATEGORIES } from '../util/shopApi';
 import { getSpecimen } from '../util/groveApi';
 import { addProductToBasket } from '../store/cartSlice';
@@ -155,6 +156,8 @@ const ProductDetail = () => {
                 {note && <p className={`mt-3 text-sm font-medium ${note.startsWith('Added') ? 'text-rainforest' : 'text-berry'}`}>{note}</p>}
               </div>
             </Plate>
+
+            <ProductReference name={product.name} />
 
             {plant && (
               <Plate className="p-6 md:p-8">

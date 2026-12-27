@@ -59,3 +59,5 @@ export const getWishlist = () => groveApi.get('/wishlist');
 export const addToWishlist = (specimenId) => groveApi.post('/wishlist', { specimenId });
 export const removeFromWishlist = (specimenId) => groveApi.delete(`/wishlist/${specimenId}`);
 export const getBotanyFacts = (id) => groveApi.get(`/specimen/${id}/botany`);
+export const getSpecimenContext = (id) => groveApi.get(`/specimen/${id}/context`);
+export const getProductReference = (name) => groveApi.get('/specimen/reference', { params: { name } });

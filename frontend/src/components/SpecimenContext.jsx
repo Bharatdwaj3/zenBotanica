@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+import { Gem, BookOpen } from 'lucide-react';
+import Plate from './Plate';
+import { getSpecimenContext } from '../util/groveApi';
+
+// Minerals: chemistry and geology. Fauna, fungi, artifacts and unknown specimens: word origin, history, cultural use.
+// Renders nothing for plants and when the free sources have nothing to say.
+const SpecimenContext = ({ specimenId }) => {
+  const [ctx, setCtx] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    setCtx(null);
+    getSpecimenContext(specimenId)
+      .then((res) => { if (alive) setCtx(res.data); })
+      .catch(() => { if (alive) setCtx(null); });
+    return () => { alive = false; };
+  }, [specimenId]);
+
+  if (!ctx || !ctx.available) return null;
+  const Icon = ctx.type === 'mineral' ? Gem : BookOpen;
+
+  return (
+    <Plate className="p-6 md:p-8">
+      <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
+        <Icon size={16} /> {ctx.heading}
+      </h2>
+      {ctx.facts && ctx.facts.length > 0 && (
+        <dl className="mb-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          {ctx.facts.map((f) => (
+            <div key={f.label}>
+              <dt className="font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50">{f.label}</dt>
+              <dd className="font-accent text-lg italic">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {(ctx.sections || []).map((s) => (
+        <div key={s.label} className="mb-3">
+          <h3 className="font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50 mb-1">{s.label}</h3>
+          <p className="text-foreground/70 leading-relaxed">{s.text}</p>
+        </div>
+      ))}
+      {ctx.related && ctx.related.length > 0 && (
+        <div className="mb-3 space-y-2">
+          {ctx.related.map((r) => (
+            <div key={r.label} className="flex flex-wrap items-center gap-2">
+              <span className="font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50">{r.label}</span>
+              {r.values.map((v) => (
+                <span key={v} className="rounded-full border border-border px-3 py-0.5 text-sm capitalize">{v}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      {ctx.sources && ctx.sources.length > 0 && (
+        <p className="text-xs text-foreground/50">
+          Sources:{' '}
+          {ctx.sources.map((source, index) => (
+            <span key={source.url}>
+              {index > 0 && ' · '}
+              <a href={source.url} target="_blank" rel="noreferrer" className="underline">{source.name}</a>
+              {source.note ? ` (${source.note})` : ''}
+            </span>
+          ))}
+        </p>
+      )}
+    </Plate>
+  );
+};
+
+export default SpecimenContext;

@@ -11,6 +11,7 @@ import { addSpecimenToWishlist, removeSpecimenFromWishlist, fetchWishlist } from
 import SimilarSpecimensRow from '../components/SimilarSpecimensRow';
 import Plate from '../components/Plate';
 import Stewardship from '../components/Stewardship';
+import SpecimenContext from '../components/SpecimenContext';
 
 const ContentDetails = () => {
   const { id } = useParams();
@@ -189,6 +190,7 @@ const ContentDetails = () => {
             )}
             <Plate className="p-6 md:p-8"><Stewardship specimen={specimen} /></Plate>
             <Plate className="p-6 md:p-8"><BotanicalFacts specimenId={specimen.id} /></Plate>
+            <SpecimenContext specimenId={specimen.id} />
             <Plate className="p-6 md:p-8"><GrowItYourself specimenId={specimen.id} /></Plate>
           </div>
         </div>
