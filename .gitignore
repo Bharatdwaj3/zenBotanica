@@ -54,3 +54,4 @@ env-backups/
 k8s/kam-bonsai/fix-labels-patch.yaml
 *.bak
 .vscode/sessions.json
+local_assets/
