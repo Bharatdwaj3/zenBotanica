@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Leaf, Users } from 'lucide-react';
 import { HeroCollage } from './HeroCollage.jsx';
+import DispersionHeaderMedia from './DispersionHeaderMedia';
+import leafMask from '../assets/masks/leaf-dispersion.svg';
 import Vine from './Vine';
 import Flourish from './Flourish';
 
@@ -53,6 +55,7 @@ const FloatingTitleCard = ({ specimen, position, delay }) => (
 export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecimens = [] }) => {
   const [left, right] = floatingSpecimens;
   const stackSpecimens = [left, spotlightSpecimen, right];
+  const photo = collageSpecimens.find((s) => s?.coverUrl); // the botanical photograph that disperses into leaves
 
   return (
     <header className="paper relative grid min-h-[calc(100vh-5rem)] w-full grid-cols-1 overflow-x-hidden lg:grid-cols-[minmax(11rem,24%)_1fr]">
@@ -114,8 +117,16 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
           </div>
         </motion.div>
 
+        {photo && (
+          <DispersionHeaderMedia src={photo.coverUrl} alt={photo.title} maskUrl={leafMask} className="relative z-10 mt-10 h-72 sm:h-96 lg:hidden" />
+        )}
+
         <div className="relative z-10 hidden min-h-[34rem] flex-1 items-center justify-center lg:flex">
-          <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />
+          {photo ? (
+            <DispersionHeaderMedia src={photo.coverUrl} alt={photo.title} maskUrl={leafMask} className="absolute inset-0" />
+          ) : (
+            <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />
+          )}
 
           {spotlightSpecimen && (
             <div className="relative z-10 flex items-end">
