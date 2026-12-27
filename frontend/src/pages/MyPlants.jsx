@@ -26,20 +26,20 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
         setVisits(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         setVisits([]);
-        setNote(errorText(err, 'Could not load visits'));
+        setNote(errorText(err, 'Could not load check-ins'));
       }
     }
   };
 
   const handleReturn = async () => {
-    if (!window.confirm('Return this plant? Its retainer will stop visiting.')) return;
+    if (!window.confirm('Rehome this plant? Its caretaker will stop checking in.')) return;
     setBusy(true);
     setNote('');
     try {
       await returnLoan(loan.id);
       onChanged();
     } catch (err) {
-      setNote(errorText(err, 'Could not return the plant'));
+      setNote(errorText(err, 'Could not rehome the plant'));
       setBusy(false);
     }
   };
@@ -110,7 +110,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
           <div className="mt-2 space-y-1 text-sm text-foreground/70">
             <p className="flex items-center gap-2">
               <UserCheck size={14} />
-              {task?.caretakerId ? 'A retainer is assigned' : 'Waiting for a retainer to be assigned'}
+              {task?.caretakerId ? 'A retainer is assigned' : 'Waiting for a caretaker to be assigned'}
             </p>
             {task && task.caretakerId && (
               <p className={'flex items-center gap-2 ' + (overdue ? 'text-primary font-semibold' : '')}>
@@ -144,14 +144,14 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
           </div>
         ) : (
           <p className="mt-2 text-sm text-foreground/60">
-            {loan.endedReason === 'dead' ? 'This plant did not survive.' : loan.endedReason === 'lapsed' ? 'Recalled - the fee was not paid.' : 'Returned'} - {formatDate(loan.returnedAt)}
+            {loan.endedReason === 'dead' ? 'This one didn’t make it. RIP, little sprout.' : loan.endedReason === 'lapsed' ? 'Recalled - the fee was not paid.' : 'Returned'} - {formatDate(loan.returnedAt)}
           </p>
         )}
 
         <div className="mt-3 flex flex-wrap gap-3 items-center">
           {task && (
             <button onClick={toggleHistory} className="text-sm text-primary font-semibold flex items-center gap-1">
-              <History size={14} /> {open ? 'Hide visits' : 'Visit history'}
+              <History size={14} /> {open ? 'Hide check-ins' : 'Visit history'}
             </button>
           )}
           {active && (
@@ -164,7 +164,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
         {open && (
           <ul className="mt-3 space-y-2 text-sm">
             {visits === null && <li className="text-foreground/50">Loading...</li>}
-            {visits && visits.length === 0 && <li className="text-foreground/50">No visits yet.</li>}
+            {visits && visits.length === 0 && <li className="text-foreground/50">No check-ins yet. Still settling in.</li>}
             {visits && visits.map((v) => (
               <li key={v.id} className="border-t border-border pt-2">
                 <span className="font-semibold">{formatDate(v.visitedAt)}</span> - {conditionLabel(v.condition)}
@@ -207,7 +207,7 @@ const MyPlants = () => {
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-10">
-      <h1 className="font-display text-3xl tracking-wide mb-1">My plants</h1>
+      <h1 className="font-display text-3xl tracking-wide mb-1">My plant family</h1>
       <p className="text-sm text-foreground/60 mb-8">
         Plants you are fostering. A retainer visits every 3 days; you do the basic care in between.
       </p>
@@ -230,7 +230,7 @@ const MyPlants = () => {
 
       {past.length > 0 && (
         <>
-          <h2 className="font-display text-xl tracking-wide mt-10 mb-3">Past plants</h2>
+          <h2 className="font-display text-xl tracking-wide mt-10 mb-3">Rehomed &amp; remembered</h2>
           <div className="space-y-4">
             {past.map((l, i) => (
               <PlantCard key={l.id} loan={l} plant={plants[l.specimenId]} onChanged={load} index={i} />

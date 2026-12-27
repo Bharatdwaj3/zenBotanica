@@ -50,7 +50,7 @@ const FosterPlant = ({ specimen }) => {
         <Leaf size={22} /> Foster this plant
       </h2>
       <p className="text-sm text-foreground/70 mb-4">
-        Keep it at home. A retainer visits every 3 days to look after it; you only do the basics in between.
+        Keep it at home. A caretaker checks in every 3 days to look after it; you only do the basics in between.
         You can foster up to 20 plants. The first 30 days are included, then Rs {FOSTER_FEE_RUPEES} per plant per month.
       </p>
 
@@ -76,7 +76,7 @@ const FosterPlant = ({ specimen }) => {
           </button>
         </div>
       ) : (
-        <p className="text-sm text-foreground/60">None of this plant are free to foster right now.</p>
+        <p className="text-sm text-foreground/60">Every copy of this plant is already being tended.</p>
       )}
       {note && <p className="text-xs text-red-500 mt-2">{note}</p>}
     </section>

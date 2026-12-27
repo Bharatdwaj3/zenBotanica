@@ -135,7 +135,7 @@ const TendingsSection = ({
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-        <StatCard label="Active Tendings" value={activeTendingCount} />
+        <StatCard label="Plants being tended" value={activeTendingCount} />
         <StatCard
           label="Wilting Items"
           value={wiltingCount}
@@ -144,7 +144,7 @@ const TendingsSection = ({
           active={showWiltingOnly}
         />
         <StatCard label="Unpaid Penalties" value={`₹${totalPenaltiesOwed}`} danger={totalPenaltiesOwed > 0} />
-        <StatCard label="Total Gardeners" value={totalGardeners} />
+        <StatCard label="Plant parents" value={totalGardeners} />
       </div>
 
       <GardenerSearchFilter
@@ -165,7 +165,7 @@ const TendingsSection = ({
 
       {unresolvedTendings.length > 0 && (
         <div className="mt-8">
-          <h3 className="text-lg font-bold mb-1">Unresolved Tendings</h3>
+          <h3 className="text-lg font-bold mb-1">Unresolved tends</h3>
           <p className="text-sm text-foreground/50 mb-3">
             These tendings reference a user not found in the current directory.
           </p>
@@ -186,7 +186,7 @@ const TendingsSection = ({
       {showIssueModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-lg font-bold mb-4">Issue Tending</h3>
+            <h3 className="text-lg font-bold mb-4">Hand over a plant</h3>
 
             <div className="space-y-4">
               <div>
@@ -224,13 +224,13 @@ const TendingsSection = ({
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1.5">Gardener</label>
+                <label className="block text-sm font-medium mb-1.5">Plant parent</label>
                 <select
                   value={issueUserId}
                   onChange={(e) => setIssueUserId(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
                 >
-                  <option value="">Select a gardener…</option>
+                  <option value="">Select a plant parent…</option>
                   {[...masterList, ...apprenticeList].map((m) => (
                     <option key={m.id || m.userId} value={m.id || m.userId}>
                       {m.name || m.displayName || m.email} ({m.role || "gardener"})
@@ -266,7 +266,7 @@ const TendingsSection = ({
                 }}
                 className="flex-1 btn-primary disabled:opacity-50"
               >
-                {issuing ? "Issuing…" : "Issue Tending"}
+                {issuing ? "Issuing…" : "Hand over a plant"}
               </button>
               <button
                 type="button"

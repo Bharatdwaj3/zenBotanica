@@ -13,7 +13,7 @@ const AssignBox = ({ task, caretakers, onDone }) => {
   const [note, setNote] = useState('');
 
   const handleAssign = async () => {
-    if (!pick) { setNote('Choose a retainer first.'); return; }
+    if (!pick) { setNote('Choose a caretaker first.'); return; }
     setBusy(true);
     setNote('');
     try {
@@ -29,7 +29,7 @@ const AssignBox = ({ task, caretakers, onDone }) => {
     <div className="mt-3 flex flex-wrap items-center gap-2">
       {caretakers.length > 0 ? (
         <select value={pick} onChange={(e) => setPick(e.target.value)} className="rounded-lg border border-border bg-card p-2 text-sm">
-          <option value="">Choose a retainer</option>
+          <option value="">Choose a caretaker</option>
           {caretakers.map((c) => (
             <option key={c.userId} value={c.userId}>{c.Fname} {c.Lname}</option>
           ))}
@@ -39,7 +39,7 @@ const AssignBox = ({ task, caretakers, onDone }) => {
           type="number"
           value={pick}
           onChange={(e) => setPick(e.target.value)}
-          placeholder="Retainer user id"
+          placeholder="Caretaker user id"
           className="rounded-lg border border-border bg-card p-2 text-sm w-40"
         />
       )}
@@ -63,7 +63,7 @@ const VisitForm = ({ task, onDone }) => {
       await logVisit(task.id, condition, text.trim() || undefined);
       onDone();
     } catch (err) {
-      setNote(errorText(err, 'Could not log the visit'));
+      setNote(errorText(err, 'Could not log the check-in'));
       setBusy(false);
     }
   };
@@ -80,7 +80,7 @@ const VisitForm = ({ task, onDone }) => {
         placeholder="Note (optional)"
         className="flex-grow min-w-[10rem] rounded-lg border border-border bg-card p-2 text-sm"
       />
-      <button onClick={handleLog} disabled={busy} className="btn-primary disabled:opacity-50">Log visit</button>
+      <button onClick={handleLog} disabled={busy} className="btn-primary disabled:opacity-50">Log check-in</button>
       {note && <span className="text-xs text-red-500 w-full">{note}</span>}
     </div>
   );
@@ -103,10 +103,10 @@ const TaskCard = ({ task, plant, isCurator, caretakers, onChanged, index }) => {
         {task.visitAddress && <p className="flex items-center gap-2"><MapPin size={14} />{task.visitAddress}</p>}
         {assigned && (
           <p className={'flex items-center gap-2 ' + (overdue ? 'text-primary font-semibold' : '')}>
-            <CalendarClock size={14} /> {overdue ? 'Overdue since' : 'Next visit'} {formatDate(task.nextDueAt)}
+            <CalendarClock size={14} /> {overdue ? 'Thirsty since' : 'Next visit'} {formatDate(task.nextDueAt)}
           </p>
         )}
-        {!assigned && <p className="text-foreground/60">No retainer assigned yet.</p>}
+        {!assigned && <p className="text-foreground/60">No caretaker assigned yet.</p>}
         {assigned && isCurator && <p className="text-foreground/50">Retainer user id {task.caretakerId}</p>}
       </div>
 
@@ -135,7 +135,7 @@ const Visits = () => {
       found.forEach((p) => { if (p) map[p.id] = p; });
       setPlants(map);
     } catch (err) {
-      setError(errorText(err, 'Could not load visits'));
+      setError(errorText(err, 'Could not load check-ins'));
       setTasks([]);
     }
   }, []);
@@ -160,18 +160,18 @@ const Visits = () => {
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-10">
-      <h1 className="font-display text-3xl tracking-wide mb-1">Plant visits</h1>
+      <h1 className="font-display text-3xl tracking-wide mb-1">Plant check-ins</h1>
       <p className="text-sm text-foreground/60 mb-8">
-        {isCurator ? 'Assign retainers and follow every visit.' : 'Your plants to visit, soonest first.'}
+        {isCurator ? 'Assign caretakers and follow every check-in.' : 'Your plants to visit, soonest first.'}
       </p>
 
       {error && <p className="text-sm text-red-500 mb-4">{error}</p>}
       {tasks === null && <p className="text-foreground/50">Loading...</p>}
-      {tasks && list.length === 0 && <div className="content-card p-6 text-sm">Nothing to visit right now.</div>}
+      {tasks && list.length === 0 && <div className="content-card p-6 text-sm">Nothing to check in on right now.</div>}
 
       {isCurator && unassigned.length > 0 && (
         <>
-          <h2 className="font-display text-xl tracking-wide mb-3">Waiting for a retainer</h2>
+          <h2 className="font-display text-xl tracking-wide mb-3">Waiting for a caretaker</h2>
           <div className="space-y-4 mb-10">
             {unassigned.map((t, i) => (
               <TaskCard key={t.id} task={t} plant={plants[t.specimenId]} isCurator caretakers={caretakers} onChanged={load} index={i} />
@@ -182,7 +182,7 @@ const Visits = () => {
 
       {assigned.length > 0 && (
         <>
-          {isCurator && <h2 className="font-display text-xl tracking-wide mb-3">Scheduled visits</h2>}
+          {isCurator && <h2 className="font-display text-xl tracking-wide mb-3">Scheduled check-ins</h2>}
           <div className="space-y-4">
             {assigned.map((t, i) => (
               <TaskCard key={t.id} task={t} plant={plants[t.specimenId]} isCurator={isCurator} caretakers={caretakers} onChanged={load} index={i} />

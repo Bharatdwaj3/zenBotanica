@@ -67,7 +67,7 @@ const TendingsTable = ({
               <tr className="table-header-row">
                 <th className="p-4">Cover</th>
                 <th className="p-4">Plant</th>
-                <th className="p-4">Due Date</th>
+                <th className="p-4">Due back</th>
                 <th className="p-4">Status</th>
                 <th className="p-4">Penalty</th>
                 <th className="p-4"></th>
@@ -91,7 +91,7 @@ const TendingsTable = ({
                     <td className="p-4 text-foreground/60">{new Date(tending.dueAt).toLocaleDateString()}</td>
                     <td className="p-4">
                       {tending.returnedAt ? (
-                        <span className="text-green-600">Returned</span>
+                        <span className="text-green-600">Rehomed</span>
                       ) : wilting ? (
                         <span className="text-red-500">Wilting</span>
                       ) : (
@@ -113,7 +113,7 @@ const TendingsTable = ({
                             disabled={returningId === tending.id}
                             className="btn-outline-sm disabled:opacity-50"
                           >
-                            {returningId === tending.id ? 'Returning...' : 'Return'}
+                            {returningId === tending.id ? 'Rehoming…' : 'Rehome'}
                           </button>
                         )}
                         {!tending.returnedAt && !wilting && onExtend && (tending.extensionCount ?? 0) < MAX_EXTENSIONS && (
@@ -122,7 +122,7 @@ const TendingsTable = ({
                             disabled={extendingId === tending.id}
                             className="btn-outline-sm disabled:opacity-50"
                           >
-                            {extendingId === tending.id ? 'Extending...' : 'Extend'}
+                            {extendingId === tending.id ? 'Giving it more time…' : 'Extend the stay'}
                           </button>
                         )}
                         {onWaivePenalty && tending.penaltyAmount > 0 && (

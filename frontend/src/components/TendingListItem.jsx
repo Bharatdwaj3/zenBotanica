@@ -59,7 +59,7 @@ const TendingListItem = ({ tending, wilting, returning, onReturn, payingPenalty,
           disabled={returning}
           className="btn-primary-sm disabled:opacity-50"
         >
-          {returning ? 'Returning...' : 'Return'}
+          {returning ? 'Rehoming…' : 'Rehome'}
         </button>
       )}
     </motion.div>
