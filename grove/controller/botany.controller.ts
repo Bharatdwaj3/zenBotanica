@@ -1,5 +1,6 @@
 import type { Response, Request } from "express";
 import prisma from "../config/prisma-client.ts";
+import { findWikiByTitle } from "./wikititle.ts";
 
 const UA = "zenBotanica/1.0 (learning project)";
 const TTL_MS = 24 * 60 * 60 * 1000;
@@ -63,6 +64,7 @@ const getBotanyFacts = async (req: Request<{ id: string }>, res: Response): Prom
     // no page under the exact name: genus page, then a careful search, then Wikidata's one-liner
     if (!wiki && scientific.includes(" ")) wiki = standard(await getJson(wikiUrl(scientific.split(" ")[0])).catch(() => null));
     if (!wiki) wiki = await searchHit(name);
+    if (!wiki) wiki = await findWikiByTitle(title);
     const wd = wiki ? null : await wikidataLine(name);
     const sources: { name: string; url: string; note?: string }[] = [];
     if (matched) sources.push({ name: "GBIF Backbone Taxonomy", url: `https://www.gbif.org/species/${gbif.usageKey}` });

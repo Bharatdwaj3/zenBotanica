@@ -33,7 +33,7 @@ const BotanicalFacts = ({ specimenId }) => {
   return (
     <section className="mb-8 rounded-2xl border border-border bg-card p-5">
       <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
-        <Leaf size={16} /> {facts.subject === 'specimen' ? 'Field notes' : 'Botanical facts'}
+        <Leaf size={16} /> {facts.subject === 'specimen' ? 'Field notes' : facts.kingdom && facts.kingdom !== 'Plantae' ? 'Taxonomy' : 'Botanical facts'}
       </h2>
       {steps.length > 0 && (
         <ol className="mb-4 flex flex-wrap items-end gap-y-4">

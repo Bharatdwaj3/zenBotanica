@@ -1,5 +1,6 @@
 import type { Response, Request } from "express";
 import prisma from "../config/prisma-client.ts";
+import { findWikiByTitle } from "./wikititle.ts";
 
 // Context blocks built from free public sources (Wikipedia, Wiktionary, Wikidata), cached for a day.
 //   GET /specimen/:id/context   minerals: chemistry + geology; fauna/fungi/artifacts/unknown: etymology, history, culture
@@ -28,24 +29,11 @@ const recall = (key: string): any => {
   return hit && Date.now() - hit.at < TTL_MS ? hit.data : null;
 };
 
-const wikiUrl = (n: string) => `${WIKI}/api/rest_v1/page/summary/${encodeURIComponent(n.replace(/ /g, "_"))}`;
-const standard = (w: any) => (w && w.type === "standard" && w.extract ? w : null);
-const words = (t: string) => t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-
-// exact page title first, then a careful search (accept a hit only when every word of its title is in the query)
-const findWiki = async (names: string[]): Promise<any> => {
+// exact page title, shorter names and a careful search are all in wikititle.ts
+const findWiki = async (names: string[], allowSingleWord = true): Promise<any> => {
   for (const n of names.filter(Boolean)) {
-    const direct = standard(await safe(wikiUrl(n)));
-    if (direct) return direct;
-    const r = await safe(`${WIKI}/w/rest.php/v1/search/title?q=${encodeURIComponent(n)}&limit=3`);
-    const have = new Set(words(n));
-    for (const p of r?.pages ?? []) {
-      const tw = words(String(p.title || ""));
-      if (tw.length > 0 && tw.every((w) => have.has(w))) {
-        const hit = standard(await safe(wikiUrl(String(p.title))));
-        if (hit) return hit;
-      }
-    }
+    const hit = await findWikiByTitle(n, allowSingleWord);
+    if (hit) return hit;
   }
   return null;
 };
@@ -253,7 +241,7 @@ const getReference = async (req: Request, res: Response): Promise<void> => {
       return;
     }
     const trimmed = name.replace(/\b(seeds?|pack|block|set|kit)\b/gi, " ").replace(/\s+/g, " ").trim();
-    const wiki = await findWiki([name, trimmed !== name ? trimmed : ""]);
+    const wiki = await findWiki([name, trimmed !== name ? trimmed : ""], false);
     const data = wiki
       ? {
           available: true,
