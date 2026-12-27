@@ -31,7 +31,7 @@ const BotanicalFacts = ({ specimenId }) => {
   ].filter(([, value], i, all) => value && (i === 0 || value !== all[i - 1][1]));
 
   return (
-    <section className="mb-8 rounded-2xl border border-border bg-card p-5">
+    <section className="min-w-0">
       <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
         <Leaf size={16} /> {facts.subject === 'specimen' ? 'Field notes' : facts.kingdom && facts.kingdom !== 'Plantae' ? 'Taxonomy' : 'Botanical facts'}
       </h2>

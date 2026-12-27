@@ -4,6 +4,7 @@ import { getProducts } from '../util/shopApi';
 import ProductCard from './ProductCard';
 
 const SIX = 6;
+const hasImage = (p) => Boolean(p.imageUrl); // no monogram blocks in the mosaic: only products with a photo
 
 // Exactly six products: the ones linked to this plant first, then the rest of the shop, one category at a time,
 // starting at a different category (and a different product inside it) for each plant.
@@ -44,7 +45,7 @@ const GrowItYourself = ({ specimenId }) => {
         const all = await getProducts();
         const everything = Array.isArray(all.data) ? all.data : [];
         if (alive) {
-          setProducts(pickSix(list, everything, specimenId));
+          setProducts(pickSix(list.filter(hasImage), everything.filter(hasImage), specimenId));
           setLinked(isLinked);
         }
       } catch (err) {
@@ -60,7 +61,7 @@ const GrowItYourself = ({ specimenId }) => {
   if (products.length === 0) return null;
 
   return (
-    <section className="mt-12">
+    <section className="min-w-0">
       <div className="ornament-rule mb-6" aria-hidden="true" />
       <div className="flex items-end justify-between mb-4">
         <h2 className="font-display text-2xl tracking-wide">{linked ? 'Grow it yourself' : 'From the shop'}</h2>

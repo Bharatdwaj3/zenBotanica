@@ -4,31 +4,41 @@ import Plate from './Plate';
 import { getSpecimenContext } from '../util/groveApi';
 
 // Minerals: chemistry and geology. Fauna, fungi, artifacts and unknown specimens: word origin, history, cultural use.
-// Renders nothing for plants and when the free sources have nothing to say.
-const SpecimenContext = ({ specimenId }) => {
+// Renders nothing for plants and when the free sources have nothing to say; onAvailable tells the page which it is,
+// so the page can give the room to its neighbour. On desktop the panel is height-bound and scrolls inside.
+const SpecimenContext = ({ specimenId, onAvailable }) => {
   const [ctx, setCtx] = useState(null);
 
   useEffect(() => {
     let alive = true;
     setCtx(null);
     getSpecimenContext(specimenId)
-      .then((res) => { if (alive) setCtx(res.data); })
-      .catch(() => { if (alive) setCtx(null); });
+      .then((res) => {
+        if (!alive) return;
+        setCtx(res.data);
+        if (onAvailable) onAvailable(Boolean(res.data && res.data.available));
+      })
+      .catch(() => {
+        if (!alive) return;
+        setCtx(null);
+        if (onAvailable) onAvailable(false);
+      });
     return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [specimenId]);
 
   if (!ctx || !ctx.available) return null;
   const Icon = ctx.type === 'mineral' ? Gem : BookOpen;
 
   return (
-    <Plate className="p-6 md:p-8">
+    <Plate className="min-w-0 p-6 md:p-8 lg:max-h-[440px] lg:overflow-y-auto">
       <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
         <Icon size={16} /> {ctx.heading}
       </h2>
       {ctx.facts && ctx.facts.length > 0 && (
         <dl className="mb-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           {ctx.facts.map((f) => (
-            <div key={f.label}>
+            <div key={f.label} className="min-w-0">
               <dt className="font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50">{f.label}</dt>
               <dd className="font-accent text-lg italic">{f.value}</dd>
             </div>

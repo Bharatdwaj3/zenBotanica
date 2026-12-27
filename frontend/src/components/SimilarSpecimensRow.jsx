@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { Leaf, Plus } from 'lucide-react';
 
-export default function SimilarSpecimensRow({ title, specimens, emptyMessage }) {
+export default function SimilarSpecimensRow({ title, specimens, emptyMessage, tidy = false }) {
   const navigate = useNavigate();
 
   if (!specimens || specimens.length === 0) {
@@ -18,7 +18,11 @@ export default function SimilarSpecimensRow({ title, specimens, emptyMessage }) 
     );
   }
 
-  const visibleSpecimens = specimens.slice(0, 6);
+  // tidy: show 6, 3, 2 or 1 cards so a row is never left half empty
+  const count = tidy ? (specimens.length >= 6 ? 6 : specimens.length >= 3 ? 3 : specimens.length) : Math.min(6, specimens.length);
+  const visibleSpecimens = specimens.slice(0, count);
+  const GRID = { 6: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6', 3: 'grid-cols-3 lg:w-1/2', 2: 'grid-cols-2 lg:w-1/3', 1: 'grid-cols-1 w-1/2 sm:w-1/3 lg:w-1/6' };
+  const gridClass = tidy ? GRID[count] : GRID[6];
 
   return (
     <div className="mt-12">
@@ -32,7 +36,7 @@ export default function SimilarSpecimensRow({ title, specimens, emptyMessage }) 
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className={`grid min-w-0 gap-4 ${gridClass}`}>
         {Array.isArray(visibleSpecimens) && visibleSpecimens.map((specimen, index) => (
           <motion.article
             key={specimen.id}

@@ -12,6 +12,7 @@ import SimilarSpecimensRow from '../components/SimilarSpecimensRow';
 import Plate from '../components/Plate';
 import Stewardship from '../components/Stewardship';
 import SpecimenContext from '../components/SpecimenContext';
+import { isPlant } from '../util/kinds';
 
 const ContentDetails = () => {
   const { id } = useParams();
@@ -27,6 +28,7 @@ const ContentDetails = () => {
   const [error, setError] = useState('');
   const [similarByCultivator, setSimilarByCultivator] = useState([]);
   const [similarByKind, setSimilarByKind] = useState([]);
+  const [hasNotes, setHasNotes] = useState(null);
 
   const inWishlist = specimen ? wishlistItems.some((item) => item.specimenId === specimen.id) : false;
 
@@ -96,6 +98,11 @@ const ContentDetails = () => {
     );
   }
 
+  // Editorial mosaic helpers: the notes panel is for non-plants that have notes; the category shelf skips what the cultivator shelf shows
+  const showNotes = !isPlant(specimen) && hasNotes !== false;
+  const shownIds = new Set(similarByCultivator.slice(0, 6).map((s) => s.id));
+  const categoryRow = similarByKind.filter((s) => !shownIds.has(s.id) && s.id !== specimen.id);
+
   return (
     <div className="min-h-screen bg-background text-foreground pt-28 pb-20 px-6">
       <div className="mx-auto max-w-6xl">
@@ -122,10 +129,12 @@ const ContentDetails = () => {
           </div>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-          <div className="space-y-6 md:col-span-5 lg:col-span-4">
-            <Plate className="p-3">
-              <div className="relative aspect-[2/3] overflow-hidden rounded-b-md rounded-t-[7rem] bg-peach/60">
+        {/* Editorial mosaic: big image top-left, reading panels around it. Explicit placement on lg, one column below. */}
+        <div className="grid grid-cols-1 items-stretch gap-5 tabular-nums lg:grid-cols-12 [&_.plate]:rounded-[4px] [&_.plate]:border [&_.plate]:border-burnham/20 [&_.plate]:shadow-none [&_.content-card]:rounded-[4px] [&_.content-card]:shadow-none">
+          {/* image: the big top-left block */}
+          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <Plate className="flex h-full min-w-0 flex-col p-3">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-b-md rounded-t-[7rem] bg-peach/60 lg:aspect-auto lg:min-h-[26rem] lg:flex-1">
                 {specimen.coverUrl ? (
                   <img src={specimen.coverUrl} alt={specimen.title} className="h-full w-full object-cover mix-blend-multiply" />
                 ) : (
@@ -134,16 +143,36 @@ const ContentDetails = () => {
                   </div>
                 )}
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-temptress/90 px-4 py-2 font-display text-[0.7rem] font-bold uppercase tracking-[0.2em] text-ivory">
-                  <span className="inline-flex items-center gap-1"><Hash size={12} />{specimen.accessionNumber}</span>
+                  <span className="inline-flex min-w-0 items-center gap-1"><Hash size={12} />{specimen.accessionNumber}</span>
                   <span>Accession</span>
                 </div>
               </div>
             </Plate>
+          </div>
 
-            <Plate className="p-5">
-              <p className="mb-4 flex items-center gap-2 text-sm text-foreground/70">
+          {/* taxonomy: right column, first small block */}
+          <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1">
+            <Plate className="h-full min-w-0 space-y-4 p-6">
+              {(specimen.kind || []).length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <Tag size={16} className="text-foreground/55" />
+                  {specimen.kind.map((g) => (
+                    <span key={g} className="rounded-full bg-temptress px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">{g.replace('_', ' ')}</span>
+                  ))}
+                </div>
+              )}
+              {specimen.description && <p className="leading-relaxed text-foreground/75">{specimen.description}</p>}
+              <BotanicalFacts specimenId={specimen.id} />
+            </Plate>
+          </div>
+
+          {/* status: who looks after it, availability, primary action */}
+          <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-2">
+            <Plate className="h-full min-w-0 space-y-4 p-6">
+              <Stewardship specimen={specimen} />
+              <p className="flex items-center gap-2 text-sm text-foreground/70">
                 <Copy size={16} />
-                {specimen.availableStock} of {specimen.totalStock} copies available
+                <span className="tabular-nums">{specimen.availableStock} of {specimen.totalStock}</span> copies available
               </p>
               <div className="flex flex-wrap gap-3">
                 {isAdmin ? (
@@ -162,44 +191,33 @@ const ContentDetails = () => {
                   </button>
                 )}
               </div>
-              {tendMessage && <p className={`mt-4 text-sm font-medium ${tendMessage.includes('success') ? 'text-rainforest' : 'text-berry'}`}>{tendMessage}</p>}
+              {tendMessage && <p className={`text-sm font-medium ${tendMessage.includes('success') ? 'text-rainforest' : 'text-berry'}`}>{tendMessage}</p>}
             </Plate>
           </div>
 
-          <div className="space-y-6 md:col-span-7 lg:col-span-8">
-            {(specimen.kind || []).length > 0 && !specimen.description && (
-              <div className="flex flex-wrap items-center gap-2 px-1">
-                <Tag size={16} className="text-foreground/55" />
-                {specimen.kind.map((g) => (
-                  <span key={g} className="rounded-full bg-temptress px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">{g.replace('_', ' ')}</span>
-                ))}
-              </div>
-            )}
-            {specimen.description && (
-              <Plate className="p-6 md:p-8">
-                {(specimen.kind || []).length > 0 && (
-                  <div className="mb-4 flex flex-wrap items-center gap-2">
-                    <Tag size={16} className="text-foreground/55" />
-                    {specimen.kind.map((g) => (
-                      <span key={g} className="rounded-full bg-temptress px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">{g.replace('_', ' ')}</span>
-                    ))}
-                  </div>
-                )}
-                <p className="leading-relaxed text-foreground/75">{specimen.description}</p>
-              </Plate>
-            )}
-            <Plate className="p-6 md:p-8"><Stewardship specimen={specimen} /></Plate>
-            <Plate className="p-6 md:p-8"><BotanicalFacts specimenId={specimen.id} /></Plate>
-            <SpecimenContext specimenId={specimen.id} />
-            <Plate className="p-6 md:p-8"><GrowItYourself specimenId={specimen.id} /></Plate>
+          {/* notes: history, ecology, culture (non-plants only; height-bound, scrolls inside) */}
+          {showNotes && (
+            <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-3">
+              <SpecimenContext specimenId={specimen.id} onAvailable={setHasNotes} />
+            </div>
+          )}
+
+          {/* shop: the wide band under the image; takes the whole row when there is no notes panel */}
+          <div className={`min-w-0 lg:col-start-1 lg:row-start-3 ${showNotes ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
+            <Plate className="h-full min-w-0 overflow-hidden p-6 md:p-8">
+              <GrowItYourself specimenId={specimen.id} />
+            </Plate>
+          </div>
+
+          {/* foster: full-width form band */}
+          <div className="min-w-0 lg:col-span-12 lg:col-start-1 lg:row-start-4">
+            <Plate ledger className="h-full min-w-0 p-6 md:p-8"><FosterPlant specimen={specimen} /></Plate>
           </div>
         </div>
 
-        <Plate ledger className="mt-6 p-6 md:p-8"><FosterPlant specimen={specimen} /></Plate>
-
-        <div className="mt-10 space-y-2">
-          <SimilarSpecimensRow title="More from this cultivator" specimens={similarByCultivator} />
-          <SimilarSpecimensRow title="More in this category" specimens={similarByKind} />
+        <div className="mt-10 space-y-2 [&_.content-card]:rounded-[4px] [&_.content-card]:shadow-none">
+          <SimilarSpecimensRow title="More from this cultivator" specimens={similarByCultivator} tidy />
+          <SimilarSpecimensRow title="More in this category" specimens={categoryRow} tidy />
         </div>
       </div>
     </div>

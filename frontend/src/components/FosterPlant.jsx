@@ -16,7 +16,7 @@ const FosterPlant = ({ specimen }) => {
 
   if (!user) {
     return (
-      <section className="mt-12 content-card p-6">
+      <section className="min-w-0">
         <h2 className="font-display text-2xl tracking-wide mb-2">Foster this plant</h2>
         <p className="text-sm text-foreground/70">
           <Link to="/login" className="text-primary font-semibold">Sign in</Link> to foster a plant.
@@ -45,7 +45,7 @@ const FosterPlant = ({ specimen }) => {
   };
 
   return (
-    <section className="mt-12 content-card p-6">
+    <section className="min-w-0">
       <h2 className="font-display text-2xl tracking-wide mb-2 flex items-center gap-2">
         <Leaf size={22} /> Foster this plant
       </h2>
