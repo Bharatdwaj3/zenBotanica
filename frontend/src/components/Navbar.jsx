@@ -209,6 +209,16 @@ const Navbar = () => {
                               My plants
                             </Link>
                           )}
+                          {(user.role === 'caretaker' || user.role === 'merchant' || user.role === 'curator') && (
+                            <Link
+                              to="/supplies"
+                              onClick={() => setIsMenuOpen(false)}
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-foreground/5 hover:text-primary transition-colors"
+                            >
+                              <Package size={16} />
+                              Supplies
+                            </Link>
+                          )}
                           {(user.role === 'caretaker' || user.role === 'curator') && (
                             <Link
                               to="/visits"

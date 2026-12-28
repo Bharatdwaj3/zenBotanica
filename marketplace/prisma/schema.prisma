@@ -74,3 +74,19 @@ model shop_order_item {
   order     shop_order @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product   product    @relation(fields: [productId], references: [id])
 }
+
+model supply_request {
+  id          Int      @id @default(autoincrement())
+  specimenId  Int
+  productId   Int
+  quantity    Int      @default(1)
+  note        String?
+  status      String   @default("OPEN")
+  requestedBy Int
+  merchantId  Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@index([requestedBy])
+}

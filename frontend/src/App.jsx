@@ -18,6 +18,7 @@ import StaffShop from "./pages/StaffShop";
 import Wishlist from "./pages/Wishlist";
 import MyPlants from "./pages/MyPlants";
 import Visits from "./pages/Visits";
+import Supplies from "./pages/Supplies";
 import MyOrders from "./pages/MyOrders";
 import StaffOrders from "./pages/StaffOrders";
 
@@ -46,6 +47,7 @@ function App() {
               <Route path="/wishlist" element={<ProtectedRoute path="/wishlist"><Wishlist/></ProtectedRoute>}/>
               <Route path="/my-plants" element={<ProtectedRoute path="/my-plants"><MyPlants/></ProtectedRoute>}/>
               <Route path="/visits" element={<ProtectedRoute path="/visits"><Visits/></ProtectedRoute>}/>
+              <Route path="/supplies" element={<ProtectedRoute path="/supplies"><Supplies/></ProtectedRoute>}/>
               <Route path="/orders" element={<ProtectedRoute path="/orders"><MyOrders/></ProtectedRoute>}/>
               <Route path="/staff/orders" element={<ProtectedRoute path="/staff/orders"><StaffOrders/></ProtectedRoute>}/>
 

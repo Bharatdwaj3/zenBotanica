@@ -62,3 +62,10 @@ export const setOrderFulfilment = (id, fulfilment, trackingNote) =>
 export const getAllProducts = () => shopApi.get('/product/all');
 export const createProduct = (data) => shopApi.post('/product', data);
 export const updateProduct = (id, data) => shopApi.patch(`/product/${id}`, data);
+
+// Supply requests (caretaker asks, merchant accepts and delivers, curator oversees)
+export const getSupplyRequests = () => shopApi.get('/listing/supply');
+export const requestSupply = (data) => shopApi.post('/listing/supply', data);
+export const acceptSupply = (id) => shopApi.patch(`/listing/supply/${id}/accept`);
+export const deliverSupply = (id) => shopApi.patch(`/listing/supply/${id}/deliver`);
+export const cancelSupply = (id) => shopApi.patch(`/listing/supply/${id}/cancel`);
