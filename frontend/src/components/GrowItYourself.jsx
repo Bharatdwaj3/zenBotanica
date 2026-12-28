@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getProducts } from '../util/shopApi';
+import { getKit } from '../util/groveApi';
 import ProductCard from './ProductCard';
 
 const SIX = 6;
@@ -31,9 +32,10 @@ const pickSix = (linkedList, all, seed) => {
 };
 
 // Shows shop products linked to this plant; if none are linked yet, a few from the shop instead.
-const GrowItYourself = ({ specimenId }) => {
+const GrowItYourself = ({ specimenId, refreshKey = 0 }) => {
   const [products, setProducts] = useState([]);
   const [linked, setLinked] = useState(false);
+  const [hasKit, setHasKit] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -44,9 +46,15 @@ const GrowItYourself = ({ specimenId }) => {
         const isLinked = list.length > 0;
         const all = await getProducts();
         const everything = Array.isArray(all.data) ? all.data : [];
+        // the approved kit for this plant goes first, whatever the photos look like
+        const kitRes = await getKit(specimenId).catch(() => ({ data: [] }));
+        const kitIds = new Set((Array.isArray(kitRes.data) ? kitRes.data : []).map((k) => k.productId));
+        const kit = everything.filter((p) => kitIds.has(p.id));
+        const rest = list.filter((p) => hasImage(p) && !kitIds.has(p.id));
         if (alive) {
-          setProducts(pickSix(list.filter(hasImage), everything.filter(hasImage), specimenId));
+          setProducts(pickSix([...kit, ...rest], everything.filter(hasImage), specimenId));
           setLinked(isLinked);
+          setHasKit(kit.length > 0);
         }
       } catch (err) {
         if (alive) setProducts([]);
@@ -56,7 +64,7 @@ const GrowItYourself = ({ specimenId }) => {
     return () => {
       alive = false;
     };
-  }, [specimenId]);
+  }, [specimenId, refreshKey]);
 
   if (products.length === 0) return null;
 
@@ -64,7 +72,7 @@ const GrowItYourself = ({ specimenId }) => {
     <section className="min-w-0">
       <div className="ornament-rule mb-6" aria-hidden="true" />
       <div className="flex items-end justify-between mb-4">
-        <h2 className="font-display text-2xl tracking-wide">{linked ? 'Grow it yourself' : 'From the shop'}</h2>
+        <h2 className="font-display text-2xl tracking-wide">{hasKit ? 'Kit for this plant' : linked ? 'Grow it yourself' : 'From the shop'}</h2>
         <Link to="/shop" className="text-sm text-primary font-semibold">Visit the shop</Link>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">

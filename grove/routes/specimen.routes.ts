@@ -1,4 +1,5 @@
 import { getBotanyFacts } from '../controller/botany.controller.ts';
+import { getKit, getKitQueue, suggestKit, withdrawKit, decideKit } from '../controller/kit.controller.ts';
 import { getSpecimenContext, getReference } from '../controller/reference.controller.ts';
 import { Router } from 'express';
 import { authUser } from '../middleware/auth.middleware.ts';
@@ -17,6 +18,11 @@ router.get('/:id', getSpecimen);
 router.get('/:id/similar', getSimilarSpecimens);
 router.get("/:id/botany", getBotanyFacts);
 router.get("/:id/context", getSpecimenContext);
+router.get('/:id/kit', getKit);
+router.get('/:id/kit/queue', authUser, getKitQueue);
+router.post('/:id/kit', authUser, checkPermission('suggestKit'), suggestKit);
+router.delete('/:id/kit/:kitId', authUser, checkPermission('suggestKit'), withdrawKit);
+router.patch('/:id/kit/:kitId', authUser, checkPermission('decideKit'), decideKit);
 
 router.post('/', authUser, checkPermission('addSpecimen'), registerSpecimen);
 router.put('/:id', authUser, checkPermission('editSpecimen'), updateSpecimen);

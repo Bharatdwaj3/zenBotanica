@@ -61,3 +61,10 @@ export const removeFromWishlist = (specimenId) => groveApi.delete(`/wishlist/${s
 export const getBotanyFacts = (id) => groveApi.get(`/specimen/${id}/botany`);
 export const getSpecimenContext = (id) => groveApi.get(`/specimen/${id}/context`);
 export const getProductReference = (name) => groveApi.get('/specimen/reference', { params: { name } });
+
+// Plant kit (equipment list): merchants suggest, the plant's botanist decides
+export const getKit = (id) => groveApi.get(`/specimen/${id}/kit`);
+export const getKitQueue = (id) => groveApi.get(`/specimen/${id}/kit/queue`);
+export const suggestKit = (id, productId, note) => groveApi.post(`/specimen/${id}/kit`, { productId, note });
+export const withdrawKit = (id, kitId) => groveApi.delete(`/specimen/${id}/kit/${kitId}`);
+export const decideKit = (id, kitId, decision) => groveApi.patch(`/specimen/${id}/kit/${kitId}`, { decision });

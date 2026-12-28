@@ -73,3 +73,18 @@ model wishlist_item {
 
   @@unique([userId, specimenId])
 }
+
+model specimen_kit {
+  id          Int       @id @default(autoincrement())
+  specimenId  Int
+  productId   Int
+  note        String?
+  status      String    @default("SUGGESTED")
+  suggestedBy Int
+  decidedBy   Int?
+  createdAt   DateTime  @default(now())
+  decidedAt   DateTime?
+
+  @@unique([specimenId, productId])
+  @@index([specimenId, status])
+}

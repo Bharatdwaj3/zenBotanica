@@ -12,6 +12,7 @@ import SimilarSpecimensRow from '../components/SimilarSpecimensRow';
 import Plate from '../components/Plate';
 import Stewardship from '../components/Stewardship';
 import SpecimenContext from '../components/SpecimenContext';
+import KitDesk from '../components/KitDesk';
 import { isPlant } from '../util/kinds';
 
 const ContentDetails = () => {
@@ -29,6 +30,7 @@ const ContentDetails = () => {
   const [similarByCultivator, setSimilarByCultivator] = useState([]);
   const [similarByKind, setSimilarByKind] = useState([]);
   const [hasNotes, setHasNotes] = useState(null);
+  const [kitTick, setKitTick] = useState(0);
 
   const inWishlist = specimen ? wishlistItems.some((item) => item.specimenId === specimen.id) : false;
 
@@ -207,7 +209,8 @@ const ContentDetails = () => {
           {/* shop: the wide band under the image; takes the whole row when there is no notes panel */}
           <div className={`min-w-0 lg:col-start-1 lg:row-start-3 ${showNotes ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
             <Plate className="h-full min-w-0 overflow-hidden p-6 md:p-8">
-              <GrowItYourself specimenId={specimen.id} />
+              <GrowItYourself specimenId={specimen.id} refreshKey={kitTick} />
+              <KitDesk specimen={specimen} onChanged={() => setKitTick((n) => n + 1)} />
             </Plate>
           </div>
 
