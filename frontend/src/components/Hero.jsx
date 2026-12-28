@@ -86,7 +86,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="relative z-20 min-w-0 max-w-md lg:w-[40%] lg:max-w-none lg:pr-10"
+          className="relative z-20 min-w-0 max-w-md [text-shadow:0_1px_14px_rgba(0,40,27,0.9)] lg:w-[40%] lg:max-w-none lg:pr-10"
         >
           <p className="mb-5 font-accent text-xl italic text-peach">One grove card, every format.</p>
 
