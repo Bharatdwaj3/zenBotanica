@@ -31,7 +31,7 @@ const SpecimenContext = ({ specimenId, onAvailable }) => {
   const Icon = ctx.type === 'mineral' ? Gem : BookOpen;
 
   return (
-    <Plate className="min-w-0 p-6 md:p-8 lg:max-h-[440px] lg:overflow-y-auto">
+    <Plate className="min-w-0 p-6 md:p-8 lg:h-full lg:overflow-y-auto">
       <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
         <Icon size={16} /> {ctx.heading}
       </h2>

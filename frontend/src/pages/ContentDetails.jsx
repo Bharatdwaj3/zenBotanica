@@ -197,8 +197,8 @@ const ContentDetails = () => {
 
           {/* notes: history, ecology, culture (non-plants only; height-bound, scrolls inside) */}
           {showNotes && (
-            <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-3">
-              <SpecimenContext specimenId={specimen.id} onAvailable={setHasNotes} />
+            <div className="relative min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-3 lg:min-h-[24rem]">
+              <div className="lg:absolute lg:inset-0"><SpecimenContext specimenId={specimen.id} onAvailable={setHasNotes} /></div>
             </div>
           )}
 
