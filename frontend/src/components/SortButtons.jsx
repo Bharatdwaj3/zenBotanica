@@ -1,3 +1,4 @@
+// obsolete for nam-bonsai lane: Explore now uses util/exploreTabs.js and its own tab bar (kept, not deleted)
 import React from 'react';
 import { Filter, TrendingUp, Clock, Star } from 'lucide-react';
 
