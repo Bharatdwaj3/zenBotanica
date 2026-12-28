@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Leaf, Users } from 'lucide-react';
 import { HeroCollage } from './HeroCollage.jsx';
-import DispersionHeaderMedia from './DispersionHeaderMedia';
-import leafMask from '../assets/masks/leaf-dispersion.svg';
+import HeroBackdrop from './HeroBackdrop';
+import leafPanel from '../assets/masks/leaf-panel.svg';
 import Vine from './Vine';
 import Flourish from './Flourish';
 
@@ -58,7 +58,7 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
   const photo = collageSpecimens.find((s) => s?.coverUrl); // the botanical photograph that disperses into leaves
 
   return (
-    <header className="paper relative grid min-h-[calc(100vh-5rem)] w-full grid-cols-1 overflow-x-hidden lg:grid-cols-[minmax(11rem,24%)_1fr]">
+    <header className="paper relative grid min-w-0 min-h-[calc(100vh-5rem)] w-full grid-cols-1 overflow-x-hidden lg:grid-cols-[minmax(11rem,24%)_minmax(0,1fr)]">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
@@ -74,18 +74,19 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
         <div className="hidden h-3 lg:block" aria-hidden="true" />
       </motion.div>
 
-      <div className="hero-stage relative flex flex-col px-6 py-12 text-peach lg:flex-row lg:items-center lg:px-12 xl:px-16">
-        <div className="pointer-events-none absolute inset-4 z-0 border border-indochine/50" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-6 z-0 border border-indochine/25" aria-hidden="true" />
+      <div className="hero-stage relative flex min-w-0 flex-col overflow-hidden px-6 py-12 text-peach lg:flex-row lg:items-center lg:px-12 xl:px-16">
+        {photo && <HeroBackdrop src={photo.coverUrl} maskUrl={leafPanel} />}
+        <div className="pointer-events-none absolute inset-4 z-[15] border border-indochine/50" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-6 z-[15] border border-indochine/25" aria-hidden="true" />
 
         <Flourish name="vine" className="pointer-events-none absolute left-0 top-0 z-30 hidden w-64 -translate-x-1/4 text-indochine lg:block" opacity={0.9} />
-        <Flourish name="corner" flipX className="pointer-events-none absolute right-6 top-6 z-0 hidden w-36 text-indochine lg:block" opacity={0.35} />
+        <Flourish name="corner" flipX className="pointer-events-none absolute right-6 top-6 z-[15] hidden w-36 text-indochine lg:block" opacity={0.35} />
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="relative z-20 max-w-md lg:w-[40%] lg:max-w-none lg:pr-10"
+          className="relative z-20 min-w-0 max-w-md lg:w-[40%] lg:max-w-none lg:pr-10"
         >
           <p className="mb-5 font-accent text-xl italic text-peach">One grove card, every format.</p>
 
@@ -118,15 +119,14 @@ export const Hero = ({ spotlightSpecimen, floatingSpecimens = [], collageSpecime
         </motion.div>
 
         {photo && (
-          <DispersionHeaderMedia src={photo.coverUrl} alt={photo.title} maskUrl={leafMask} className="relative z-10 mt-10 h-72 sm:h-96 lg:hidden" />
+          <div className="relative z-10 -mx-6 -mb-12 mt-10 h-72 min-w-0 overflow-hidden sm:h-96 lg:hidden">
+            <img src={photo.coverUrl} alt={photo.title} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-burnham to-transparent" />
+          </div>
         )}
 
-        <div className="relative z-10 hidden min-h-[34rem] flex-1 items-center justify-center lg:flex">
-          {photo ? (
-            <DispersionHeaderMedia src={photo.coverUrl} alt={photo.title} maskUrl={leafMask} className="absolute inset-0" />
-          ) : (
-            <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />
-          )}
+        <div className="relative z-20 hidden min-h-[34rem] min-w-0 flex-1 items-center justify-center lg:flex">
+          {!photo && <HeroCollage specimens={collageSpecimens} dimmed={Boolean(spotlightSpecimen)} />}
 
           {spotlightSpecimen && (
             <div className="relative z-10 flex items-end">

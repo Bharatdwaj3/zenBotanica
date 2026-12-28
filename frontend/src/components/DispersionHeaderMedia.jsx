@@ -1,3 +1,4 @@
+// obsolete for nam-bonsai lane: the hero now uses HeroBackdrop (photo behind, Burnham panel masked); kept, not deleted
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
