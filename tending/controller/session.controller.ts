@@ -153,6 +153,7 @@ const returnPlant = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const tendingId = Number(req.params.id);
     const userId = req.user?.id;
+    // obsolete for nam-bonsai lane: "admin" is a retired role, kept so older accounts still work.
     const isAdmin = req.user?.role === "admin";
 
     const careSession = await prisma.tending.findUnique({ where: { id: tendingId } });
@@ -263,6 +264,7 @@ const extendTending = async (req: AuthRequest, res: ExpressResponse): Promise<vo
   try {
     const tendingId = Number(req.params.id);
     const userId = req.user?.id;
+    // obsolete for nam-bonsai lane: "admin" is a retired role, kept so older accounts still work.
     const isAdmin = req.user?.role === "admin";
 
     const careSession = await prisma.tending.findUnique({ where: { id: tendingId } });

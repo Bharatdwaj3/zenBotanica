@@ -164,7 +164,7 @@ export const logCareVisit = async (req: AuthRequest, res: Response): Promise<voi
     }
     const isAssigned = task.caretakerId != null && task.caretakerId === userId;
     if (isAssigned === false && role !== "curator") {
-      res.status(403).json({ message: "Only the assigned retainer can log a visit" });
+      res.status(403).json({ message: "Only the assigned caretaker can log a visit" });
       return;
     }
 

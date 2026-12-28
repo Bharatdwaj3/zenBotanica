@@ -96,6 +96,7 @@ export const cancelSupply = async (req: AuthRequest, res: Response): Promise<voi
     if (bad(id) || userId == null) { res.status(400).json({ message: "Invalid request" }); return; }
     const row = await prisma.supply_request.findUnique({ where: { id } });
     if (row == null) { res.status(404).json({ message: "Request not found" }); return; }
+    // obsolete for nam-bonsai lane: "admin" is a retired role, kept so older accounts still work.
     const isStaff = role === "curator" || role === "admin";
     const own = role === "caretaker" && row.requestedBy === userId && row.status === "OPEN";
     if (!isStaff && !own) { res.status(403).json({ message: "You can only cancel your own open requests" }); return; }

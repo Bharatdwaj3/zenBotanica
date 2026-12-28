@@ -229,7 +229,7 @@ const Navbar = () => {
                               Plant visits
                             </Link>
                           )}
-                          {(user.role === 'apprentice' || user.role === 'apprentice_botanist' || user.role === 'botanist' || user.role === 'caretaker' || user.role === 'curator' || user.role === 'admin') && (
+                          {(user.role === 'apprentice' || user.role === 'apprentice_botanist' || user.role === 'botanist' || user.role === 'caretaker' || user.role === 'tourist' || user.role === 'curator' || user.role === 'admin') && (
                             <Link
                               to="/orders"
                               onClick={() => setIsMenuOpen(false)}

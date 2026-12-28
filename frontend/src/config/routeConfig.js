@@ -7,6 +7,7 @@ export const protectedRoutes = {
   '/read/:id': 'any',
   '/wishlist': 'any',
   '/cart': 'any',
+  // obsolete for nam-bonsai lane: 'masters' and 'admin' are retired roles, still listed below for the other lanes.
   '/staff/new': ['curator', 'masters'],
   '/staff/shop': ['curator', 'admin'],
   '/my-plants': ['apprentice', 'botanist', 'apprentice_botanist', 'tourist'],

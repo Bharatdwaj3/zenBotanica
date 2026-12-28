@@ -10,7 +10,7 @@ import { getProducts, SHOP_CATEGORIES } from '../util/shopApi';
 import { getSpecimen } from '../util/groveApi';
 import { addProductToBasket } from '../store/cartSlice';
 
-const SHOPPER_ROLES = ['apprentice', 'botanist', 'caretaker', 'curator', 'admin'];
+const SHOPPER_ROLES = ['apprentice', 'apprentice_botanist', 'botanist', 'caretaker', 'tourist', 'curator', 'admin'];
 
 const ProductDetail = () => {
   const { id } = useParams();

@@ -7,7 +7,7 @@ import ProductPlaceholder from './ProductPlaceholder';
 import { addProductToBasket } from '../store/cartSlice';
 import { SHOP_CATEGORIES } from '../util/shopApi';
 
-const SHOPPER_ROLES = ['apprentice', 'botanist', 'caretaker', 'curator', 'admin'];
+const SHOPPER_ROLES = ['apprentice', 'apprentice_botanist', 'botanist', 'caretaker', 'tourist', 'curator', 'admin'];
 
 const ProductCard = ({ product, index = 0 }) => {
   const dispatch = useDispatch();

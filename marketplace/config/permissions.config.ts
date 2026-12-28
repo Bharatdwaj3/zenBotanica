@@ -3,7 +3,7 @@ const PERMISSIONS: Record<string, string[]> = {
   admin: ['certifyProduct', 'approveListing', 'listProducts', 'listListings', 'createProduct', 'manageProducts', 'shopBuy', 'manageOrders'],
   farmer: ['createProduct', 'listProducts'],
   merchant: ['createListing', 'listListings', 'viewSales', 'listSupply', 'fulfilSupply'],
-  tourist: ['listProducts', 'viewProduct'],
+  tourist: ['listProducts', 'viewProduct', 'shopBuy'],
   apprentice: ['shopBuy'],
   botanist: ['shopBuy'],
   apprentice_botanist: ['shopBuy'],

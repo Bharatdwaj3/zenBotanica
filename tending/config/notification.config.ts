@@ -88,7 +88,7 @@ export const notifyFosterMaster = async (userId: number, specimenId: number, kin
       `The monthly fee of Rs ${FOSTER_FEE_RUPEES} for fostering "${title}" falls due on ${date.toDateString()}. You can pay it on the My plants page. If it is not paid, visits pause after the due date and the plant is recalled ${GRACE_DAYS} days later.`);
   } else if (kind === 'paused') {
     await sendNotice(kind, userId, `Visits paused: "${title}"`,
-      `The fee for fostering "${title}" is overdue, so retainer visits are paused. Pay Rs ${FOSTER_FEE_RUPEES} on the My plants page to restart them. If it stays unpaid, the plant will be recalled on ${date.toDateString()}.`);
+      `The fee for fostering "${title}" is overdue, so caretaker visits are paused. Pay Rs ${FOSTER_FEE_RUPEES} on the My plants page to restart them. If it stays unpaid, the plant will be recalled on ${date.toDateString()}.`);
   } else {
     await sendNotice(kind, userId, `Plant recalled: "${title}"`,
       `The fee for fostering "${title}" was not paid within ${GRACE_DAYS} days of the due date, so the plant has been recalled and the loan has ended.`);
@@ -99,5 +99,5 @@ export const notifyRetainer = async (userId: number | null, specimenId: number, 
   if (userId === null) return;
   const title = await lookupTitle(specimenId);
   await sendNotice('retainer', userId, `New plant to visit: "${title}"`,
-    `You are now the retainer for "${title}". Please visit it every ${intervalDays} days and log each visit on the Plant visits page.${address ? ` Visit address: ${address}` : ''}`);
+    `You are now the caretaker for "${title}". Please visit it every ${intervalDays} days and log each visit on the Plant visits page.${address ? ` Visit address: ${address}` : ''}`);
 };
