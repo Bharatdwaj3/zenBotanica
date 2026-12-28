@@ -100,6 +100,8 @@ const ContentDetails = () => {
 
   // Editorial mosaic helpers: the notes panel is for non-plants that have notes; the category shelf skips what the cultivator shelf shows
   const showNotes = !isPlant(specimen) && hasNotes !== false;
+  // only these roles can tend a plant; tourists foster instead (the panel below), the rest just look
+  const canTend = !user || ['apprentice', 'botanist', 'apprentice_botanist'].includes(user.role);
   const shownIds = new Set(similarByCultivator.slice(0, 6).map((s) => s.id));
   const categoryRow = similarByKind.filter((s) => !shownIds.has(s.id) && s.id !== specimen.id);
 
@@ -179,11 +181,11 @@ const ContentDetails = () => {
                   <button onClick={() => navigate(`/staff/new?edit=${id}`)} className="btn-primary">
                     Edit Plant
                   </button>
-                ) : (
+                ) : canTend ? (
                   <button onClick={handleTend} disabled={tending || specimen.availableStock === 0} className="btn-primary disabled:opacity-50">
                     {tending ? 'Tending...' : 'Tend Plant'}
                   </button>
-                )}
+                ) : null}
 
                 {specimen.pdfUrl && (
                   <button onClick={() => navigate(`/read/${id}`)} className="btn-outline">

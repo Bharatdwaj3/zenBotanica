@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { Leaf } from 'lucide-react';
 import { FOSTER_ROLES, FOSTER_FEE_RUPEES, fosterPlant, errorText } from '../util/fosterApi';
 
-// "Foster this plant" panel on a plant page. Only apprentices and botanists can foster.
+// "Foster this plant" panel on a plant page. Only tourists can foster.
 const FosterPlant = ({ specimen }) => {
   const { user } = useSelector((state) => state.avatar);
   const [address, setAddress] = useState('');

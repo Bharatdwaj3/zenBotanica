@@ -199,7 +199,7 @@ const Navbar = () => {
                               Manage shop
                             </Link>
                           )}
-                          {(user.role === 'apprentice' || user.role === 'apprentice_botanist' || user.role === 'botanist') && (
+                          {(user.role === 'apprentice' || user.role === 'apprentice_botanist' || user.role === 'botanist' || user.role === 'tourist') && (
                             <Link
                               to="/my-plants"
                               onClick={() => setIsMenuOpen(false)}

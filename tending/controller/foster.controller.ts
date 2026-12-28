@@ -42,7 +42,7 @@ const razorpay = new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KE
 // renewal date (the monthly fee attaches there in a later slice).
 const MAX_FOSTERED = 20;
 const VISIT_INTERVAL_DAYS = 3;
-const FOSTER_ROLES = ["apprentice", "botanist", "apprentice_botanist"];
+const FOSTER_ROLES = ["tourist"];
 const CONDITIONS = ["healthy", "thirsty", "pests", "declining", "dead"];
 
 const addDays = (from: Date, days: number): Date => {
@@ -78,7 +78,7 @@ export const fosterPlant = async (req: AuthRequest, res: Response): Promise<void
       return;
     }
     if (FOSTER_ROLES.includes(role) === false) {
-      res.status(403).json({ message: "Your role is not permitted to foster plants" });
+      res.status(403).json({ message: "Only tourists can foster plants" });
       return;
     }
 
