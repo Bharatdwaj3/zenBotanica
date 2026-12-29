@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { ArrowLeft, BadgeCheck, Hash, ShoppingCart, Tag } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, ClipboardList, Hash, Lightbulb, ShoppingCart, Tag } from 'lucide-react';
 import Plate from '../components/Plate';
 import ProductCard from '../components/ProductCard';
 import ProductPlaceholder from '../components/ProductPlaceholder';
@@ -11,6 +11,41 @@ import { getSpecimen } from '../util/groveApi';
 import { addProductToBasket } from '../store/cartSlice';
 
 const SHOPPER_ROLES = ['apprentice', 'apprentice_botanist', 'botanist', 'caretaker', 'tourist', 'curator', 'admin'];
+
+// Short general notes per shop category, shown in the 'Good to know' panel (written for the garden, not from the database).
+const GOOD_TO_KNOW = {
+  seeds: [
+    'Sow in the season printed on the packet; most seeds do best in loose, well-drained soil.',
+    'Keep the soil evenly moist, never soaked, until the seedlings appear.',
+    'Store unopened packets somewhere cool, dry and out of direct sun.',
+  ],
+  'soil-feed': [
+    'Mix it into the top layer of soil or potting mix rather than leaving it in a heap on the surface.',
+    'Follow the dose on the pack: more feed is not better, and too much can scorch roots.',
+    'Close the bag after use and keep it dry between uses.',
+  ],
+  tools: [
+    'Wipe and dry the tool after each use so it stays sharp and rust-free.',
+    'Clean blades between plants so disease does not travel from one to the next.',
+    'Hang it up or store it in a dry place rather than leaving it outside.',
+  ],
+  planters: [
+    'Choose a pot with drainage holes so roots never sit in water.',
+    'When repotting, pick a size only a little bigger than the root ball.',
+    'Terracotta dries out faster than plastic, so water it a little more often.',
+  ],
+  irrigation: [
+    'Water early in the morning so less is lost to evaporation.',
+    'Drain and coil hoses after use; sun and kinks shorten their life.',
+    'Check fittings for leaks at the start of each season.',
+  ],
+  protection: [
+    'Fit covers and nets before the problem season, not after it has started.',
+    'Secure the edges so wind cannot lift them.',
+    'Lift a corner now and then to check for pests and damp underneath.',
+  ],
+};
+
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -107,8 +142,16 @@ const ProductDetail = () => {
 
   const catalogueNo = String(product.id).padStart(5, '0');
   const refShown = hasRef !== false;
-  const plantSpan = refShown ? 'lg:col-span-7' : 'lg:col-span-12';
-  const refSpan = plant ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-12 lg:col-start-1';
+  const tips = GOOD_TO_KNOW[product.category] || [];
+  const tipsSpan = refShown ? 'lg:col-span-7 lg:col-start-1' : 'lg:col-span-12 lg:col-start-1';
+  const refSpan = tips.length > 0 ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-12 lg:col-start-1';
+  const availability = outOfStock ? 'Out of stock' : product.stock <= 5 ? `Only ${product.stock} left` : product.stock < 30 ? 'In stock' : 'Plenty in stock';
+  const glance = [
+    ['Catalogue no.', catalogueNo],
+    ['Category', categoryLabel || 'Garden supplies'],
+    ['Availability', availability],
+    ['Certification', product.certified ? 'Certified' : 'Not certified'],
+  ];
   const shelf = (title, list) =>
     list.length === 0 ? null : (
       <section key={title} className="min-w-0">
@@ -164,9 +207,9 @@ const ProductDetail = () => {
             </Plate>
           </div>
 
-          {/* what it is: category, certification, description */}
-          <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1">
-            <Plate className="h-full min-w-0 space-y-4 p-6">
+          {/* right column: what it is (fills the height beside the photo) and a compact price panel */}
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+            <Plate className="flex min-w-0 flex-1 flex-col gap-4 p-6">
               <div className="flex flex-wrap items-center gap-2">
                 {categoryLabel && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-temptress px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">
@@ -179,13 +222,23 @@ const ProductDetail = () => {
                   </span>
                 )}
               </div>
-              {product.description && <p className="leading-relaxed text-foreground/75">{product.description}</p>}
+              {product.description && <p className="text-lg leading-relaxed text-foreground/80">{product.description}</p>}
+              <div className="mt-auto border-t border-burnham/15 pt-4">
+                <h2 className="mb-3 flex items-center gap-2 font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50">
+                  <ClipboardList size={14} /> At a glance
+                </h2>
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-3">
+                  {glance.map(([label, value]) => (
+                    <div key={label} className="min-w-0">
+                      <dt className="font-display text-[0.65rem] font-bold uppercase tracking-[0.18em] text-foreground/50">{label}</dt>
+                      <dd className="font-accent text-lg italic">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </Plate>
-          </div>
 
-          {/* price, stock, primary action */}
-          <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-2">
-            <Plate className="h-full min-w-0 space-y-4 p-6">
+            <Plate className="min-w-0 space-y-4 p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <span className="font-display text-3xl font-bold text-primary">₹{product.price}</span>
                 <span className={outOfStock ? 'font-semibold text-berry' : 'font-semibold text-rainforest'}>
@@ -206,9 +259,35 @@ const ProductDetail = () => {
             </Plate>
           </div>
 
+          {/* good to know: short general notes for this kind of product */}
+          {tips.length > 0 && (
+            <div className={`min-w-0 lg:row-start-3 ${tipsSpan}`}>
+              <Plate className="h-full min-w-0 p-6 md:p-8">
+                <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60">
+                  <Lightbulb size={16} /> Good to know
+                </h2>
+                <ul className="space-y-3">
+                  {tips.map((tip) => (
+                    <li key={tip} className="flex gap-3 leading-relaxed text-foreground/75">
+                      <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-temptress" />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Plate>
+            </div>
+          )}
+
+          {/* about: Wikipedia description (hidden when nothing is found) */}
+          {refShown && (
+            <div className={`min-w-0 lg:row-start-3 ${refSpan}`}>
+              <ProductReference name={product.name} onAvailable={setHasRef} />
+            </div>
+          )}
+
           {/* grows into: the plant this packet belongs to (only for seed packets tied to a plant) */}
           {plant && (
-            <div className={`min-w-0 lg:col-start-1 lg:row-start-3 ${plantSpan}`}>
+            <div className="min-w-0 lg:col-span-12 lg:col-start-1 lg:row-start-4">
               <Plate className="h-full min-w-0 p-6 md:p-8">
                 <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-foreground/55">Grows into</p>
                 <Link to={`/content/${plant.id}`} className="flex items-center gap-4">
@@ -222,13 +301,6 @@ const ProductDetail = () => {
                   </span>
                 </Link>
               </Plate>
-            </div>
-          )}
-
-          {/* about: Wikipedia description (hidden when nothing is found) */}
-          {refShown && (
-            <div className={`min-w-0 lg:row-start-3 ${refSpan}`}>
-              <ProductReference name={product.name} onAvailable={setHasRef} />
             </div>
           )}
         </div>
