@@ -193,6 +193,8 @@ const getSpecimenContext = async (req: Request<{ id: string }>, res: Response): 
       if (wiktEtym || etym) sections.push({ label: "Word origin", text: wiktEtym || (etym as string) });
       if (history) sections.push({ label: "History", text: history });
       if (culture) sections.push({ label: "Cultural use", text: culture });
+      // no headed sections in the article: show its opening paragraph so the panel is never empty when Wikipedia has the page
+      if (sections.length === 0 && wiktEtym === null && secs[0] && secs[0].body.length > 80) sections.push({ label: "About", text: clip(secs[0].body) });
       const ids: string[] = [];
       const wanted: [string, string][] = [["P31", "Kind of thing"], ["P279", "A type of"], ["P138", "Named after"], ["P2579", "Studied in"], ["P361", "Part of"]];
       const found: [string, string[]][] = wanted.map(([p, l]) => [l, claimItems(claims, p)]);

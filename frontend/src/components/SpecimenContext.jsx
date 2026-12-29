@@ -4,7 +4,7 @@ import Plate from './Plate';
 import { getSpecimenContext } from '../util/groveApi';
 
 // Minerals: chemistry and geology. Plants, fauna, fungi, artifacts and unknown specimens: word origin, history, cultural use.
-// Renders nothing when the free sources have nothing to say; onAvailable tells the page which it is,
+// Always renders: when the free sources have nothing to say the panel says so; onAvailable (optional) still tells the page,
 // so the page can give the room to its neighbour. On desktop the panel is height-bound and scrolls inside.
 const SpecimenContext = ({ specimenId, onAvailable }) => {
   const [ctx, setCtx] = useState(null);
@@ -27,7 +27,17 @@ const SpecimenContext = ({ specimenId, onAvailable }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [specimenId]);
 
-  if (!ctx || !ctx.available) return null;
+  const empty = !ctx || !ctx.available;
+  if (empty) {
+    return (
+      <Plate className="min-w-0 p-6 md:p-8 lg:h-full lg:overflow-y-auto">
+        <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground/60 mb-3">
+          <BookOpen size={16} /> Word, history &amp; culture
+        </h2>
+        <p className="leading-relaxed text-foreground/60">{ctx ? 'The free sources have nothing written on this one yet.' : 'Reading the sources…'}</p>
+      </Plate>
+    );
+  }
   const Icon = ctx.type === 'mineral' ? Gem : BookOpen;
 
   return (
