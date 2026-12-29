@@ -3,7 +3,7 @@ import prisma from "../config/prisma-client.ts";
 import { findWikiByTitle } from "./wikititle.ts";
 
 // Context blocks built from free public sources (Wikipedia, Wiktionary, Wikidata), cached for a day.
-//   GET /specimen/:id/context   minerals: chemistry + geology; fauna/fungi/artifacts/unknown: etymology, history, culture
+//   GET /specimen/:id/context   minerals: chemistry + geology; plants/fauna/fungi/artifacts/unknown: etymology, history, culture
 //   GET /specimen/reference     a short Wikipedia summary for a shop product, looked up by its name
 // Every lookup is optional: when a source has nothing, that part is left out and the page hides the block.
 
@@ -112,7 +112,7 @@ const labelsFor = async (ids: string[]): Promise<Record<string, string>> => {
   return out;
 };
 
-const isSpecimenPlant = (kinds: string[]) => kinds.some((k) => ["FLORA", "HERB", "SEED"].includes(k));
+// plants get the same word / history / culture block as every other specimen (only minerals are treated differently)
 
 const getSpecimenContext = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
   try {
@@ -132,7 +132,7 @@ const getSpecimenContext = async (req: Request<{ id: string }>, res: Response): 
     const title = String(specimen.title || "").trim();
     const scientific = String(specimen.scientificName || "").trim();
     const isMineral = kinds.includes("MINERAL");
-    if (!title || (isSpecimenPlant(kinds) && !isMineral)) {
+    if (!title) {
       res.status(200).json({ available: false });
       return;
     }

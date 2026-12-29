@@ -13,7 +13,6 @@ import Plate from '../components/Plate';
 import Stewardship from '../components/Stewardship';
 import SpecimenContext from '../components/SpecimenContext';
 import KitDesk from '../components/KitDesk';
-import { isPlant } from '../util/kinds';
 
 const ContentDetails = () => {
   const { id } = useParams();
@@ -100,8 +99,8 @@ const ContentDetails = () => {
     );
   }
 
-  // Editorial mosaic helpers: the notes panel is for non-plants that have notes; the category shelf skips what the cultivator shelf shows
-  const showNotes = !isPlant(specimen) && hasNotes !== false;
+  // Editorial mosaic helpers: the notes panel is for every specimen that has notes; the category shelf skips what the cultivator shelf shows
+  const showNotes = hasNotes !== false;
   // only these roles can tend a plant; tourists foster instead (the panel below), the rest just look
   const canTend = !user || ['apprentice', 'botanist', 'apprentice_botanist'].includes(user.role);
   const shownIds = new Set(similarByCultivator.slice(0, 6).map((s) => s.id));
@@ -199,7 +198,7 @@ const ContentDetails = () => {
             </Plate>
           </div>
 
-          {/* notes: history, ecology, culture (non-plants only; height-bound, scrolls inside) */}
+          {/* notes: history, ecology, culture (every specimen; height-bound, scrolls inside) */}
           {showNotes && (
             <div className="relative min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-3 lg:min-h-[24rem]">
               <div className="lg:absolute lg:inset-0"><SpecimenContext specimenId={specimen.id} onAvailable={setHasNotes} /></div>

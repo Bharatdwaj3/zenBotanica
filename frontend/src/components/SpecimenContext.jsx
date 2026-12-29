@@ -3,8 +3,8 @@ import { Gem, BookOpen } from 'lucide-react';
 import Plate from './Plate';
 import { getSpecimenContext } from '../util/groveApi';
 
-// Minerals: chemistry and geology. Fauna, fungi, artifacts and unknown specimens: word origin, history, cultural use.
-// Renders nothing for plants and when the free sources have nothing to say; onAvailable tells the page which it is,
+// Minerals: chemistry and geology. Plants, fauna, fungi, artifacts and unknown specimens: word origin, history, cultural use.
+// Renders nothing when the free sources have nothing to say; onAvailable tells the page which it is,
 // so the page can give the room to its neighbour. On desktop the panel is height-bound and scrolls inside.
 const SpecimenContext = ({ specimenId, onAvailable }) => {
   const [ctx, setCtx] = useState(null);
