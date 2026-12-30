@@ -51,8 +51,7 @@ model specimen {
   featured        Boolean   @default(false)
   weeklyBloom      Boolean   @default(false) @map("weeklyRead")
   deletedAt       DateTime?
-  tribe           String?
-  crossTribes     String[]  @default([])
+  metadata        Json      @default("{}")
   cartItems       cart_item[]
   wishlistItems   wishlist_item[]
 }
