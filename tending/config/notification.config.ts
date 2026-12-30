@@ -91,7 +91,7 @@ export const notifyFosterMaster = async (userId: number, specimenId: number, kin
       `The fee for fostering "${title}" is overdue, so caretaker visits are paused. Pay Rs ${FOSTER_FEE_RUPEES} on the My plants page to restart them. If it stays unpaid, the plant will be recalled on ${date.toDateString()}.`);
   } else {
     await sendNotice(kind, userId, `Plant recalled: "${title}"`,
-      `The fee for fostering "${title}" was not paid within ${GRACE_DAYS} days of the due date, so the plant has been recalled and the loan has ended.`);
+      `The fee for fostering "${title}" was not paid within ${GRACE_DAYS} days of the due date, so the plant has been recalled and the fostering has ended.`);
   }
 };
 

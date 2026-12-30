@@ -36,9 +36,9 @@ import { FOSTER_FEE_RUPEES, FOSTER_CYCLE_DAYS, FEE_WINDOW_DAYS, GRACE_DAYS } fro
 
 const razorpay = new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET });
 
-// FOSTERING: a long-term plant loan. The city dweller (foster-master) keeps the plant and does
+// FOSTERING: a long-term plant fostering. The city dweller (foster-master) keeps the plant and does
 // basic tasks; a retainer (caretaker) visits every VISIT_INTERVAL_DAYS and logs each visit.
-// A fostered loan has no 14-day due date and no late penalty; dueAt is just the monthly
+// A fostering has no 14-day due date and no late penalty; dueAt is just the monthly
 // renewal date (the monthly fee attaches there in a later slice).
 const MAX_FOSTERED = 20;
 const VISIT_INTERVAL_DAYS = 3;
@@ -101,13 +101,13 @@ export const fosterPlant = async (req: AuthRequest, res: Response): Promise<void
     }
 
     const now = new Date();
-    const loan = await prisma.tending.create({
+    const tending = await prisma.tending.create({
       data: { specimenId, userId, dueAt: addDays(now, FOSTER_CYCLE_DAYS), fostered: true, visitAddress },
     });
 
     const reserved = await adjustStock(specimenId, -1);
     if (reserved === false) {
-      await prisma.tending.delete({ where: { id: loan.id } });
+      await prisma.tending.delete({ where: { id: tending.id } });
       res.status(502).json({ message: "Could not reserve a plant right now, please try again" });
       return;
     }
@@ -116,17 +116,17 @@ export const fosterPlant = async (req: AuthRequest, res: Response): Promise<void
       const careTask = await prisma.care_task.create({
         data: {
           specimenId,
-          tendingId: loan.id,
+          tendingId: tending.id,
           caretakerId: await pickCaretaker(),
           taskType: "visit",
           intervalDays: VISIT_INTERVAL_DAYS,
           nextDueAt: addDays(now, VISIT_INTERVAL_DAYS),
         },
       });
-      void notifyRetainer(careTask.caretakerId, specimenId, loan.visitAddress ?? null, VISIT_INTERVAL_DAYS);
-      res.status(201).json({ loan, careTask });
+      void notifyRetainer(careTask.caretakerId, specimenId, tending.visitAddress ?? null, VISIT_INTERVAL_DAYS);
+      res.status(201).json({ tending, careTask });
     } catch (inner) {
-      await prisma.tending.delete({ where: { id: loan.id } });
+      await prisma.tending.delete({ where: { id: tending.id } });
       await adjustStock(specimenId, 1);
       throw inner;
     }
@@ -210,8 +210,8 @@ export const listCareVisits = async (req: AuthRequest, res: Response): Promise<v
 
     let allowed = role === "curator" || (task.caretakerId != null && task.caretakerId === userId);
     if (allowed === false && task.tendingId != null) {
-      const loan = await prisma.tending.findUnique({ where: { id: task.tendingId } });
-      allowed = loan != null && loan.userId === userId;
+      const tending = await prisma.tending.findUnique({ where: { id: task.tendingId } });
+      allowed = tending != null && tending.userId === userId;
     }
     if (allowed === false) {
       res.status(403).json({ message: "You cannot view visits for this plant" });
@@ -229,10 +229,10 @@ export const listCareVisits = async (req: AuthRequest, res: Response): Promise<v
   }
 };
 
-// What the foster-master owes for an open fostered loan right now, or null when no fee applies.
-export const feeInfo = (loan: any, now: Date = new Date()) => {
-  if (loan.fostered !== true || loan.returnedAt != null) return null;
-  const due = new Date(loan.dueAt);
+// What the foster-master owes for an open fostering right now, or null when no fee applies.
+export const feeInfo = (tending: any, now: Date = new Date()) => {
+  if (tending.fostered !== true || tending.returnedAt != null) return null;
+  const due = new Date(tending.dueAt);
   const windowStart = addDays(due, -FEE_WINDOW_DAYS);
   const status = now >= due ? "overdue" : now >= windowStart ? "due_soon" : "ok";
   return { amount: FOSTER_FEE_RUPEES, dueAt: due, status, graceEndsAt: addDays(due, GRACE_DAYS) };
@@ -241,14 +241,14 @@ export const feeInfo = (loan: any, now: Date = new Date()) => {
 // Starts (or resumes) the payment for this cycle's fee. The amount always comes from the server.
 export const createFeeOrder = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const loanId = Number(req.params.id);
+    const tendingId = Number(req.params.id);
     const userId = req.user?.id;
-    const loan = Number.isInteger(loanId) ? await prisma.tending.findUnique({ where: { id: loanId } }) : null;
-    if (loan == null || loan.userId !== userId) {
+    const tending = Number.isInteger(tendingId) ? await prisma.tending.findUnique({ where: { id: tendingId } }) : null;
+    if (tending == null || tending.userId !== userId) {
       res.status(404).json({ message: "Plant not found" });
       return;
     }
-    const info = feeInfo(loan);
+    const info = feeInfo(tending);
     if (info == null) {
       res.status(409).json({ message: "No fee is payable on this plant" });
       return;
@@ -259,9 +259,9 @@ export const createFeeOrder = async (req: AuthRequest, res: Response): Promise<v
     }
 
     let fee = await prisma.foster_fee.upsert({
-      where: { tendingId_periodEnd: { tendingId: loan.id, periodEnd: loan.dueAt } },
+      where: { tendingId_periodEnd: { tendingId: tending.id, periodEnd: tending.dueAt } },
       update: {},
-      create: { tendingId: loan.id, userId: loan.userId, amount: FOSTER_FEE_RUPEES, periodEnd: loan.dueAt },
+      create: { tendingId: tending.id, userId: tending.userId, amount: FOSTER_FEE_RUPEES, periodEnd: tending.dueAt },
     });
     if (fee.razorpayOrderId == null) {
       const order = await razorpay.orders.create({
@@ -299,7 +299,7 @@ export const verifyFee = async (req: AuthRequest, res: Response): Promise<void> 
     }
     if (fee.status === "PAID") {
       const same = await prisma.tending.findUnique({ where: { id: fee.tendingId } });
-      res.status(200).json({ fee, loan: same });
+      res.status(200).json({ fee, tending: same });
       return;
     }
 
@@ -318,18 +318,18 @@ export const verifyFee = async (req: AuthRequest, res: Response): Promise<void> 
         data: { status: "PAID", razorpayPaymentId: String(razorpay_payment_id), paidAt: now },
       });
       if (claimed.count === 0) return;
-      const loan = await tx.tending.findUnique({ where: { id: fee.tendingId } });
-      if (loan == null || loan.returnedAt != null) return;
-      await tx.tending.update({ where: { id: loan.id }, data: { dueAt: addDays(loan.dueAt, FOSTER_CYCLE_DAYS) } });
+      const tending = await tx.tending.findUnique({ where: { id: fee.tendingId } });
+      if (tending == null || tending.returnedAt != null) return;
+      await tx.tending.update({ where: { id: tending.id }, data: { dueAt: addDays(tending.dueAt, FOSTER_CYCLE_DAYS) } });
       await tx.care_task.updateMany({
-        where: { tendingId: loan.id, active: false },
+        where: { tendingId: tending.id, active: false },
         data: { active: true, nextDueAt: addDays(now, VISIT_INTERVAL_DAYS) },
       });
     });
 
     const done = await prisma.foster_fee.findUnique({ where: { id: fee.id } });
-    const loanNow = await prisma.tending.findUnique({ where: { id: fee.tendingId } });
-    res.status(200).json({ fee: done, loan: loanNow });
+    const tendingNow = await prisma.tending.findUnique({ where: { id: fee.tendingId } });
+    res.status(200).json({ fee: done, tending: tendingNow });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Payment verification failed";
     res.status(500).json({ message });

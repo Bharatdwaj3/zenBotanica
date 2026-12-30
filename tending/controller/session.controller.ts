@@ -76,7 +76,7 @@ const attemptTend = async (userId: number, userRole: string, specimenId: number)
   });
   const totalUnpaid = (unpaidCareSessionPenalties._sum.penaltyAmount || 0) + (unpaidIssuedPenalties._sum.amount || 0);
   if (totalUnpaid > MAX_UNPAID_PENALTIES) {
-    return { status: 403, body: { message: `You have unpaid penalties of ${totalUnpaid} — please clear them before borrowing` } };
+    return { status: 403, body: { message: `You have unpaid penalties of ${totalUnpaid} — please clear them before fostering another plant` } };
   }
 
   const dueAt = new Date();
@@ -204,8 +204,8 @@ const listMyCareSessions = async (req: AuthRequest, res: Response): Promise<void
     const tasks = fosteredIds.length > 0
       ? await prisma.care_task.findMany({ where: { tendingId: { in: fosteredIds } } })
       : [];
-    const taskByLoan = new Map(tasks.map((t: any) => [t.tendingId, t]));
-    res.status(200).json(careSessions.map((c: any) => ({ ...withWiltingInfo(c), careTask: taskByLoan.get(c.id) ?? null, fee: feeInfo(c) })));
+    const taskByTending = new Map(tasks.map((t: any) => [t.tendingId, t]));
+    res.status(200).json(careSessions.map((c: any) => ({ ...withWiltingInfo(c), careTask: taskByTending.get(c.id) ?? null, fee: feeInfo(c) })));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch careSessions";
     res.status(500).json({ message });

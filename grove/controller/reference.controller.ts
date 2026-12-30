@@ -128,7 +128,7 @@ const getSpecimenContext = async (req: Request<{ id: string }>, res: Response): 
       res.status(404).json({ message: "Specimen not found" });
       return;
     }
-    const kinds: string[] = ([] as unknown[]).concat(specimen.kind ?? specimen.genre ?? []).map((k) => String(k).toUpperCase());
+    const kinds: string[] = ([] as unknown[]).concat(specimen.kind ?? []).map((k) => String(k).toUpperCase());
     const title = String(specimen.title || "").trim();
     const scientific = String(specimen.scientificName || "").trim();
     const isMineral = kinds.includes("MINERAL");

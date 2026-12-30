@@ -16,7 +16,7 @@ model tending {
   id         Int       @id @default(autoincrement())
   specimenId Int
   userId     Int
-  tendedAt DateTime  @default(now()) @map("borrowedAt")
+  tendedAt DateTime  @default(now())
   dueAt      DateTime
   returnedAt DateTime?
   penaltyAmount Float     @default(0) @map("fineAmount")
@@ -24,7 +24,6 @@ model tending {
   fostered          Boolean   @default(false)
   endedReason       String?
   visitAddress      String?
-  @@map("loan")
 }
 model penalty {
   id         Int       @id @default(autoincrement())
@@ -35,7 +34,7 @@ model penalty {
   paid       Boolean   @default(false)
   waived     Boolean   @default(false)
   createdAt  DateTime  @default(now())
-  tendingId     Int?      @unique @map("loanId")
+  tendingId     Int?      @unique
   @@map("fine")
 }
 

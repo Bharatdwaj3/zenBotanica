@@ -56,7 +56,7 @@ const VisitForm = ({ task, onDone }) => {
   const [note, setNote] = useState('');
 
   const handleLog = async () => {
-    if (condition === 'dead' && !window.confirm('Mark this plant as dead? This closes the loan and cannot be undone.')) return;
+    if (condition === 'dead' && !window.confirm('Mark this plant as dead? This ends the fostering and cannot be undone.')) return;
     setBusy(true);
     setNote('');
     try {

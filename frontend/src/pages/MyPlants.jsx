@@ -4,13 +4,13 @@ import { motion } from 'framer-motion';
 import { Leaf, MapPin, CalendarClock, UserCheck, History, Wallet } from 'lucide-react';
 import { loadRazorpayScript } from '../util/razorpay';
 import {
-  getMyLoans, returnLoan, getVisits, getPlant, startFeePayment, verifyFeePayment,
+  getMyTendings, endTending, getVisits, getPlant, startFeePayment, verifyFeePayment,
   conditionLabel, errorText, formatDate,
 } from '../util/fosterApi';
 
-const PlantCard = ({ loan, plant, onChanged, index }) => {
-  const task = loan.careTask;
-  const active = !loan.returnedAt;
+const PlantCard = ({ tending, plant, onChanged, index }) => {
+  const task = tending.careTask;
+  const active = !tending.returnedAt;
   const overdue = active && task && task.caretakerId && new Date(task.nextDueAt) < new Date();
   const [open, setOpen] = useState(false);
   const [visits, setVisits] = useState(null);
@@ -36,7 +36,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
     setBusy(true);
     setNote('');
     try {
-      await returnLoan(loan.id);
+      await endTending(tending.id);
       onChanged();
     } catch (err) {
       setNote(errorText(err, 'Could not rehome the plant'));
@@ -44,7 +44,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
     }
   };
 
-  const fee = loan.fee;
+  const fee = tending.fee;
   const handlePay = async () => {
     setBusy(true);
     setNote('');
@@ -55,7 +55,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
         setBusy(false);
         return;
       }
-      const { data } = await startFeePayment(loan.id);
+      const { data } = await startFeePayment(tending.id);
       const rzp = new window.Razorpay({
         key: data.keyId,
         amount: data.order.amount,
@@ -102,7 +102,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
 
       <div className="flex-grow min-w-0">
         <h3 className="text-lg font-bold leading-snug">
-          {plant ? <Link to={`/content/${plant.id}`}>{plant.title}</Link> : `Plant #${loan.specimenId}`}
+          {plant ? <Link to={`/content/${plant.id}`}>{plant.title}</Link> : `Plant #${tending.specimenId}`}
         </h3>
         {plant?.scientificName && <p className="text-xs italic text-foreground/50">{plant.scientificName}</p>}
 
@@ -118,8 +118,8 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
                 Next visit {overdue ? 'was due ' : ''}{formatDate(task.nextDueAt)}
               </p>
             )}
-            {loan.visitAddress && (
-              <p className="flex items-center gap-2"><MapPin size={14} />{loan.visitAddress}</p>
+            {tending.visitAddress && (
+              <p className="flex items-center gap-2"><MapPin size={14} />{tending.visitAddress}</p>
             )}
             {fee && (
               <div className={'mt-2 rounded-lg border p-3 ' + (fee.status === 'overdue' ? 'border-primary' : 'border-border')}>
@@ -144,7 +144,7 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
           </div>
         ) : (
           <p className="mt-2 text-sm text-foreground/60">
-            {loan.endedReason === 'dead' ? 'This one didn’t make it. RIP, little sprout.' : loan.endedReason === 'lapsed' ? 'Recalled - the fee was not paid.' : 'Returned'} - {formatDate(loan.returnedAt)}
+            {tending.endedReason === 'dead' ? 'This one didn’t make it. RIP, little sprout.' : tending.endedReason === 'lapsed' ? 'Recalled - the fee was not paid.' : 'Returned'} - {formatDate(tending.returnedAt)}
           </p>
         )}
 
@@ -180,15 +180,15 @@ const PlantCard = ({ loan, plant, onChanged, index }) => {
 };
 
 const MyPlants = () => {
-  const [loans, setLoans] = useState(null);
+  const [tendings, setTendings] = useState(null);
   const [plants, setPlants] = useState({});
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
     try {
-      const res = await getMyLoans();
+      const res = await getMyTendings();
       const mine = (Array.isArray(res.data) ? res.data : []).filter((l) => l.fostered);
-      setLoans(mine);
+      setTendings(mine);
       const ids = [...new Set(mine.map((l) => l.specimenId))];
       const found = await Promise.all(ids.map((id) => getPlant(id).then((r) => r.data).catch(() => null)));
       const map = {};
@@ -196,14 +196,14 @@ const MyPlants = () => {
       setPlants(map);
     } catch (err) {
       setError(errorText(err, 'Could not load your plants'));
-      setLoans([]);
+      setTendings([]);
     }
   }, []);
 
   useEffect(() => { load(); }, [load]);
 
-  const active = (loans || []).filter((l) => !l.returnedAt);
-  const past = (loans || []).filter((l) => l.returnedAt);
+  const active = (tendings || []).filter((l) => !l.returnedAt);
+  const past = (tendings || []).filter((l) => l.returnedAt);
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-10">
@@ -213,9 +213,9 @@ const MyPlants = () => {
       </p>
 
       {error && <p className="text-sm text-red-500 mb-4">{error}</p>}
-      {loans === null && <p className="text-foreground/50">Loading...</p>}
+      {tendings === null && <p className="text-foreground/50">Loading...</p>}
 
-      {loans && active.length === 0 && (
+      {tendings && active.length === 0 && (
         <div className="content-card p-6 text-sm">
           You are not fostering any plants yet. <Link to="/explore" className="text-primary font-semibold">Explore plants</Link> and
           pick one to foster.
@@ -224,7 +224,7 @@ const MyPlants = () => {
 
       <div className="space-y-4">
         {active.map((l, i) => (
-          <PlantCard key={l.id} loan={l} plant={plants[l.specimenId]} onChanged={load} index={i} />
+          <PlantCard key={l.id} tending={l} plant={plants[l.specimenId]} onChanged={load} index={i} />
         ))}
       </div>
 
@@ -233,7 +233,7 @@ const MyPlants = () => {
           <h2 className="font-display text-xl tracking-wide mt-10 mb-3">Rehomed &amp; remembered</h2>
           <div className="space-y-4">
             {past.map((l, i) => (
-              <PlantCard key={l.id} loan={l} plant={plants[l.specimenId]} onChanged={load} index={i} />
+              <PlantCard key={l.id} tending={l} plant={plants[l.specimenId]} onChanged={load} index={i} />
             ))}
           </div>
         </>

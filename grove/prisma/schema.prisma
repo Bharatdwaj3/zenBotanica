@@ -23,7 +23,6 @@ enum Kind {
   SEED
   UNKNOWN
 
-  @@map("Genre")
 }
 
 model specimen {
@@ -32,9 +31,9 @@ model specimen {
   cultivator          String
   nursery       String
   accessionNumber            String    @unique
-  kind            Kind[] @map("genre")
-  totalStock     Int       @default(1) @map("totalCopies")
-  availableStock Int       @default(1) @map("availableCopies")
+  kind            Kind[]
+  totalStock     Int       @default(1)
+  availableStock Int       @default(1)
   coverUrl        String?
   pdfUrl          String?
   description     String?
@@ -49,7 +48,7 @@ model specimen {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   featured        Boolean   @default(false)
-  weeklyBloom      Boolean   @default(false) @map("weeklyRead")
+  weeklyBloom      Boolean   @default(false)
   deletedAt       DateTime?
   metadata        Json      @default("{}")
   cartItems       cart_item[]

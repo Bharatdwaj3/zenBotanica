@@ -1,3 +1,4 @@
+// obsolete for nam-bonsai lane: ISBN/publisher scanning of uploaded PDFs is a library leftover (kept, not deleted)
 import express from 'express';
 import { storage } from '../config/firebase-admin.config.ts';
 import type { AuthRequest } from '../middleware/auth.middleware.ts';

@@ -21,10 +21,10 @@ export const formatDate = (d) =>
 // Foster-master
 export const fosterPlant = (specimenId, visitAddress) =>
   tendingApi.post('/session/foster', { specimenId, visitAddress });
-export const getMyLoans = () => tendingApi.get('/session/mine');
-export const startFeePayment = (loanId) => tendingApi.post(`/session/${loanId}/fee/order`);
+export const getMyTendings = () => tendingApi.get('/session/mine');
+export const startFeePayment = (tendingId) => tendingApi.post(`/session/${tendingId}/fee/order`);
 export const verifyFeePayment = (data) => tendingApi.post('/session/fee/verify', data);
-export const returnLoan = (id) => tendingApi.put(`/session/${id}/return`);
+export const endTending = (id) => tendingApi.put(`/session/${id}/return`);
 
 // Visits (retainer, curator, and the foster-master reading history)
 export const getCareTasks = () => tendingApi.get('/care');
