@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { Mail, Calendar, Leaf, Heart, Package } from 'lucide-react';
+import { Mail, Calendar, Leaf, Heart, Package, LayoutDashboard, ClipboardList, MessageCircle } from 'lucide-react';
 import { roleLabel } from '../util/roleLabel';
 import { subjectLabel } from '../util/subjectLabel';
 
@@ -16,12 +16,27 @@ const displayName = (user) => {
   return user?.email || 'User';
 };
 
-const LINKS = [
-  { to: '/profile', label: 'Tendings & Activity', Icon: Calendar },
-  { to: '/my-plants', label: 'My Plants', Icon: Leaf },
-  { to: '/wishlist', label: 'My Wishlist', Icon: Heart },
-  { to: '/orders', label: 'My Orders', Icon: Package },
-];
+const L = {
+  dash: { to: '/profile', label: 'Dashboard', Icon: LayoutDashboard },
+  plants: { to: '/my-plants', label: 'My Plants', Icon: Leaf },
+  wish: { to: '/wishlist', label: 'My Wishlist', Icon: Heart },
+  orders: { to: '/orders', label: 'My Orders', Icon: Package },
+  visits: { to: '/visits', label: 'Plant Visits', Icon: ClipboardList },
+  questions: { to: '/questions', label: 'Instructor Questions', Icon: MessageCircle },
+  supplies: { to: '/supplies', label: 'Supplies', Icon: Package },
+  allOrders: { to: '/staff/orders', label: 'All Orders', Icon: Package },
+};
+// The index in the dark spine follows the role: each member sees only the pages that are theirs.
+const linksFor = (role) => {
+  switch (role) {
+    case 'tourist': return [L.dash, L.plants, L.wish, L.orders];
+    case 'caretaker': return [L.dash, L.visits, L.questions, L.supplies, L.orders];
+    case 'merchant': return [L.dash, L.supplies];
+    case 'farmer': return [L.dash];
+    case 'curator': return [L.dash, L.visits, L.questions, L.supplies, L.allOrders];
+    default: return [L.dash, L.wish, L.orders];
+  }
+};
 
 // cells: [{ label, value, danger }]  a hairline ledger row, tabular numbers
 export const FolioStats = ({ cells }) => (
@@ -47,7 +62,7 @@ export default function MemberFolio({ title, subtitle, stats, children }) {
   const joined = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     : null;
-  const links = user?.role === 'curator' ? LINKS.slice(0, 1) : LINKS;
+  const links = linksFor(user?.role);
 
   return (
     <div className="paper min-h-screen bg-coriander px-4 pb-20 pt-28 sm:px-6">

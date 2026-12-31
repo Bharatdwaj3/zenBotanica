@@ -1,26 +1,27 @@
-import { roleLabel } from '../util/roleLabel';
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Mail, Calendar, Leaf, GraduationCap } from 'lucide-react';
+import { Leaf, LayoutDashboard, Calendar } from 'lucide-react';
 import { fetchUser } from '../store/avatarSlice';
 import { useTendings } from '../hooks/useTendings';
-import StatCard from '../components/StatCard';
 import TendingsSection from '../features/TendingsSection';
 import SpecimensSection from '../features/SpecimensSection';
+import Dashboard from '../features/Dashboard';
+import { TENDER_ROLES } from '../features/dashboardData';
 import MemberFolio from '../components/MemberFolio';
 
 const getProfile = (user) => user?.botanist || user?.masters || user?.apprentice || null;
-const getDisplayName = (user) => {
+const firstName = (user) => {
   const profile = getProfile(user);
-  if (profile) return `${profile.Fname} ${profile.Lname}`;
-  if (user?.role === 'curator') return 'System Administrator';
-  return user?.email || 'User';
+  if (profile?.Fname) return profile.Fname;
+  if (user?.role === 'curator') return 'Curator';
+  return (user?.email || 'there').split('@')[0];
 };
 
+// The profile page is the member's dashboard. Apprentices and botanists keep the tendings table as a second tab; curators keep System Tendings and Plants.
 export default function Profile() {
   const dispatch = useDispatch();
   const { user, loading } = useSelector((state) => state.avatar);
-  const [section, setSection] = useState('tendings');
+  const [section, setSection] = useState('overview');
 
   useEffect(() => {
     if (!user) dispatch(fetchUser());
@@ -37,8 +38,7 @@ export default function Profile() {
     );
   }
 
-  const profile = getProfile(user);
-  const isMasters = Boolean(user.botanist || user.masters);
+  const hasTendings = isAdmin || TENDER_ROLES.includes(user.role);
   const activeTendingCount = tendingsState.tendings.filter((tending) => !tending.returnedAt).length;
   const wiltingCount = tendingsState.tendings.filter(tendingsState.isWilting).length;
 
@@ -47,25 +47,36 @@ export default function Profile() {
       on ? 'bg-temptress text-peach border border-temptress' : 'border border-indochine/50 text-foreground/70 hover:border-temptress'
     }`;
 
+  const overview = section === 'overview';
+  const title = overview ? 'Dashboard' : isAdmin ? 'System Ledger' : 'Tendings & Activity';
+  const subtitle = overview ? `Welcome back, ${firstName(user)}.` : isAdmin ? 'Everything tended across the grove.' : 'Your active tendings, history and dues.';
+
   return (
     <MemberFolio
-      title={isAdmin ? 'System Ledger' : 'Tendings & Activity'}
-      subtitle={isAdmin ? 'Everything tended across the grove.' : 'Your active tendings, history and dues.'}
-      stats={!isAdmin && !tendingsState.loading ? [
+      title={title}
+      subtitle={subtitle}
+      stats={section === 'tendings' && !isAdmin && !tendingsState.loading ? [
         { label: 'Active Tendings', value: activeTendingCount },
         { label: 'Wilting', value: wiltingCount, danger: wiltingCount > 0 },
       ] : null}
     >
-      {isAdmin && (
-        <div className="flex gap-2 mb-6">
+      {hasTendings && (
+        <div className="flex flex-wrap gap-2 mb-6">
+          <button onClick={() => setSection('overview')} className={btn(overview)}>
+            <LayoutDashboard size={16} /> Overview
+          </button>
           <button onClick={() => setSection('tendings')} className={btn(section === 'tendings')}>
-            <Leaf size={16} /> System Tendings
+            <Calendar size={16} /> {isAdmin ? 'System Tendings' : 'Tendings'}
           </button>
-          <button onClick={() => setSection('specimens')} className={btn(section === 'specimens')}>
-            <Leaf size={16} /> Plants
-          </button>
+          {isAdmin && (
+            <button onClick={() => setSection('specimens')} className={btn(section === 'specimens')}>
+              <Leaf size={16} /> Plants
+            </button>
+          )}
         </div>
       )}
+
+      {overview && <Dashboard role={user.role} onOpenTendings={hasTendings ? () => setSection('tendings') : undefined} />}
 
       {section === 'tendings' && <TendingsSection isAdmin={isAdmin} {...tendingsState} />}
 
