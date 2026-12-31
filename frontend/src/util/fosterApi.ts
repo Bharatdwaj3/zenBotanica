@@ -29,11 +29,29 @@ export const endTending = (id) => tendingApi.put(`/session/${id}/return`);
 // Visits (retainer, curator, and the foster-master reading history)
 export const getCareTasks = () => tendingApi.get('/care');
 export const getVisits = (taskId) => tendingApi.get(`/care/${taskId}/visits`);
-export const logVisit = (taskId, condition, note) =>
-  tendingApi.post(`/care/${taskId}/visit`, { condition, note });
+export const logVisit = (taskId, condition, note, needs) =>
+  tendingApi.post(`/care/${taskId}/visit`, { condition, note, needs });
 export const assignRetainer = (taskId, caretakerId) =>
   tendingApi.patch(`/care/${taskId}/reassign`, { caretakerId });
 
 // Lookups
 export const getCaretakers = () => tendingApi.get('/caretaker');
 export const getPlant = (id) => tendingApi.get(`/specimen/${id}`);
+
+// Needs the caretaker can tick at a check-in (the owner can do the first three), and the owner's own care jobs
+export const NEEDS = [
+  { id: 'water', label: 'Water' },
+  { id: 'soil', label: 'Change soil' },
+  { id: 'accessory', label: 'Add accessory' },
+  { id: 'light', label: 'Light change' },
+  { id: 'pest', label: 'Pest treatment' },
+];
+export const needLabel = (id) => NEEDS.find((n) => n.id === id)?.label || id;
+export const CARE_KINDS = [
+  { id: 'water', label: 'Watered' },
+  { id: 'soil', label: 'Changed soil' },
+  { id: 'accessory', label: 'Added accessory' },
+];
+export const careKindLabel = (id) => CARE_KINDS.find((k) => k.id === id)?.label || id;
+export const logCareAction = (tendingId, kind, note) => tendingApi.post('/care/action', { tendingId, kind, note });
+export const getCareActions = (tendingId) => tendingApi.get(`/care/actions/${tendingId}`);

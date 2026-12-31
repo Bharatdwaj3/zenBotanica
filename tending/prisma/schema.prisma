@@ -58,6 +58,7 @@ model care_visit {
   visitedAt   DateTime  @default(now())
   condition   String
   note        String?
+  needs       String[]  @default([])
   careTask    care_task @relation(fields: [careTaskId], references: [id], onDelete: Cascade)
 
   @@index([careTaskId])
@@ -76,4 +77,15 @@ model foster_fee {
   paidAt            DateTime?
 
   @@unique([tendingId, periodEnd])
+}
+
+model care_action {
+  id        Int      @id @default(autoincrement())
+  tendingId Int
+  userId    Int
+  kind      String
+  note      String?
+  doneAt    DateTime @default(now())
+
+  @@index([tendingId, doneAt])
 }

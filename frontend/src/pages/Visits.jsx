@@ -4,8 +4,9 @@ import { motion } from 'framer-motion';
 import { Leaf, MapPin, CalendarClock } from 'lucide-react';
 import {
   getCareTasks, getPlant, getCaretakers, logVisit, assignRetainer,
-  CONDITIONS, errorText, formatDate,
+  CONDITIONS, NEEDS, errorText, formatDate,
 } from '../util/fosterApi';
+import OwnerActions from '../components/OwnerActions';
 
 const AssignBox = ({ task, caretakers, onDone }) => {
   const [pick, setPick] = useState('');
@@ -52,6 +53,7 @@ const AssignBox = ({ task, caretakers, onDone }) => {
 const VisitForm = ({ task, onDone }) => {
   const [condition, setCondition] = useState('healthy');
   const [text, setText] = useState('');
+  const [needs, setNeeds] = useState([]);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
 
@@ -60,7 +62,7 @@ const VisitForm = ({ task, onDone }) => {
     setBusy(true);
     setNote('');
     try {
-      await logVisit(task.id, condition, text.trim() || undefined);
+      await logVisit(task.id, condition, text.trim() || undefined, needs);
       onDone();
     } catch (err) {
       setNote(errorText(err, 'Could not log the check-in'));
@@ -80,6 +82,12 @@ const VisitForm = ({ task, onDone }) => {
         placeholder="Note (optional)"
         className="flex-grow min-w-[10rem] rounded-lg border border-border bg-card p-2 text-sm"
       />
+      <div className="w-full flex flex-wrap gap-3 text-sm">
+        <span className="text-foreground/60">Needs next:</span>
+        {NEEDS.map((n) => (
+          <label key={n.id} className="flex items-center gap-1"><input type="checkbox" checked={needs.includes(n.id)} onChange={(e) => setNeeds(e.target.checked ? [...needs, n.id] : needs.filter((x) => x !== n.id))} /> {n.label}</label>
+        ))}
+      </div>
       <button onClick={handleLog} disabled={busy} className="btn-primary disabled:opacity-50">Log check-in</button>
       {note && <span className="text-xs text-red-500 w-full">{note}</span>}
     </div>
@@ -110,6 +118,7 @@ const TaskCard = ({ task, plant, isCurator, caretakers, onChanged, index }) => {
         {assigned && isCurator && <p className="text-foreground/50">Caretaker user id {task.caretakerId}</p>}
       </div>
 
+      {assigned && <OwnerActions task={task} />}
       {assigned && <VisitForm task={task} onDone={onChanged} />}
       {isCurator && <AssignBox task={task} caretakers={caretakers} onDone={onChanged} />}
     </motion.article>

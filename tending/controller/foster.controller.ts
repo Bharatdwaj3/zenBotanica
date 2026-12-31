@@ -44,6 +44,7 @@ const MAX_FOSTERED = 20;
 const VISIT_INTERVAL_DAYS = 3;
 const FOSTER_ROLES = ["tourist"];
 const CONDITIONS = ["healthy", "thirsty", "pests", "declining", "dead"];
+const NEEDS = ["water", "soil", "accessory", "light", "pest"];
 
 const addDays = (from: Date, days: number): Date => {
   const d = new Date(from);
@@ -143,6 +144,7 @@ export const logCareVisit = async (req: AuthRequest, res: Response): Promise<voi
     const role = req.user?.role;
     const condition = String(req.body?.condition || "");
     const note = req.body?.note ? String(req.body.note).slice(0, 500) : null;
+    const needs = Array.isArray(req.body?.needs) ? [...new Set(req.body.needs.map(String))].filter((n) => NEEDS.includes(n)).slice(0, 5) : [];
 
     if (userId == null || Number.isInteger(taskId) === false) {
       res.status(400).json({ message: "Invalid care task" });
@@ -172,7 +174,7 @@ export const logCareVisit = async (req: AuthRequest, res: Response): Promise<voi
     const isDead = condition === "dead";
 
     const visit = await prisma.care_visit.create({
-      data: { careTaskId: task.id, caretakerId: userId, condition, note },
+      data: { careTaskId: task.id, caretakerId: userId, condition, note, needs },
     });
     const updatedTask = await prisma.care_task.update({
       where: { id: task.id },

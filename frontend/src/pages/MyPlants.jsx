@@ -5,8 +5,9 @@ import { Leaf, MapPin, CalendarClock, UserCheck, History, Wallet } from 'lucide-
 import { loadRazorpayScript } from '../util/razorpay';
 import {
   getMyTendings, endTending, getVisits, getPlant, startFeePayment, verifyFeePayment,
-  conditionLabel, errorText, formatDate,
+  conditionLabel, needLabel, errorText, formatDate,
 } from '../util/fosterApi';
+import CareButtons from '../components/CareButtons';
 
 const PlantCard = ({ tending, plant, onChanged, index }) => {
   const task = tending.careTask;
@@ -148,6 +149,7 @@ const PlantCard = ({ tending, plant, onChanged, index }) => {
           </p>
         )}
 
+        {active && task && task.caretakerId && <CareButtons tending={tending} task={task} />}
         <div className="mt-3 flex flex-wrap gap-3 items-center">
           {task && (
             <button onClick={toggleHistory} className="text-sm text-primary font-semibold flex items-center gap-1">
@@ -169,6 +171,7 @@ const PlantCard = ({ tending, plant, onChanged, index }) => {
               <li key={v.id} className="border-t border-border pt-2">
                 <span className="font-semibold">{formatDate(v.visitedAt)}</span> - {conditionLabel(v.condition)}
                 {v.note && <span className="text-foreground/60">: {v.note}</span>}
+                {v.needs && v.needs.length > 0 && <span className="text-foreground/60"> (needs: {v.needs.map(needLabel).join(', ')})</span>}
               </li>
             ))}
           </ul>
