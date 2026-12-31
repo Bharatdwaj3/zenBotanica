@@ -181,7 +181,7 @@ const ProductDetail = () => {
               {categoryLabel}
               {product.certified && (
                 <span className="mt-1 flex items-center gap-2 text-base md:justify-end">
-                  <BadgeCheck size={16} /> Certified{product.certifiedBy ? ` by ${product.certifiedBy}` : ''}
+                  <BadgeCheck size={16} /> Certified{product.certifiedBy ? ' by a curator' : ''}
                 </span>
               )}
             </p>
@@ -218,7 +218,7 @@ const ProductDetail = () => {
                 )}
                 {product.certified && (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-rainforest px-3 py-0.5 text-xs font-semibold text-rainforest">
-                    <BadgeCheck size={14} /> Certified{product.certifiedBy ? ` by ${product.certifiedBy}` : ''}
+                    <BadgeCheck size={14} /> Certified{product.certifiedBy ? ' by a curator' : ''}
                   </span>
                 )}
               </div>

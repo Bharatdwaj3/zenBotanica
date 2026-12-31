@@ -115,7 +115,7 @@ const Navbar = () => {
               <Search size={20} className="text-foreground/60" />
             </button>
 
-            {user && (
+            {user && !['farmer', 'merchant'].includes(user.role) && (
               <Link
                 to="/cart"
                 className="relative p-2 hover:bg-foreground/5 rounded-lg transition-colors"
