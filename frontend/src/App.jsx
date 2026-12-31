@@ -12,6 +12,7 @@ import {Navbar} from "./components/index";
 import {Footer} from "./layout/index";
 import ContentDetails from "./pages/ContentDetails";
 import ProductDetail from "./pages/ProductDetail";
+import Questions from "./pages/Questions";
 import Cart from "./pages/Cart";
 import Shop from "./pages/Shop";
 import StaffShop from "./pages/StaffShop";
@@ -48,6 +49,7 @@ function App() {
               <Route path="/my-plants" element={<ProtectedRoute path="/my-plants"><MyPlants/></ProtectedRoute>}/>
               <Route path="/visits" element={<ProtectedRoute path="/visits"><Visits/></ProtectedRoute>}/>
               <Route path="/supplies" element={<ProtectedRoute path="/supplies"><Supplies/></ProtectedRoute>}/>
+              <Route path="/questions" element={<ProtectedRoute path="/questions"><Questions/></ProtectedRoute>}/>
               <Route path="/orders" element={<ProtectedRoute path="/orders"><MyOrders/></ProtectedRoute>}/>
               <Route path="/staff/orders" element={<ProtectedRoute path="/staff/orders"><StaffOrders/></ProtectedRoute>}/>
 

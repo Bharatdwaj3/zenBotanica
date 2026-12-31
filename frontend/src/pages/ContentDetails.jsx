@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import CaretakerPanel from '../components/CaretakerPanel';
+import AskInstructor from '../components/AskInstructor';
 import { ArrowLeft, Leaf, Building2, Hash, Tag, Copy, FileText, Heart } from 'lucide-react';
 import { getSpecimen, getSimilarSpecimens } from '../util/groveApi';
 import { tendSpecimen as tendSpecimenRequest } from '../util/tendingApi';
@@ -201,6 +202,7 @@ const ContentDetails = () => {
               {tendMessage && <p className={`text-sm font-medium ${tendMessage.includes('success') ? 'text-rainforest' : 'text-berry'}`}>{tendMessage}</p>}
             </Plate>
             <CaretakerPanel specimen={specimen} onSaved={() => window.location.reload()} />
+            <AskInstructor specimen={specimen} />
           </div>
 
           {/* notes: history, ecology, culture (every specimen; height-bound, scrolls inside) */}

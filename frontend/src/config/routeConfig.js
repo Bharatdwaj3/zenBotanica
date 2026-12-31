@@ -13,6 +13,7 @@ export const protectedRoutes = {
   '/my-plants': ['apprentice', 'botanist', 'apprentice_botanist', 'tourist'],
   '/visits': ['caretaker', 'curator'],
   '/supplies': ['caretaker', 'merchant', 'curator'],
+  '/questions': ['caretaker', 'curator'],
   '/orders': 'any',
   '/staff/orders': ['curator', 'admin'],
 };

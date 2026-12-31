@@ -229,6 +229,16 @@ const Navbar = () => {
                               Plant visits
                             </Link>
                           )}
+                          {(user.role === 'caretaker' || user.role === 'curator') && (
+                            <Link
+                              to="/questions"
+                              onClick={() => setIsMenuOpen(false)}
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:bg-foreground/5 hover:text-primary transition-colors"
+                            >
+                              <ClipboardList size={16} />
+                              Instructor questions
+                            </Link>
+                          )}
                           {(user.role === 'apprentice' || user.role === 'apprentice_botanist' || user.role === 'botanist' || user.role === 'caretaker' || user.role === 'tourist' || user.role === 'curator' || user.role === 'admin') && (
                             <Link
                               to="/orders"

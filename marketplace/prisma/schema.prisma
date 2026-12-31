@@ -90,3 +90,18 @@ model supply_request {
   @@index([status])
   @@index([requestedBy])
 }
+
+model plant_question {
+  id         Int       @id @default(autoincrement())
+  specimenId Int
+  askedBy    Int
+  question   String
+  answer     String?
+  answeredBy Int?
+  status     String    @default("OPEN")
+  createdAt  DateTime  @default(now())
+  answeredAt DateTime?
+
+  @@index([status])
+  @@index([specimenId, askedBy])
+}

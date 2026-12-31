@@ -69,3 +69,9 @@ export const requestSupply = (data) => shopApi.post('/listing/supply', data);
 export const acceptSupply = (id) => shopApi.patch(`/listing/supply/${id}/accept`);
 export const deliverSupply = (id) => shopApi.patch(`/listing/supply/${id}/deliver`);
 export const cancelSupply = (id) => shopApi.patch(`/listing/supply/${id}/cancel`);
+
+// Ask the instructor (buyers) and the instructor queue (caretakers)
+export const getPlantQuestions = (specimenId) => shopApi.get(`/listing/questions/plant/${specimenId}`);
+export const askInstructor = (specimenId, question) => shopApi.post('/listing/questions', { specimenId, question });
+export const getQuestionQueue = () => shopApi.get('/listing/questions');
+export const answerQuestion = (id, answer) => shopApi.patch(`/listing/questions/${id}/answer`, { answer });
