@@ -40,6 +40,8 @@ export const getTrending = (limit = 10, days = 7) => groveApi.get(`/specimen/tre
 export const getFeatured = () => groveApi.get('/specimen/featured');
 export const setBulkFeatured = (data) => groveApi.patch('/specimen/bulk-featured', data);
 export const setBulkWeeklyBloom = (data) => groveApi.patch('/specimen/bulk-weekly-bloom', data);
+export const canTendSpecimen = (id) => groveApi.get(`/specimen/${id}/can-tend`);
+export const caretakerUpdate = (id, data) => groveApi.patch(`/specimen/${id}/caretaker`, data);
 
 // Storage routes
 export const uploadFile = (formData) => groveApi.post('/storage/upload', formData, { timeout: 300000 });

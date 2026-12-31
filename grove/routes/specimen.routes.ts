@@ -1,5 +1,6 @@
 import { getBotanyFacts } from '../controller/botany.controller.ts';
 import { getKit, getKitQueue, suggestKit, withdrawKit, decideKit } from '../controller/kit.controller.ts';
+import { canTendSpecimen, caretakerUpdate } from '../controller/caretaker.controller.ts';
 import { getSpecimenContext, getReference } from '../controller/reference.controller.ts';
 import { Router } from 'express';
 import { authUser } from '../middleware/auth.middleware.ts';
@@ -28,6 +29,8 @@ router.post('/', authUser, checkPermission('addSpecimen'), registerSpecimen);
 router.put('/:id', authUser, checkPermission('editSpecimen'), updateSpecimen);
 router.delete('/:id', authUser, checkPermission('delSpecimen'), removeSpecimen);
 router.patch('/:id/stock', requireInternalSecret, adjustStock);
+router.get('/:id/can-tend', authUser, canTendSpecimen);
+router.patch('/:id/caretaker', authUser, checkPermission('tendSpecimen'), caretakerUpdate);
 router.patch('/bulk-featured', authUser, checkPermission('editSpecimen'), bulkSetFeatured);
 router.patch('/bulk-weekly-bloom', authUser, checkPermission('editSpecimen'), bulkSetWeeklyBloom);
 

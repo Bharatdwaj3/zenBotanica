@@ -48,3 +48,20 @@ export const internalTend = async (req: Request, res: Response): Promise<void> =
     res.status(500).json({ message });
   }
 };
+
+// Called by grove: is this caretaker assigned (active care task) to this specimen?
+export const caretakerAssigned = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const caretakerId = Number(req.query.caretakerId);
+    const specimenId = Number(req.query.specimenId);
+    if (!Number.isInteger(caretakerId) || !Number.isInteger(specimenId)) {
+      res.status(400).json({ message: 'caretakerId and specimenId are required' });
+      return;
+    }
+    const task = await prisma.care_task.findFirst({ where: { caretakerId, specimenId, active: true } });
+    res.status(200).json({ assigned: task != null });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Failed to check the assignment';
+    res.status(500).json({ message });
+  }
+};

@@ -3,7 +3,7 @@ const PERMISSIONS: Record<string, string[]> = {
   botanist: ['listSpecimen', 'viewSpecimen', 'decideKit'],
   apprentice_botanist: ['listSpecimen', 'viewSpecimen', 'decideKit'],
   apprentice: ['listSpecimen', 'viewSpecimen'],
-  caretaker: ['listSpecimen', 'viewSpecimen'],
+  caretaker: ['listSpecimen', 'viewSpecimen', 'tendSpecimen'],
   admin: ['listSpecimen', 'viewSpecimen', 'addSpecimen', 'editSpecimen', 'delSpecimen'],
   faculty: ['listSpecimen', 'viewSpecimen'],
   student: ['listSpecimen', 'viewSpecimen'],
