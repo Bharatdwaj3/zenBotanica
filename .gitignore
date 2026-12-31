@@ -2,6 +2,8 @@
 
 expressions.txt
 
+
+
 # dependencies
 /bootstrap/ssr
 /node_modules
@@ -15,6 +17,7 @@ expressions.txt
 
 # testing
 /coverage
+/images
 
 # next.js
 /.next/
