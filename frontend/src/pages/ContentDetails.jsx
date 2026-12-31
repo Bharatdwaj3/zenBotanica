@@ -103,7 +103,8 @@ const ContentDetails = () => {
   // Editorial mosaic helpers: the notes panel is for every specimen that has notes; the category shelf skips what the cultivator shelf shows
   const showNotes = true; // every specimen gets the notes panel; it explains itself when the sources have nothing
   // only these roles can tend a plant; tourists foster instead (the panel below), the rest just look
-  const canTend = !user || ['apprentice', 'botanist', 'apprentice_botanist'].includes(user.role);
+  const isLive = specimen?.metadata?.mode === 'live'; // only live city-bro plants can be tended or fostered
+  const canTend = isLive && (!user || ['apprentice', 'botanist', 'apprentice_botanist'].includes(user.role));
   const shownIds = new Set(similarByCultivator.slice(0, 6).map((s) => s.id));
   const categoryRow = similarByKind.filter((s) => !shownIds.has(s.id) && s.id !== specimen.id);
 
@@ -221,9 +222,11 @@ const ContentDetails = () => {
           </div>
 
           {/* foster: full-width form band */}
+          {isLive && (
           <div className="min-w-0 lg:col-span-12 lg:col-start-1 lg:row-start-4">
             <Plate ledger className="h-full min-w-0 p-6 md:p-8"><FosterPlant specimen={specimen} /></Plate>
           </div>
+          )}
         </div>
 
         <div className="mt-10 space-y-2 [&_.content-card]:rounded-[4px] [&_.content-card]:shadow-none">
