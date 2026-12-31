@@ -182,6 +182,10 @@ const ContentDetails = () => {
                   <button onClick={() => navigate(`/staff/new?edit=${id}`)} className="btn-primary">
                     Edit Plant
                   </button>
+                ) : specimen?.metadata?.mode === 'sale' && specimen?.metadata?.productId ? (
+                  <button onClick={() => navigate(`/shop/${specimen.metadata.productId}`)} className="btn-primary">
+                    Buy sapling or seeds
+                  </button>
                 ) : canTend ? (
                   <button onClick={handleTend} disabled={tending || specimen.availableStock === 0} className="btn-primary disabled:opacity-50">
                     {tending ? 'Tending...' : 'Tend Plant'}
