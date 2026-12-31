@@ -27,3 +27,4 @@ if (!ADMIN_PASSWORD) throw new Error('ADMIN_PASSWORD is missing from .env');
 if (!DEFAULT_USER_PASSWORD) throw new Error('DEFAULT_USER_PASSWORD is missing from .env');
 export const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || '';
 export const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
+export const TENDING_SERVICE_URL = process.env.TENDING_SERVICE_URL || ''; // optional: without it emails are simply skipped

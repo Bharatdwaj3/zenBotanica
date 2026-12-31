@@ -1,6 +1,7 @@
 import type { Response } from "express";
 import prisma from "../config/prisma-client.ts";
 import type { AuthRequest } from "../middleware/auth.middleware.ts";
+import { notifyUser } from "../config/notify.ts";
 
 // Supply requests: a caretaker asks for a shop product for a plant they look after; a merchant accepts it and later
 // marks it delivered; a curator oversees every request. Status: OPEN -> ACCEPTED -> DELIVERED, or CANCELLED.
@@ -13,6 +14,16 @@ import type { AuthRequest } from "../middleware/auth.middleware.ts";
 
 const MAX_OPEN_PER_CARETAKER = 20;
 const bad = (n: number): boolean => Number.isInteger(n) === false || n < 1;
+
+// Email the caretaker who asked for supplies (best-effort).
+const tellRequester = async (id: number, what: string): Promise<void> => {
+  try {
+    const row = await prisma.supply_request.findUnique({ where: { id } });
+    if (!row) return;
+    const p = await prisma.product.findUnique({ where: { id: row.productId }, select: { name: true } });
+    await notifyUser(row.requestedBy, `Supply request ${what}`, `Your supply request for ${row.quantity} x ${p?.name ?? "product " + row.productId} was ${what}. You can see it on the Supplies page.`);
+  } catch { /* never block the action */ }
+};
 
 const withNames = async (rows: any[]): Promise<any[]> => {
   const ids = [...new Set(rows.map((r) => r.productId))];
@@ -69,6 +80,7 @@ export const acceptSupply = async (req: AuthRequest, res: Response): Promise<voi
     // updateMany with the status in the filter: two merchants pressing Accept together cannot both win
     const done = await prisma.supply_request.updateMany({ where: { id, status: "OPEN" }, data: { status: "ACCEPTED", merchantId: userId } });
     if (done.count === 0) { res.status(409).json({ message: "This request is no longer open" }); return; }
+    void tellRequester(id, "accepted");
     res.status(200).json({ message: "Accepted" });
   } catch (error) {
     res.status(500).json({ message: error instanceof Error ? error.message : "Failed to accept" });
@@ -82,6 +94,7 @@ export const deliverSupply = async (req: AuthRequest, res: Response): Promise<vo
     if (bad(id) || userId == null) { res.status(400).json({ message: "Invalid request" }); return; }
     const done = await prisma.supply_request.updateMany({ where: { id, status: "ACCEPTED", merchantId: userId }, data: { status: "DELIVERED" } });
     if (done.count === 0) { res.status(409).json({ message: "Only the merchant who accepted a request can mark it delivered" }); return; }
+    void tellRequester(id, "delivered");
     res.status(200).json({ message: "Delivered" });
   } catch (error) {
     res.status(500).json({ message: error instanceof Error ? error.message : "Failed to mark delivered" });
@@ -102,6 +115,7 @@ export const cancelSupply = async (req: AuthRequest, res: Response): Promise<voi
     if (!isStaff && !own) { res.status(403).json({ message: "You can only cancel your own open requests" }); return; }
     if (row.status === "DELIVERED" || row.status === "CANCELLED") { res.status(409).json({ message: "This request is already closed" }); return; }
     await prisma.supply_request.update({ where: { id }, data: { status: "CANCELLED" } });
+    if (!own) void tellRequester(id, "cancelled by staff");
     res.status(200).json({ message: "Cancelled" });
   } catch (error) {
     res.status(500).json({ message: error instanceof Error ? error.message : "Failed to cancel" });

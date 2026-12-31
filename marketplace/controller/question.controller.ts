@@ -1,6 +1,7 @@
 import type { Response } from "express";
 import prisma from "../config/prisma-client.ts";
 import type { AuthRequest } from "../middleware/auth.middleware.ts";
+import { notifyUser } from "../config/notify.ts";
 
 // Ask the instructor: a buyer of a plant (a PAID order with a product linked to that plant) asks a question; a caretaker or curator answers.
 //   GET   /listing/questions/plant/:specimenId   buyer: { canAsk, questions: their own for that plant }
@@ -70,6 +71,7 @@ export const answerQuestion = async (req: AuthRequest, res: Response): Promise<v
     const row = await prisma.plant_question.findUnique({ where: { id } });
     if (!row) { res.status(404).json({ message: "Question not found" }); return; }
     const updated = await prisma.plant_question.update({ where: { id }, data: { answer, answeredBy: userId, status: "ANSWERED", answeredAt: new Date() } });
+    void notifyUser(row.askedBy, "The instructor answered your question", `Your question: "${row.question}"\n\nAnswer: ${answer}\n\nYou can also read it on the plant page.`);
     res.status(200).json(updated);
   } catch (error) {
     res.status(500).json({ message: error instanceof Error ? error.message : "Failed to save the answer" });

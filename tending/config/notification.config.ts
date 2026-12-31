@@ -101,3 +101,8 @@ export const notifyRetainer = async (userId: number | null, specimenId: number, 
   await sendNotice('retainer', userId, `New plant to visit: "${title}"`,
     `You are now the caretaker for "${title}". Please visit it every ${intervalDays} days and log each visit on the Plant visits page.${address ? ` Visit address: ${address}` : ''}`);
 };
+
+// Relay used by the other services (POST /api/v1/internal/notify): they hold no mail settings, tending sends for them.
+export const notifyUser = async (userId: number, subject: string, text: string): Promise<void> => {
+  await sendNotice('relay', userId, subject, text);
+};

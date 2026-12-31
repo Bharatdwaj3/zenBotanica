@@ -1,6 +1,7 @@
 import type { Response } from "express";
 import prisma from "../config/prisma-client.ts";
 import type { AuthRequest } from "../middleware/auth.middleware.ts";
+import { notifyUser } from "../config/notify.ts";
 
 // Plant kit: what a plant needs to thrive (pot, soil, tools...). A merchant suggests a shop product for a plant;
 // the plant's botanist (or a curator) approves or rejects it. Approved items show on the plant page first.
@@ -124,6 +125,10 @@ export const decideKit = async (req: AuthRequest, res: Response): Promise<void> 
       where: { id: kitId },
       data: { status: decision, decidedBy: req.user?.id ?? null, decidedAt: new Date() },
     });
+    try {
+      const plant = await prisma.specimen.findUnique({ where: { id: specimenId }, select: { title: true } });
+      void notifyUser(row.suggestedBy, `Kit suggestion ${decision === "APPROVED" ? "approved" : "rejected"}`, `Your kit suggestion for "${plant?.title ?? "a plant"}" was ${decision === "APPROVED" ? "approved and now shows on the plant page" : "rejected"}.`);
+    } catch { /* never block the decision */ }
     res.status(200).json(updated);
   } catch (error) {
     res.status(500).json({ message: error instanceof Error ? error.message : "Failed to record the decision" });

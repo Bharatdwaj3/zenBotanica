@@ -1,6 +1,7 @@
 import prisma from '../config/prisma-client.ts';
 import type { Request, Response } from 'express';
 import { attemptTend } from './session.controller.ts';
+import { notifyUser } from '../config/notification.config.ts';
 
 // Returns tending counts per specimen. Optionally scoped to the last N days
 // (e.g. ?days=7 for "trending this week") via the tendedAt timestamp.
@@ -64,4 +65,17 @@ export const caretakerAssigned = async (req: Request, res: Response): Promise<vo
     const message = error instanceof Error ? error.message : 'Failed to check the assignment';
     res.status(500).json({ message });
   }
+};
+
+// Internal-only: another service asks for an email to one user. Answers at once; the email goes out in the background.
+export const notifyRelay = async (req: Request, res: Response): Promise<void> => {
+  const userId = Number(req.body?.userId);
+  const subject = typeof req.body?.subject === 'string' ? req.body.subject.trim() : '';
+  const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
+  if (!Number.isInteger(userId) || userId < 1 || subject.length < 1 || subject.length > 150 || text.length < 1 || text.length > 2000) {
+    res.status(400).json({ message: 'userId, a subject (1-150 chars) and a text (1-2000 chars) are required' });
+    return;
+  }
+  void notifyUser(userId, subject, text);
+  res.status(202).json({ message: 'queued' });
 };
