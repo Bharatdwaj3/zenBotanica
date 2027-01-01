@@ -23,3 +23,4 @@ export const INTERNAL_SERVICE_SECRET = process.env.INTERNAL_SERVICE_SECRET as st
 if (!INTERNAL_SERVICE_SECRET) throw new Error('INTERNAL_SERVICE_SECRET is missing from .env');
 if (!ADMIN_PASSWORD) throw new Error('ADMIN_PASSWORD is missing from .env');
 if (!DEFAULT_USER_PASSWORD) throw new Error('DEFAULT_USER_PASSWORD is missing from .env');
+export const TENDING_SERVICE_URL = process.env.TENDING_SERVICE_URL || ''; // optional: without it emails are simply skipped

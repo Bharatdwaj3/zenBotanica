@@ -35,6 +35,9 @@ spec:
             - sh
             - -c
             - npx prisma generate && npx prisma migrate deploy && npm start
+          env:
+            - name: TENDING_SERVICE_URL
+              value: http://tending:4002
           envFrom:
             - secretRef:
                 name: gardeners-secrets 

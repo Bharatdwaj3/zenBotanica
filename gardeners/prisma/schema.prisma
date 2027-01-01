@@ -135,3 +135,26 @@ model merchant {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 }
+
+model follow {
+  id         Int      @id @default(autoincrement())
+  followerId Int
+  followeeId Int
+  createdAt  DateTime @default(now())
+
+  @@unique([followerId, followeeId])
+  @@index([followeeId])
+}
+
+model essay {
+  id        Int       @id @default(autoincrement())
+  authorId  Int
+  title     String
+  summary   String?
+  body      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([authorId, createdAt])
+}

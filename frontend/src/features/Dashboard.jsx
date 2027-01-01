@@ -4,6 +4,7 @@ import { FolioStats } from '../components/MemberFolio';
 import { getMyTendings, getCareTasks, getVisits, getPlant, formatDate } from '../util/fosterApi';
 import { getMyOrders, getAllOrders, getSupplyRequests, getQuestionQueue } from '../util/shopApi';
 import { buildDashboard, TENDER_ROLES } from './dashboardData';
+import FollowFeed from '../components/FollowFeed';
 
 const arr = (r) => { const x = r && r.data; return Array.isArray(x) ? x : (x && (x.items || x.rows)) || []; };
 const safe = (p) => Promise.resolve(p).then(arr).catch(() => []);
@@ -55,6 +56,8 @@ export default function Dashboard({ role, onOpenTendings }) {
           </ul>
         )}
       </section>
+
+      <FollowFeed />
 
       {recent.length > 0 && (
         <section>

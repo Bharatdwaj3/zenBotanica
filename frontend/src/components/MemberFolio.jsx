@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { Mail, Calendar, Leaf, Heart, Package, LayoutDashboard, ClipboardList, MessageCircle } from 'lucide-react';
+import { Mail, Calendar, Leaf, Heart, Package, LayoutDashboard, ClipboardList, MessageCircle, Users } from 'lucide-react';
 import { roleLabel } from '../util/roleLabel';
 import { subjectLabel } from '../util/subjectLabel';
 
@@ -25,9 +25,10 @@ const L = {
   questions: { to: '/questions', label: 'Instructor Questions', Icon: MessageCircle },
   supplies: { to: '/supplies', label: 'Supplies', Icon: Package },
   allOrders: { to: '/staff/orders', label: 'All Orders', Icon: Package },
+  botanists: { to: '/botanists', label: 'Botanists', Icon: Users },
 };
 // The index in the dark spine follows the role: each member sees only the pages that are theirs.
-const linksFor = (role) => {
+const baseLinks = (role) => {
   switch (role) {
     case 'tourist': return [L.dash, L.plants, L.wish, L.orders];
     case 'caretaker': return [L.dash, L.visits, L.questions, L.supplies, L.orders];
@@ -37,6 +38,7 @@ const linksFor = (role) => {
     default: return [L.dash, L.wish, L.orders];
   }
 };
+const linksFor = (role) => [...baseLinks(role), L.botanists];
 
 // cells: [{ label, value, danger }]  a hairline ledger row, tabular numbers
 export const FolioStats = ({ cells }) => (

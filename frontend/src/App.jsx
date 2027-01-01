@@ -13,6 +13,10 @@ import {Footer} from "./layout/index";
 import ContentDetails from "./pages/ContentDetails";
 import ProductDetail from "./pages/ProductDetail";
 import Questions from "./pages/Questions";
+import Botanists from "./pages/Botanists";
+import BotanistProfile from "./pages/BotanistProfile";
+import Essay from "./pages/Essay";
+import EssayEditor from "./pages/EssayEditor";
 import Cart from "./pages/Cart";
 import Shop from "./pages/Shop";
 import StaffShop from "./pages/StaffShop";
@@ -50,6 +54,11 @@ function App() {
               <Route path="/visits" element={<ProtectedRoute path="/visits"><Visits/></ProtectedRoute>}/>
               <Route path="/supplies" element={<ProtectedRoute path="/supplies"><Supplies/></ProtectedRoute>}/>
               <Route path="/questions" element={<ProtectedRoute path="/questions"><Questions/></ProtectedRoute>}/>
+              <Route path="/botanists" element={<ProtectedRoute path="/botanists"><Botanists/></ProtectedRoute>}/>
+              <Route path="/botanists/:id" element={<ProtectedRoute path="/botanists/:id"><BotanistProfile/></ProtectedRoute>}/>
+              <Route path="/botanists/:id/essays/:essayId" element={<ProtectedRoute path="/botanists/:id/essays/:essayId"><Essay/></ProtectedRoute>}/>
+              <Route path="/essays/new" element={<ProtectedRoute path="/essays/new"><EssayEditor/></ProtectedRoute>}/>
+              <Route path="/essays/:id/edit" element={<ProtectedRoute path="/essays/:id/edit"><EssayEditor/></ProtectedRoute>}/>
               <Route path="/orders" element={<ProtectedRoute path="/orders"><MyOrders/></ProtectedRoute>}/>
               <Route path="/staff/orders" element={<ProtectedRoute path="/staff/orders"><StaffOrders/></ProtectedRoute>}/>
 

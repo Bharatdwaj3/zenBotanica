@@ -15,5 +15,10 @@ export const protectedRoutes = {
   '/supplies': ['caretaker', 'merchant', 'curator'],
   '/questions': ['caretaker', 'curator'],
   '/orders': 'any',
+  '/botanists': 'any',
+  '/botanists/:id': 'any',
+  '/botanists/:id/essays/:essayId': 'any',
+  '/essays/new': ['botanist', 'apprentice_botanist'],
+  '/essays/:id/edit': ['botanist', 'apprentice_botanist'],
   '/staff/orders': ['curator', 'admin'],
 };
