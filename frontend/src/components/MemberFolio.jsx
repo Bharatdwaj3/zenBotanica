@@ -55,7 +55,7 @@ export const FolioStats = ({ cells }) => (
   </dl>
 );
 
-export default function MemberFolio({ title, subtitle, stats, children }) {
+export default function MemberFolio({ title, subtitle, stats, banner, children }) {
   const { user } = useSelector((state) => state.avatar);
   const name = displayName(user);
   const p = getProfile(user);
@@ -103,13 +103,19 @@ export default function MemberFolio({ title, subtitle, stats, children }) {
           </nav>
         </aside>
 
-        <section className="folio-plate min-h-[28rem] rounded-[2.5rem_2.5rem_1rem_1rem] p-6 text-foreground sm:p-10">
+        <section
+          className={banner ? 'folio-plate min-h-[28rem] min-w-0 overflow-hidden rounded-[4px] text-foreground' : 'folio-plate min-h-[28rem] rounded-[2.5rem_2.5rem_1rem_1rem] p-6 text-foreground sm:p-10'}
+          style={banner ? { background: '#F5E7C8', border: '1px solid rgba(0,40,27,0.2)', outline: 'none', boxShadow: 'none' } : undefined}
+        >
+          {banner}
+          <div className={banner ? 'min-w-0 p-6 sm:p-10' : undefined}>
           <header className="border-b border-indochine/40 pb-4">
             <h1 className="font-display text-3xl tracking-wide text-temptress">{title}</h1>
             {subtitle && <p className="font-accent italic text-foreground/70">{subtitle}</p>}
           </header>
           {stats && <FolioStats cells={stats} />}
           <div className="mt-6">{children}</div>
+          </div>
         </section>
       </div>
     </div>

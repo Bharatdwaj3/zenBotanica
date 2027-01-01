@@ -8,6 +8,7 @@ import SpecimensSection from '../features/SpecimensSection';
 import Dashboard from '../features/Dashboard';
 import { TENDER_ROLES } from '../features/dashboardData';
 import MemberFolio from '../components/MemberFolio';
+import ProfileBanner from '../components/ProfileBanner';
 
 const getProfile = (user) => user?.botanist || user?.masters || user?.apprentice || null;
 const firstName = (user) => {
@@ -53,6 +54,13 @@ export default function Profile() {
 
   return (
     <MemberFolio
+      banner={
+        <ProfileBanner
+          user={user}
+          tendingsCount={hasTendings && !isAdmin && !tendingsState.loading ? activeTendingCount : null}
+          onTendings={hasTendings ? () => setSection('tendings') : undefined}
+        />
+      }
       title={title}
       subtitle={subtitle}
       stats={section === 'tendings' && !isAdmin && !tendingsState.loading ? [

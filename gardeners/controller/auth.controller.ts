@@ -105,3 +105,32 @@ export const completeProfile = async (req: any, res: Response) => {
     res.status(duplicate ? 409 : 500).json({ message: duplicate ? "Profile already completed" : "Failed to complete profile" });
   }
 };
+// A member edits their own username and photo link. Nothing else can be changed here.
+export const updateMyProfile = async (req: any, res: Response) => {
+  try {
+    const body = req.body ?? {};
+    const data: { username?: string | null; avatar?: string | null } = {};
+    if (body.username !== undefined) {
+      const u = body.username === null ? "" : String(body.username).trim();
+      if (u === "") data.username = null;
+      else if (!/^[A-Za-z0-9_.-]{3,30}$/.test(u)) return res.status(400).json({ error: "Username must be 3-30 letters, numbers, dots, dashes or underscores" });
+      else data.username = u;
+    }
+    if (body.avatar !== undefined) {
+      const a = body.avatar === null ? "" : String(body.avatar).trim();
+      if (a === "") data.avatar = null;
+      else {
+        let ok = false;
+        try { ok = new URL(a).protocol === "https:" && a.length <= 500; } catch { ok = false; }
+        if (!ok) return res.status(400).json({ error: "The photo link must be a web address starting with https:// (up to 500 characters)" });
+        data.avatar = a;
+      }
+    }
+    if (Object.keys(data).length === 0) return res.status(400).json({ error: "Nothing to change" });
+    const user = await prisma.user.update({ where: { id: req.user.id }, data, include: { botanist: true, apprentice: true } });
+    res.json(toSafeUser(user));
+  } catch (error) {
+    if ((error as { code?: string })?.code === "P2002") return res.status(400).json({ error: "That username is already taken" });
+    res.status(500).json({ error: "Failed to update profile" });
+  }
+};

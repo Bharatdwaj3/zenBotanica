@@ -13,6 +13,7 @@ import {Footer} from "./layout/index";
 import ContentDetails from "./pages/ContentDetails";
 import ProductDetail from "./pages/ProductDetail";
 import Questions from "./pages/Questions";
+import EditProfile from "./pages/EditProfile";
 import Botanists from "./pages/Botanists";
 import BotanistProfile from "./pages/BotanistProfile";
 import Essay from "./pages/Essay";
@@ -54,6 +55,7 @@ function App() {
               <Route path="/visits" element={<ProtectedRoute path="/visits"><Visits/></ProtectedRoute>}/>
               <Route path="/supplies" element={<ProtectedRoute path="/supplies"><Supplies/></ProtectedRoute>}/>
               <Route path="/questions" element={<ProtectedRoute path="/questions"><Questions/></ProtectedRoute>}/>
+              <Route path="/profile/edit" element={<ProtectedRoute path="/profile/edit"><EditProfile/></ProtectedRoute>}/>
               <Route path="/botanists" element={<ProtectedRoute path="/botanists"><Botanists/></ProtectedRoute>}/>
               <Route path="/botanists/:id" element={<ProtectedRoute path="/botanists/:id"><BotanistProfile/></ProtectedRoute>}/>
               <Route path="/botanists/:id/essays/:essayId" element={<ProtectedRoute path="/botanists/:id/essays/:essayId"><Essay/></ProtectedRoute>}/>
