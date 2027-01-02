@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { fetchUser } from '../store/avatarSlice';
-import { Mail, Lock, Eye, EyeOff, Sprout } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Eye, EyeOff } from 'lucide-react';
 import { loginUser } from '../util/gardenersApi';
+import AuthShell, { Field, FormNote, SubmitButton, inputClass } from '../components/AuthShell';
 
 export default function Login() {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -22,6 +23,11 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    const found = {};
+    if (!/^\S+@\S+\.\S+$/.test(formData.email.trim())) found.email = 'Enter the email address you signed up with.';
+    if (!formData.password) found.password = 'Enter your password.';
+    setErrors(found);
+    if (Object.keys(found).length) return;
     setLoading(true);
     try {
       await loginUser(formData);
@@ -36,111 +42,51 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-coriander p-4 md:p-6 overflow-y-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col md:flex-row w-full max-w-5xl min-h-[550px] rounded-[2.5rem_2.5rem_1.25rem_1.25rem] overflow-hidden shadow-xl border border-indochine/40 bg-card"
-      >
-        {/* Left Panel - Branding */}
-        <div className="relative w-full md:w-[40%] bg-cello flex flex-col justify-center px-8 md:px-12 py-10 text-peach shrink-0">
-          <div className="absolute top-8 left-8 flex items-center gap-2">
-            <Sprout className="text-peach" size={20} />
-            <span className="text-sm font-[family-name:var(--font-wordmark)] tracking-[0.18em]">Frithgarth</span>
+    <AuthShell
+      tab="login"
+      step="Reading room · Sign in"
+      headline={<>Welcome<br />Back</>}
+      blurb="Return to your garden. Continue cultivating your knowledge and tending to your collection."
+    >
+      <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-5">
+        {error && <FormNote>{error}</FormNote>}
+        {successMessage && <FormNote kind="success">{successMessage}</FormNote>}
+
+        <Field id="login-email" label="Email address" error={errors.email}>
+          <input
+            id="login-email" name="email" type="email" autoComplete="email" value={formData.email}
+            placeholder="gardener@zenbotanica.com" onChange={handleChange}
+            aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'login-email-error' : undefined}
+            className={inputClass(errors.email)}
+          />
+        </Field>
+
+        <Field id="login-password" label="Password" error={errors.password}>
+          <div className="relative min-w-0">
+            <input
+              id="login-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={formData.password}
+              placeholder="Your password" onChange={handleChange}
+              aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'login-password-error' : undefined}
+              className={`${inputClass(errors.password)} pr-10`}
+            />
+            <button
+              type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[3px] p-1 text-[#00281B]/60 hover:text-[#00281B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1E5868]"
+            >
+              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
           </div>
+        </Field>
 
-          <h1 className="font-display text-5xl md:text-6xl font-bold tracking-tight mb-4 leading-none">
-            Welcome<br />Back
-          </h1>
-          <div className="w-12 h-1 bg-buckthorn mb-6 rounded-full" />
-
-          <p className="font-[family-name:var(--font-accent)] italic text-base opacity-90 leading-relaxed max-w-[240px]">
-            Return to your garden. Continue cultivating your knowledge and tending to your collection.
-          </p>
-
-          <div className="hidden md:flex absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-cello border-[6px] border-card rounded-full items-center justify-center z-10 shadow-xl">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-peach"><path d="m9 18 6-6-6-6"/></svg>
-          </div>
+        <div className="pt-2">
+          <SubmitButton loading={loading} idle="Enter the Garden" busy="Authenticating..." />
         </div>
+      </form>
 
-        {/* Right Panel - Form */}
-        <div className="w-full md:w-[60%] p-8 md:p-12 flex flex-col relative bg-card font-sans">
-          <div className="flex md:absolute md:top-8 md:right-8 mb-8 md:mb-0 self-end bg-burnham/10 rounded-full p-1 border border-border">
-            <Link to="/signup" className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest text-foreground/50 hover:text-foreground transition-colors">SIGN UP</Link>
-            <button className="px-5 py-1.5 rounded-full text-[10px] font-bold tracking-widest bg-burnham text-peach shadow-sm">LOGIN</button>  
-          </div>
-
-          <div className="flex-grow flex flex-col justify-center">
-            <form onSubmit={handleSubmit} className="space-y-6 max-w-sm w-full mx-auto md:mx-0">
-              {error && (
-                <div className="p-3 bg-berry/10 border border-berry/30 rounded-xl text-berry text-xs font-medium">
-                  {error}
-                </div>
-              )}
-              {successMessage && (
-                <div className="p-3 bg-rainforest/10 border border-rainforest/30 rounded-xl text-rainforest text-xs font-medium">
-                  {successMessage}
-                </div>
-              )}    
-
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-temptress tracking-widest uppercase">Email Address</label>
-                <div className="relative group">
-                  <Mail className="absolute left-0 top-1/2 -translate-y-1/2 text-foreground/30 group-focus-within:text-accent transition-colors" size={16} />
-                  <input
-                    name="email"
-                    type="email"
-                    placeholder="gardener@zenbotanica.com"
-                    onChange={handleChange}
-                    className="w-full bg-transparent border-b border-border pl-8 py-3 text-foreground focus:outline-none focus:border-accent transition-colors text-sm placeholder:text-foreground/30"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2 relative">
-                <label className="text-[10px] font-bold text-temptress tracking-widest uppercase">Password</label>
-                <div className="relative group">
-                  <Lock className="absolute left-0 top-1/2 -translate-y-1/2 text-foreground/30 group-focus-within:text-accent transition-colors" size={16} />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    name="password" autoComplete="current-password"
-                    placeholder="••••••••"
-                    onChange={handleChange}
-                    className="w-full bg-transparent border-b border-border pl-8 py-3 text-foreground focus:outline-none focus:border-accent transition-colors text-sm placeholder:text-foreground/30"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 text-foreground/30 hover:text-accent transition-colors"      
-                  >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-6">
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 bg-temptress hover:bg-berry text-peach font-bold text-sm tracking-widest uppercase rounded-xl transition-all duration-300 shadow-md shadow-temptress/25 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? 'Authenticating...' : 'Enter the Garden'}
-                </button>
-              </div>
-            </form>
-
-            <p className="mt-8 text-[10px] text-foreground/40 tracking-widest uppercase text-center md:text-left">
-              New to the garden?{' '}
-              <Link to="/signup" className="text-foreground border-b border-foreground/30 hover:text-accent hover:border-accent transition-colors ml-1">
-                Plant your first seed
-              </Link>
-            </p>
-          </div>
-        </div>
-      </motion.div>
-    </div>
+      <p className="mt-6 text-xs text-[#1E5868]">
+        New to the garden?{' '}
+        <Link to="/signup" className="font-semibold text-[#46000B] underline underline-offset-4 hover:text-[#00281B]">Plant your first seed</Link>
+      </p>
+    </AuthShell>
   );
 }

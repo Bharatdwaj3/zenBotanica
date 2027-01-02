@@ -19,7 +19,7 @@ const comparePassword = (password: string, hashedPassword: string) => {
 };
 
 // roles a visitor may pick at signup; privileged roles are assigned server-side only
-const SIGNUP_ROLES = ["apprentice", "botanist", "apprentice_botanist"];
+const SIGNUP_ROLES = ["apprentice", "botanist", "apprentice_botanist", "caretaker", "tourist", "farmer", "merchant"]; // curator is never open to signup
 
 export const register = async (req: Request, res: Response) => {
   try {
