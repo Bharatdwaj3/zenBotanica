@@ -1,20 +1,11 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { Mail, Calendar, Leaf, Heart, Package, LayoutDashboard, ClipboardList, MessageCircle, Users } from 'lucide-react';
-import { roleLabel } from '../util/roleLabel';
-import { subjectLabel } from '../util/subjectLabel';
+import { Leaf, Heart, Package, LayoutDashboard, ClipboardList, MessageCircle, Users } from 'lucide-react';
 
-// Member folio: one dark spine (identity + index) beside one framed vellum plate.
-// Pages keep their own data and logic and render inside the plate as children.
-
-const getProfile = (user) => user?.botanist || user?.masters || user?.apprentice || null;
-const displayName = (user) => {
-  const p = getProfile(user);
-  if (p) return `${p.Fname} ${p.Lname}`;
-  if (user?.role === 'curator') return 'System Administrator';
-  return user?.email || 'User';
-};
+// Member folio: ONE axial sheet seated on a hard-edged registration plate (no blur). Order, top to bottom:
+// optional banner, hairline tab bar (the role's index), then the page header and its content.
+// Pages keep their own data and logic and render inside the sheet as children.
 
 const L = {
   dash: { to: '/profile', label: 'Dashboard', Icon: LayoutDashboard },
@@ -27,7 +18,7 @@ const L = {
   allOrders: { to: '/staff/orders', label: 'All Orders', Icon: Package },
   botanists: { to: '/botanists', label: 'Botanists', Icon: Users },
 };
-// The index in the dark spine follows the role: each member sees only the pages that are theirs.
+// The index follows the role: each member sees only the pages that are theirs.
 const baseLinks = (role) => {
   switch (role) {
     case 'tourist': return [L.dash, L.plants, L.wish, L.orders];
@@ -40,16 +31,16 @@ const baseLinks = (role) => {
 };
 const linksFor = (role) => [...baseLinks(role), L.botanists];
 
-// cells: [{ label, value, danger }]  a hairline ledger row, tabular numbers
+// cells: [{ label, value, danger }]  a ruled ledger strip, tabular numbers, hairline cells that wrap cleanly
 export const FolioStats = ({ cells }) => (
   <dl
-    className="my-6 grid divide-x divide-indochine/40 border-y border-indochine/40"
-    style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}
+    className="mb-6 grid min-w-0 gap-px rounded-[3px] border border-[#00281B]/25 border-t-2 border-t-[#46000B] bg-[#00281B]/20"
+    style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(7rem, 1fr))' }}
   >
     {cells.map((c) => (
-      <div key={c.label} className="px-3 py-3 text-center">
-        <dt className="text-[0.65rem] uppercase tracking-[0.18em] text-foreground/60">{c.label}</dt>
-        <dd className={`font-display text-3xl tabular-nums ${c.danger ? 'text-berry' : 'text-temptress'}`}>{c.value}</dd>
+      <div key={c.label} className="min-w-0 bg-[#F5E7C8] px-3 py-3 text-center">
+        <dt className="truncate text-[0.65rem] uppercase tracking-[0.18em] text-[#1E5868]">{c.label}</dt>
+        <dd className={`font-display text-3xl tabular-nums ${c.danger ? 'text-berry' : 'text-[#46000B]'}`}>{c.value}</dd>
       </div>
     ))}
   </dl>
@@ -57,64 +48,41 @@ export const FolioStats = ({ cells }) => (
 
 export default function MemberFolio({ title, subtitle, stats, banner, children }) {
   const { user } = useSelector((state) => state.avatar);
-  const name = displayName(user);
-  const p = getProfile(user);
-  const isMasters = Boolean(user?.botanist || user?.masters);
-  const focus = subjectLabel(isMasters ? p?.Expertise : p?.Subjects);
-  const joined = user?.createdAt
-    ? new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-    : null;
   const links = linksFor(user?.role);
 
   return (
-    <div className="paper min-h-screen bg-coriander px-4 pb-20 pt-28 sm:px-6">
-      <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[16rem_1fr]">
-        <aside className="self-start rounded-[2rem] border border-indochine/40 bg-burnham p-6 text-peach lg:sticky lg:top-28">
-          <div className="flex items-center gap-4 lg:flex-col lg:items-start">
-            <div className="folio-seal flex h-24 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-b-2xl rounded-t-full bg-peach font-display text-3xl text-temptress">
-              {user?.avatar ? <img src={user.avatar} alt={name} className="h-full w-full object-cover" /> : name[0]?.toUpperCase()}
-            </div>
-            <div className="min-w-0">
-              <h2 className="font-display text-2xl leading-tight tracking-wide">{name}</h2>
-              <p className="font-accent italic text-buckthorn">{roleLabel(user?.role)}</p>
-            </div>
-          </div>
+    <div className="paper min-h-screen min-w-0 bg-[#BECAA3] px-4 pb-20 pt-28 sm:px-6">
+      {/* registration backing: a second sheet of cardstock offset behind the folio */}
+      <div className="relative mx-auto min-w-0 max-w-5xl pb-1.5 pr-1.5">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bottom-1.5 right-1.5 translate-x-1.5 translate-y-1.5 rounded-[3px] border border-[#00281B]/40 bg-[#1E5868]" />
 
-          <ul className="mt-4 space-y-1.5 border-t border-peach/20 pt-4 text-xs text-peach/80">
-            {user?.email && <li className="flex items-center gap-2 break-all"><Mail size={13} className="flex-shrink-0" />{user.email}</li>}
-            {joined && <li className="flex items-center gap-2"><Calendar size={13} className="flex-shrink-0" />Joined {joined}</li>}
-            {focus && <li className="flex items-center gap-2"><Leaf size={13} className="flex-shrink-0" />{focus}</li>}
-          </ul>
+        <section className="relative min-h-[28rem] min-w-0 overflow-hidden rounded-[3px] border border-[#00281B]/25 bg-[#F5E7C8] text-[#00281B]">
+          {banner}
 
-          <nav className="mt-5 flex gap-1 overflow-x-auto border-t border-peach/20 pt-4 lg:flex-col" aria-label="Folio index">
+          <nav aria-label="Folio index" className="flex min-w-0 divide-x divide-[#00281B]/20 overflow-x-auto border-b border-[#00281B]/25 bg-[#BECAA3]/25">
             {links.map(({ to, label, Icon }) => (
               <NavLink
                 key={to}
                 to={to}
+                end
                 className={({ isActive }) =>
-                  `flex flex-shrink-0 items-center gap-2 whitespace-nowrap border-l-2 px-3 py-2 text-sm transition-colors ${
-                    isActive ? 'border-buckthorn bg-peach/10 text-buckthorn' : 'border-transparent text-peach/80 hover:text-buckthorn'
+                  `flex flex-shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    isActive ? 'border-b-[#46000B] bg-[#F5E7C8] text-[#46000B]' : 'border-b-transparent text-[#00281B]/70 hover:text-[#46000B]'
                   }`
                 }
               >
-                <Icon size={15} /> {label}
+                <Icon size={14} /> {label}
               </NavLink>
             ))}
           </nav>
-        </aside>
 
-        <section
-          className={banner ? 'folio-plate min-h-[28rem] min-w-0 overflow-hidden rounded-[4px] text-foreground' : 'folio-plate min-h-[28rem] rounded-[2.5rem_2.5rem_1rem_1rem] p-6 text-foreground sm:p-10'}
-          style={banner ? { background: '#F5E7C8', border: '1px solid rgba(0,40,27,0.2)', outline: 'none', boxShadow: 'none' } : undefined}
-        >
-          {banner}
-          <div className={banner ? 'min-w-0 p-6 sm:p-10' : undefined}>
-          <header className="border-b border-indochine/40 pb-4">
-            <h1 className="font-display text-3xl tracking-wide text-temptress">{title}</h1>
-            {subtitle && <p className="font-accent italic text-foreground/70">{subtitle}</p>}
-          </header>
-          {stats && <FolioStats cells={stats} />}
-          <div className="mt-6">{children}</div>
+          <div className="min-w-0 p-5 sm:p-8">
+            <header className="min-w-0 border-b-2 border-b-[#46000B] pb-3">
+              <h1 className="truncate font-display text-2xl tracking-wide text-[#00281B] sm:text-3xl">{title}</h1>
+              {subtitle && <p className="truncate font-accent italic text-[#1E5868]">{subtitle}</p>}
+            </header>
+            {stats && <div className="mt-5"><FolioStats cells={stats} /></div>}
+            <div className="mt-6 min-w-0">{children}</div>
           </div>
         </section>
       </div>

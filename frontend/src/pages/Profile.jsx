@@ -9,14 +9,7 @@ import Dashboard from '../features/Dashboard';
 import { TENDER_ROLES } from '../features/dashboardData';
 import MemberFolio from '../components/MemberFolio';
 import ProfileBanner from '../components/ProfileBanner';
-
-const getProfile = (user) => user?.botanist || user?.masters || user?.apprentice || null;
-const firstName = (user) => {
-  const profile = getProfile(user);
-  if (profile?.Fname) return profile.Fname;
-  if (user?.role === 'curator') return 'Curator';
-  return (user?.email || 'there').split('@')[0];
-};
+import { firstName } from '../util/displayName';
 
 // The profile page is the member's dashboard. Apprentices and botanists keep the tendings table as a second tab; curators keep System Tendings and Plants.
 export default function Profile() {
@@ -33,8 +26,8 @@ export default function Profile() {
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="flex min-h-screen items-center justify-center bg-[#BECAA3]">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#46000B] border-t-transparent" />
       </div>
     );
   }
@@ -43,9 +36,10 @@ export default function Profile() {
   const activeTendingCount = tendingsState.tendings.filter((tending) => !tending.returnedAt).length;
   const wiltingCount = tendingsState.tendings.filter(tendingsState.isWilting).length;
 
+  // sharp hairline segments; the active one carries a 2px Temptress rule
   const btn = (on) =>
-    `flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-colors ${
-      on ? 'bg-temptress text-peach border border-temptress' : 'border border-indochine/50 text-foreground/70 hover:border-temptress'
+    `flex items-center gap-2 rounded-[3px] border border-b-2 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+      on ? 'border-[#00281B]/25 border-b-[#46000B] bg-[#F5E7C8] text-[#46000B]' : 'border-[#00281B]/25 text-[#00281B]/70 hover:text-[#46000B]'
     }`;
 
   const overview = section === 'overview';
@@ -69,16 +63,16 @@ export default function Profile() {
       ] : null}
     >
       {hasTendings && (
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="mb-6 flex min-w-0 flex-wrap gap-2">
           <button onClick={() => setSection('overview')} className={btn(overview)}>
-            <LayoutDashboard size={16} /> Overview
+            <LayoutDashboard size={14} /> Overview
           </button>
           <button onClick={() => setSection('tendings')} className={btn(section === 'tendings')}>
-            <Calendar size={16} /> {isAdmin ? 'System Tendings' : 'Tendings'}
+            <Calendar size={14} /> {isAdmin ? 'System Tendings' : 'Tendings'}
           </button>
           {isAdmin && (
             <button onClick={() => setSection('specimens')} className={btn(section === 'specimens')}>
-              <Leaf size={16} /> Plants
+              <Leaf size={14} /> Plants
             </button>
           )}
         </div>
